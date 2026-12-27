@@ -205,7 +205,7 @@ For single-episode grounding ($e_i = (x_i, y_i)$) and iteration $j \in \{0, \dot
 \end{equation}
 where $j_i^* = \min\{j : v_i^{(j)} = 1\}$. Stage~A eliminates single-episode label inversions ($E_j^{\mathrm{src}}=0$) but has zero visibility into contrary-label flows $\mathcal{E}_{\mathrm{seed}}\setminus\{e_i\}$ ($E_j^{\mathrm{cross}}$), motivating cross-flow counterexample compilation.
 
-\subsection{Safe AST Relational Compiler, Warm-Started $O(N\log N)$ Calibration, and IREP Pruning}
+\subsection{Safe AST Relational Compiler, Warm-Started \texorpdfstring{$O(N\log N)$}{O(N log N)} Calibration, and IREP Pruning}
 \label{sec:compiler_v2}
 In our initial VLEG-CR v1 compiler, predicates tested only single features against scalar literals (\texttt{feature op value}), causing $96.3\%$ of LLM rules to form axis-aligned boxes that could not beat CART. In VLEG-CR v2, deterministic compiler $\Psi$ parses conjunctive heuristics \texttt{if <cond\_1> and ... then label = <CLASS>} into safe AST-verified \emph{relational} predicates:
 \begin{equation}
@@ -219,15 +219,17 @@ Because LLMs excel at proposing protocol-meaningful relational structures $g_m(x
     \item \textbf{Wilson-Penalized Rule Objective:} For candidate rule $r$ covering $\mathrm{tp}$ target-class flows and $\mathrm{fp}$ contrary-label flows out of $N_+$ target flows in $\mathcal{E}_{\mathrm{seed}}$, let $L_{0.95}(\mathrm{tp}, n)$ denote the one-sided $95\%$ Wilson lower confidence bound \cite{wilson1927probable} ($z = 1.645$, $n = \mathrm{tp}+\mathrm{fp}$):
     \begin{equation}
     \label{eq:wilson_obj}
-        L_{0.95}(\mathrm{tp}, n) = \frac{\hat{p} + \frac{z^2}{2n} - z\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}, \qquad
-        J(r) = \frac{\mathrm{tp}+0.5}{\mathrm{tp} + \lambda_{\mathrm{fp}}\mathrm{fp} + 1.5}\!\left(0.65 + 0.35\sqrt{\frac{\mathrm{tp}+0.5}{N_+ + 0.5}}\right)\!\left(0.5 + 0.5\,L_{0.95}\right) - \lambda_c(d-1),
+    \begin{aligned}
+        L_{0.95}(\mathrm{tp}, n) &= \frac{\hat{p} + \frac{z^2}{2n} - z\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}, \\
+        J(r) &= \frac{\mathrm{tp}+0.5}{\mathrm{tp} + \lambda_{\mathrm{fp}}\mathrm{fp} + 1.5}\!\left(0.65 + 0.35\sqrt{\frac{\mathrm{tp}+0.5}{N_+ + 0.5}}\right)\!\left(0.5 + 0.5\,L_{0.95}\right) - \lambda_c(d-1),
+    \end{aligned}
     \end{equation}
     with $\lambda_{\mathrm{fp}}=2.0$ and clause complexity penalty $\lambda_c = 0.015$.
     \item \textbf{Warm-Start Recovery + $O(N\log N)$ Bisect Coordinate Max-Margin Calibration:} If an LLM's raw multi-clause numeric guesses are jointly over-strict ($\mathrm{tp}=0, d \ge 2$), $\Psi$ warm-starts each numeric inequality to the permissive 10th/90th percentile of target flows before running coordinate max-margin passes. For each numeric clause $m$, $\Psi$ filters rows satisfying the other $d-1$ clauses, sorts their $g_m(x)$ values once, and scans all adjacent unique midpoints in $O(N\log N)$ via prefix sums and binary search, selecting the rounded max-margin cutoff maximizing $J(r)$ subject to $\mathrm{fp} \le \mathrm{CE}_{\max}$ ($\mathrm{CE}_{\max}=0$ in our experiments).
     \item \textbf{IREP Greedy Clause Pruning:} Inspired by RIPPER \cite{cohen1995fast}, $\Psi$ iteratively drops any redundant clause whose removal (followed by one recalibration pass) does not decrease $J(r)$ and maintains $\mathrm{fp} \le \mathrm{CE}_{\max}$, preventing over-specialized 5--9 clause rules.
 \end{enumerate}
 
-\subsection{Scalable $O(M)$ Sequential-Covering Induction and Cross-Family Auditing}
+\subsection{Scalable \texorpdfstring{$O(M)$}{O(M)} Sequential-Covering Induction and Cross-Family Auditing}
 \label{sec:covering}
 VLEG-CR v1 refined one rule for every episode in $\mathcal{E}_{\mathrm{seed}}$, scaling as $O(N)$ LLM calls and requiring $984.1$~s per 32-flow seed. In VLEG-CR v2 (Algorithm~\ref{alg:vleg_v2}), for each class $c \in \mathcal{Y}$, we maintain the uncovered positive cluster $\mathcal{U}_c \subseteq \mathcal{E}_{\mathrm{seed}}$ and run at most $M_{\max}$ sequential-covering rounds ($M_{\max}=6$ binary, $4$ multi-class). In each round, $\mathcal{G}_\theta$ receives three representative uncovered target flows, up to three contrary-label counterexamples, and median contrasts of candidate relational expressions, outputting one concise rule ending with an explicit target-class anchor (\texttt{then label = <CLASS>}). Compiler $\Psi$ validates syntax, calibrates thresholds, prunes redundant clauses, and enforces $\mathrm{tp}_{\mathrm{new}} \ge 1$ and $\mathrm{fp}=0$.
 
@@ -269,10 +271,10 @@ To address single-family verifier error correlation, every compiler-valid candid
 \label{sec:features_retrieval}
 To evaluate feature-selection sensitivity rigorously without temporal leakage \cite{arp2022dos}, we audit three UNSW-NB15 schemas alongside CICIDS2017:
 \begin{itemize}[leftmargin=1.8em,topsep=2pt,itemsep=1.5pt]
-    \item \textbf{UNSW-19 (Legacy):} 3 categorical fields (\texttt{proto, service, state}) and 16 numerical flow attributes (\texttt{dur, spkts, dpkts, sbytes, dbytes, rate, sttl, dttl, sload, dload, sinpkt, dinpkt, sjit, djit, smean, dmean}).
-    \item \textbf{UNSW-28 (Non-Leaky Intrinsic):} Restores 9 additional single-flow TCP/HTTP/loss fields (\texttt{sloss, dloss, swin, dwin, tcprtt, synack, ackdat, trans\_depth, response\_body\_len}) while still strictly excluding the 12 sliding 100-connection window aggregates (\texttt{ct\_*}, \texttt{is\_ftp\_login}, \texttt{is\_sm\_ips\_ports}) and raw TCP sequence numbers (\texttt{stcpb, dtcpb}) that leak temporal burst context.
+    \item \textbf{UNSW-19 (Legacy):} 3 categorical fields (\texttt{proto}, \texttt{service}, \texttt{state}) and 16 numerical flow attributes (\texttt{dur}, \texttt{spkts}, \texttt{dpkts}, \texttt{sbytes}, \texttt{dbytes}, \texttt{rate}, \texttt{sttl}, \texttt{dttl}, \texttt{sload}, \texttt{dload}, \texttt{sinpkt}, \texttt{dinpkt}, \texttt{sjit}, \texttt{djit}, \texttt{smean}, \texttt{dmean}).
+    \item \textbf{UNSW-28 (Non-Leaky Intrinsic):} Restores 9 additional single-flow TCP/HTTP/loss fields (\texttt{sloss}, \texttt{dloss}, \texttt{swin}, \texttt{dwin}, \texttt{tcprtt}, \texttt{synack}, \texttt{ackdat}, \texttt{trans\_depth}, \texttt{response\_body\_len}) while still strictly excluding the 12 sliding 100-connection window aggregates (\texttt{ct\_*}, \texttt{is\_ftp\_login}, \texttt{is\_sm\_ips\_ports}) and raw TCP sequence numbers (\texttt{stcpb}, \texttt{dtcpb}) that leak temporal burst context.
     \item \textbf{UNSW-42 (Full Schema Audit):} Used strictly to verify deduplication sensitivity and demonstrate that even full-feature 32-flow CART retains high uncalibrated FPR ($38.13\%$).
-    \item \textbf{CICIDS2017-14 (External Modern Benchmark):} 14 intrinsic CICFlowMeter attributes (\texttt{Destination Port, Flow Duration, Total Fwd/Backward Packets, Total Length of Fwd/Bwd Packets, Flow Bytes/s, Flow Packets/s, Flow IAT Mean/Std, Fwd/Bwd Packet Length Mean, SYN/ACK Flag Count}) extracted from Tuesday--Friday captures, split \emph{chronologically} (first $50\%$ of each capture file to train, second $50\%$ to test) before exact deduplication and cross-split purging.
+    \item \textbf{CICIDS2017-14 (External Modern Benchmark):} 14 intrinsic CICFlowMeter attributes (\texttt{Destination Port}, \texttt{Flow Duration}, \texttt{Total Fwd/Backward Packets}, \texttt{Total Length of Fwd/Bwd Packets}, \texttt{Flow Bytes/s}, \texttt{Flow Packets/s}, \texttt{Flow IAT Mean/Std}, \texttt{Fwd/Bwd Packet Length Mean}, \texttt{SYN/ACK Flag Count}) extracted from Tuesday--Friday captures, split \emph{chronologically} (first $50\%$ of each capture file to train, second $50\%$ to test) before exact deduplication and cross-split purging.
 \end{itemize}
 
 For tabular episodic retrieval, serializing floats into dense text embeddings (\texttt{nomic-embed-text}) distorts numerical proximity (verified in Section~\ref{sec:ablation_scaling}). VLEG-CR-NS v2 replaces text embeddings with \textbf{Relational-Gower retrieval}: given raw categorical features $\mathcal{F}_{\mathrm{cat}}$, raw numerical features $\mathcal{F}_{\mathrm{num}}$ with training range $R_j = \max(x_j) - \min(x_j)$, and the top-3 CV-screened relational expressions $\{g_r\}_{r=1}^3$ compressed via $\tilde{g}_r(x) = \operatorname{sign}(g_r)\ln(1+|g_r|)$ with range $\tilde{R}_r$, the mixed-type distance between query $x_T$ and support flow $x_i$ is:
@@ -567,7 +569,7 @@ VLEG-CR v2 Sparse-Scorer & 50.85 $\pm$ 4.41 & 4.91 & 72.60 / 10.97 & 8.00 & 52.6
 \end{tabular}}
 \end{table}
 
-\subsection{Scalability ($N=16 \to 256$), Real-Traffic $K_{\mathrm{CR}}$, Cross-Family Verifier Audit, and Ablations}
+\subsection{Scalability (\texorpdfstring{$N=16 \to 256$}{N=16 to 256}), Real-Traffic \texorpdfstring{$K_{\mathrm{CR}}$}{K\_CR}, Cross-Family Verifier Audit, and Ablations}
 \label{sec:ablation_scaling}
 Table~\ref{tab:scaling_audit} documents our four deep system audits on dual A800 GPUs:
 \begin{enumerate}[leftmargin=1.8em,topsep=2pt,itemsep=1.5pt]
@@ -615,7 +617,7 @@ Table~\ref{tab:sample_rules} lists representative compiled relational rules dire
 \caption{Representative compiled, max-margin calibrated, cross-family verified relational rules from dual-A800 runs.}
 \label{tab:sample_rules}
 \footnotesize
-\begin{tabularx}{0.98\textwidth}{@{}p{2.3cm}p{1.8cm}X@{}}
+\begin{tabularx}{0.98\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Dataset / Model} & \textbf{Support / LCB} & \textbf{Compiled Executable Predicate and Protocol Rationale} \\
 \midrule
