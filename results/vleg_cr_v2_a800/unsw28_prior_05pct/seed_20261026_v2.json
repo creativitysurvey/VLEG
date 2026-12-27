@@ -1,0 +1,629 @@
+{
+  "seed": 20261026,
+  "memory_ids": [
+    "936f66431ebd703c12c8773aaa8b41130c65439fdf57288464eeabee74ce39e1",
+    "faff118465a6e4443219189166d5a57e474310a7d70ece523c807a0a6d0551bb",
+    "6a5803e6190655ecada1a4cd6e0a264adb3e810462f2cd16b21a70a0e71cc9e1",
+    "d05d48a9b6f0785c0e08aa47c804bbe188e7d1b2d8477f08bac7ccf40043354d",
+    "a7ef57637b282c44f576dfdf5f2936d636909115964caf6af46c073d22af6c5d",
+    "7e892bab38c971139ec4e37d26476ec0ec2a4d668035794c597d318352ed38a2",
+    "e780299734651b1624bb10b4e1af00a0488f7371447a675a28ae7a64a34c889e",
+    "8b37db28ef56017a61be3b55b9686c114bb307a0d57181bb1f6f6db5e91fe320",
+    "58826e4e408ea4bb804bfbee1373c50cd3f2bf642f6f38bcdcb24a7ce2ae06f8",
+    "63a716589c3486a6127d9c6821119531a1e62f90141eba24d32ed8916fb2d576",
+    "1a8daf2bc8877b31c937f96a8d13df1db42dd0901ea7a837e829b445157e6b0c",
+    "e9b052e5484d140515f0be9fff6fda38937f57657820f1285e860731be28d02d",
+    "4dce88170ebacb4fd30f22eb3a99b9cc0e3d7f4ee79043522654ce5a22184e48",
+    "ed577578c381b79b663bb8d93de33e36495f7a7297f68d5f4c8e06af688712c9",
+    "867f9ded616e73f03f87b68f516dfd15d363630a27ba1a67422d2c361541aeb3",
+    "828691b25a734e049614951646df0d9ac04af26d20b95c5340e10dcd135fbbc9",
+    "324751b0d728d5bfd6e36101d5f9e92228f23e5901493923274bb2913f76a951",
+    "5188641f881ddb5bd0adeae4478ef78b3e619f307a88f8b23e21b28915786177",
+    "c95b1de922802f01b27d8d89aa37bcc5f8cb8e9c1a730a17859624ca1f0b3e41",
+    "a56f71568755decbee8b9f180f98ab8272a6b8a8b8b22f69748604bb647d36b9",
+    "763cae0c990c53567beb17a57030867c08d784d104b285623eb6fe57ec3b6dfe",
+    "fe6b4e35b6a45e5374ab3c0944b7e1407b427e8c83d41f2eb8ecda23ae372f8c",
+    "3aa8f7a99c1d8a3ca251e83bf3fefd2e8a1acbc6ea4dd7777b85d18f66874a1d",
+    "725a865b0b90bfe0b03241b23ddf660a9cb3825b454f15710d5307c3404b5308",
+    "6b38d49a0512d221c817ac378ac6de0fbf01d22b9c64409a63c63dd9072dd24b",
+    "8033b20c3a05da88fdc21b346d836f610a468e305f323d8beded6f6b82ae2b8b",
+    "39f32eb2fc9eb2ca3d7b1185abab1e852d9312f1439c5d80801e8c7b0291b486",
+    "114e52c867bbf413ba3a63ef07e9a7bd1df5b2c498b977b7cf6c35a5db581753",
+    "3ad56790ba27eefc936ba3b193ec9c6d9d6cd684054baacf62197e555de1f65d",
+    "9486e3e57b519f6cf5d22c91ffcec00935ae542c18b9458d242311ed9064f495",
+    "eec0b0a829a76fedaa418da77e3204fa6996922f23074b664bcbc77da920b543",
+    "8fcbdcc2f4bfb03065f8320230d72f3ed8279efc370d3deaa91a1f6d0c8dd8b1"
+  ],
+  "induction_stats": {
+    "proposer": "ollama",
+    "n_support": 32,
+    "classes": [
+      "BENIGN",
+      "MALICIOUS"
+    ],
+    "llm_calls": 6,
+    "prompt_tokens": 13610,
+    "completion_tokens": 587,
+    "verifier_checked": 0,
+    "verifier_accepted": 0,
+    "verifier_rejected": 0,
+    "compiler_rejected": 6,
+    "attempt_logs": [
+      {
+        "class": "BENIGN",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "consequent label MALICIOUS contradicts expected BENIGN",
+        "verifier_ok": null
+      },
+      {
+        "class": "BENIGN",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "consequent label MALICIOUS contradicts expected BENIGN",
+        "verifier_ok": null
+      },
+      {
+        "class": "BENIGN",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "consequent label MALICIOUS contradicts expected BENIGN",
+        "verifier_ok": null
+      },
+      {
+        "class": "MALICIOUS",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=14, bad_ce=8",
+        "verifier_ok": null
+      },
+      {
+        "class": "MALICIOUS",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=12, bad_ce=3",
+        "verifier_ok": null
+      },
+      {
+        "class": "MALICIOUS",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=11, bad_ce=8",
+        "verifier_ok": null
+      }
+    ],
+    "seconds": 47.269682919606566,
+    "rules": 0,
+    "relational_rules": 0,
+    "mean_clauses": 0.0
+  },
+  "rules": [],
+  "auditable_tree": "Relational & Rule Definitions:\n  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.\n  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.\n  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.\n\nDecision Tree:\n|--- rate <= 121.37\n|   |--- dloss <= 3.50\n|   |   |--- rel_effective_bps <= 2454.04\n|   |   |   |--- class: 1\n|   |   |--- rel_effective_bps >  2454.04\n|   |   |   |--- class: 0\n|   |--- dloss >  3.50\n|   |   |--- class: 1\n|--- rate >  121.37\n|   |--- class: 0\n",
+  "metrics": {
+    "CART (depth=3)": {
+      "n": 1000,
+      "accuracy": 95.0,
+      "macro_f1": 48.717948717948715,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.0,
+          "recall": 100.0,
+          "f1": 97.43589743589743,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 950,
+          "MALICIOUS": 0
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 100.0,
+      "fpr": 0.0,
+      "attack_precision": 0.0,
+      "roc_auc": 75.32631578947368,
+      "pr_auc": 10.12580319041386,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 0.0
+    },
+    "CART (unconstrained)": {
+      "n": 1000,
+      "accuracy": 75.5,
+      "macro_f1": 50.16587643985021,
+      "per_class": {
+        "BENIGN": {
+          "precision": 96.19921363040629,
+          "recall": 77.26315789473685,
+          "f1": 85.69760653823701,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 8.860759493670885,
+          "recall": 42.0,
+          "f1": 14.634146341463413,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 734,
+          "MALICIOUS": 216
+        },
+        "MALICIOUS": {
+          "BENIGN": 29,
+          "MALICIOUS": 21
+        }
+      },
+      "attack_recall": 42.0,
+      "benign_recall": 77.26315789473685,
+      "fpr": 22.736842105263158,
+      "attack_precision": 8.860759493670885,
+      "roc_auc": 73.34631578947368,
+      "pr_auc": 9.238919079181219,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 0.0
+    },
+    "Random Forest (200)": {
+      "n": 1000,
+      "accuracy": 95.0,
+      "macro_f1": 48.717948717948715,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.0,
+          "recall": 100.0,
+          "f1": 97.43589743589743,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 950,
+          "MALICIOUS": 0
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 100.0,
+      "fpr": 0.0,
+      "attack_precision": 0.0,
+      "roc_auc": 76.51157894736842,
+      "pr_auc": 11.33517320367356,
+      "recall_at_fpr_5": 10.0,
+      "recall_at_fpr_10": 30.0
+    },
+    "GBDT": {
+      "n": 1000,
+      "accuracy": 60.4,
+      "macro_f1": 43.40399259106812,
+      "per_class": {
+        "BENIGN": {
+          "precision": 96.32107023411372,
+          "recall": 60.631578947368425,
+          "f1": 74.4186046511628,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 6.965174129353234,
+          "recall": 56.00000000000001,
+          "f1": 12.389380530973451,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 576,
+          "MALICIOUS": 374
+        },
+        "MALICIOUS": {
+          "BENIGN": 22,
+          "MALICIOUS": 28
+        }
+      },
+      "attack_recall": 56.00000000000001,
+      "benign_recall": 60.631578947368425,
+      "fpr": 39.36842105263158,
+      "attack_precision": 6.965174129353234,
+      "roc_auc": 71.46526315789474,
+      "pr_auc": 10.52762064733688,
+      "recall_at_fpr_5": 6.0,
+      "recall_at_fpr_10": 28.000000000000004
+    },
+    "Numeric-kNN (zscore, k=3)": {
+      "n": 1000,
+      "accuracy": 89.0,
+      "macro_f1": 56.007742637295834,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.85152838427948,
+          "recall": 92.42105263157895,
+          "f1": 94.10503751339763,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 14.285714285714285,
+          "recall": 24.0,
+          "f1": 17.91044776119403,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 878,
+          "MALICIOUS": 72
+        },
+        "MALICIOUS": {
+          "BENIGN": 38,
+          "MALICIOUS": 12
+        }
+      },
+      "attack_recall": 24.0,
+      "benign_recall": 92.42105263157895,
+      "fpr": 7.578947368421053,
+      "attack_precision": 14.285714285714285,
+      "roc_auc": 78.9557894736842,
+      "pr_auc": 13.333410892428683,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 34.0
+    },
+    "Numeric-kNN (log-zscore, k=3)": {
+      "n": 1000,
+      "accuracy": 87.6,
+      "macro_f1": 56.38164652249159,
+      "per_class": {
+        "BENIGN": {
+          "precision": 96.09375,
+          "recall": 90.63157894736842,
+          "f1": 93.28277356446371,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 14.423076923076922,
+          "recall": 30.0,
+          "f1": 19.480519480519483,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 861,
+          "MALICIOUS": 89
+        },
+        "MALICIOUS": {
+          "BENIGN": 35,
+          "MALICIOUS": 15
+        }
+      },
+      "attack_recall": 30.0,
+      "benign_recall": 90.63157894736842,
+      "fpr": 9.368421052631579,
+      "attack_precision": 14.423076923076922,
+      "roc_auc": 78.51263157894736,
+      "pr_auc": 13.282775058864255,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 36.0
+    },
+    "Gower-kNN (mixed, k=3)": {
+      "n": 1000,
+      "accuracy": 90.10000000000001,
+      "macro_f1": 59.56526533763004,
+      "per_class": {
+        "BENIGN": {
+          "precision": 96.30032644178455,
+          "recall": 93.15789473684211,
+          "f1": 94.70304975922953,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 19.753086419753085,
+          "recall": 32.0,
+          "f1": 24.427480916030532,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 885,
+          "MALICIOUS": 65
+        },
+        "MALICIOUS": {
+          "BENIGN": 34,
+          "MALICIOUS": 16
+        }
+      },
+      "attack_recall": 32.0,
+      "benign_recall": 93.15789473684211,
+      "fpr": 6.842105263157896,
+      "attack_precision": 19.753086419753085,
+      "roc_auc": 82.20842105263158,
+      "pr_auc": 17.1822630824006,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 48.0
+    },
+    "Blind-Ratio CART (depth=3)": {
+      "n": 1000,
+      "accuracy": 78.7,
+      "macro_f1": 56.16481207463918,
+      "per_class": {
+        "BENIGN": {
+          "precision": 98.04432855280312,
+          "recall": 79.15789473684211,
+          "f1": 87.59464181712289,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 15.021459227467812,
+          "recall": 70.0,
+          "f1": 24.73498233215548,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 752,
+          "MALICIOUS": 198
+        },
+        "MALICIOUS": {
+          "BENIGN": 15,
+          "MALICIOUS": 35
+        }
+      },
+      "attack_recall": 70.0,
+      "benign_recall": 79.15789473684211,
+      "fpr": 20.842105263157894,
+      "attack_precision": 15.021459227467812,
+      "roc_auc": 80.94526315789474,
+      "pr_auc": 13.547348938821829,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 0.0
+    },
+    "RIPPER (wittgenstein)": {
+      "n": 1000,
+      "accuracy": 95.0,
+      "macro_f1": 48.717948717948715,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.0,
+          "recall": 100.0,
+          "f1": 97.43589743589743,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 950,
+          "MALICIOUS": 0
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 100.0,
+      "fpr": 0.0,
+      "attack_precision": 0.0,
+      "roc_auc": 62.59052631578946,
+      "pr_auc": 15.590371595024404,
+      "recall_at_fpr_5": 24.0,
+      "recall_at_fpr_10": 24.0
+    },
+    "Trustee (RF->Tree d=3)": {
+      "n": 1000,
+      "accuracy": 95.0,
+      "macro_f1": 48.717948717948715,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.0,
+          "recall": 100.0,
+          "f1": 97.43589743589743,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 950,
+          "MALICIOUS": 0
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 100.0,
+      "fpr": 0.0,
+      "attack_precision": 0.0,
+      "roc_auc": 65.3157894736842,
+      "pr_auc": 7.173853989813243,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 0.0
+    },
+    "VLEG-CR v2 Relational-Tree": {
+      "n": 1000,
+      "accuracy": 95.0,
+      "macro_f1": 48.717948717948715,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.0,
+          "recall": 100.0,
+          "f1": 97.43589743589743,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 950,
+          "MALICIOUS": 0
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 100.0,
+      "fpr": 0.0,
+      "attack_precision": 0.0,
+      "roc_auc": 65.04210526315791,
+      "pr_auc": 7.155569327536767,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 0.0
+    },
+    "VLEG-CR v2 Sparse-Rule-Scorer": {
+      "n": 1000,
+      "accuracy": 93.60000000000001,
+      "macro_f1": 48.34710743801653,
+      "per_class": {
+        "BENIGN": {
+          "precision": 94.9290060851927,
+          "recall": 98.52631578947368,
+          "f1": 96.69421487603306,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 936,
+          "MALICIOUS": 14
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 98.52631578947368,
+      "fpr": 1.4736842105263157,
+      "attack_precision": 0.0,
+      "roc_auc": 67.78736842105263,
+      "pr_auc": 7.748498159673657,
+      "recall_at_fpr_5": 2.0,
+      "recall_at_fpr_10": 10.0
+    },
+    "VLEG-CR v2 Gated+CART": {
+      "n": 1000,
+      "accuracy": 95.0,
+      "macro_f1": 48.717948717948715,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.0,
+          "recall": 100.0,
+          "f1": 97.43589743589743,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 950,
+          "MALICIOUS": 0
+        },
+        "MALICIOUS": {
+          "BENIGN": 50,
+          "MALICIOUS": 0
+        }
+      },
+      "attack_recall": 0.0,
+      "benign_recall": 100.0,
+      "fpr": 0.0,
+      "attack_precision": 0.0,
+      "roc_auc": 75.32631578947368,
+      "pr_auc": 10.12580319041386,
+      "recall_at_fpr_5": 0.0,
+      "recall_at_fpr_10": 0.0
+    },
+    "VLEG-CR-NS v2 (Unified)": {
+      "n": 1000,
+      "accuracy": 94.89999999999999,
+      "macro_f1": 52.3253096517878,
+      "per_class": {
+        "BENIGN": {
+          "precision": 95.17587939698493,
+          "recall": 99.68421052631578,
+          "f1": 97.37789203084833,
+          "support": 950
+        },
+        "MALICIOUS": {
+          "precision": 40.0,
+          "recall": 4.0,
+          "f1": 7.2727272727272725,
+          "support": 50
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 947,
+          "MALICIOUS": 3
+        },
+        "MALICIOUS": {
+          "BENIGN": 48,
+          "MALICIOUS": 2
+        }
+      },
+      "attack_recall": 4.0,
+      "benign_recall": 99.68421052631578,
+      "fpr": 0.3157894736842105,
+      "attack_precision": 40.0,
+      "roc_auc": 76.82947368421053,
+      "pr_auc": 13.55218519354712,
+      "recall_at_fpr_5": 14.000000000000002,
+      "recall_at_fpr_10": 30.0
+    }
+  },
+  "ns_v2_rule_coverage_pct": 0.0
+}

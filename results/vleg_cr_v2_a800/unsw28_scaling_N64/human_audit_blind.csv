@@ -1,0 +1,132 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261021_001,MALICIOUS,[[dttl=252.0^response_body_len=0.0^service==-=0.0] V [dttl=252.0]],,,,,,,,,
+AUDIT_20261022_002,MALICIOUS,[[dttl=252.0] V [sttl=254.0]],,,,,,,,,
+AUDIT_20261020_003,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.08
+|   |   |--- class: 1
+|   |--- synack >  0.08
+|   |   |--- sinpkt <= 120.92
+|   |   |   |--- class: 0
+|   |   |--- sinpkt >  120.92
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_004,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- ackdat <= 0.06
+|   |   |--- smean <= 218.00
+|   |   |   |--- class: 1
+|   |   |--- smean >  218.00
+|   |   |   |--- class: 0
+|   |--- ackdat >  0.06
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_005,MALICIOUS,[[dttl=252.0^synack=0.048-0.059] V [sbytes=938.8-1282.0]],,,,,,,,,
+AUDIT_20261021_006,BENIGN,"if (sbytes + 1) / (dbytes + 1) < 0.94 and abs(sttl - dttl) < 19 then label = BENIGN. Rationale: TCP flows with relatively balanced byte exchange and similar TTL values are likely benign, indicating normal communication patterns without significant packet manipulation.",19,0,,,,,,,
+AUDIT_20261021_007,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_008,BENIGN,if (sload + 1) / (dload + 1) > 0.1 and (spkts + 1) / (dpkts + 1) < 0.98 then label = BENIGN. Rationale: TCP flows with balanced load ratios and relatively low packet send ratio are likely benign.,8,0,,,,,,,
+AUDIT_20261022_009,BENIGN,"if proto == ""udp"" and abs(sttl - dttl) < 23 then label = BENIGN. Rationale: UDP flows with balanced byte ratios and small TTL differences are likely benign, resembling typical DNS traffic with consistent network hops.",4,0,,,,,,,
+AUDIT_20261021_010,ALL,"Relational & Rule Definitions:
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rule_0_BEN := if (sbytes + 1) / (dbytes + 1) < 0.94 and abs(sttl - dttl) < 19 then label = BENIGN. Rationale: TCP flows with relatively balanced byte exchange and similar TTL values are likely benign, indicating normal communication patterns without significant packet manipulation.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- ackdat <= 0.06
+|   |   |--- smean <= 218.00
+|   |   |   |--- class: 1
+|   |   |--- smean >  218.00
+|   |   |   |--- class: 0
+|   |--- ackdat >  0.06
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_011,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- sbytes <= 943.00
+|   |   |   |--- class: 1
+|   |   |--- sbytes >  943.00
+|   |   |   |--- class: 1
+|   |--- synack >  0.09
+|   |   |--- dbytes <= 766.00
+|   |   |   |--- class: 0
+|   |   |--- dbytes >  766.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_012,ALL,"Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- smean <= 126.00
+|   |   |--- tcprtt <= 0.20
+|   |   |   |--- class: 1
+|   |   |--- tcprtt >  0.20
+|   |   |   |--- class: 1
+|   |--- smean >  126.00
+|   |   |--- smean <= 905.00
+|   |   |   |--- class: 0
+|   |   |--- smean >  905.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_013,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- smean <= 126.00
+|   |   |--- tcprtt <= 0.20
+|   |   |   |--- class: 1
+|   |   |--- tcprtt >  0.20
+|   |   |   |--- class: 1
+|   |--- smean >  126.00
+|   |   |--- smean <= 905.00
+|   |   |   |--- class: 0
+|   |   |--- smean >  905.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_014,ALL,"|--- dur <= 0.65
+|   |--- sload <= 26996.31
+|   |   |--- class: 1
+|   |--- sload >  26996.31
+|   |   |--- class: 0
+|--- dur >  0.65
+|   |--- synack <= 0.00
+|   |   |--- class: 0
+|   |--- synack >  0.00
+|   |   |--- dload <= 2591.74
+|   |   |   |--- class: 0
+|   |   |--- dload >  2591.74
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_015,ALL,"Relational & Rule Definitions:
+  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_ttl_diff := sttl - dttl  # Signed source-minus-destination TTL differential capturing spoofed/one-way hops or OS mismatch.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+  rel_inpkt_ratio := (sinpkt + 1) / (dinpkt + 1)  # Inter-packet timing asymmetry between initiator and responder.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- sbytes <= 943.00
+|   |   |   |--- class: 1
+|   |   |--- sbytes >  943.00
+|   |   |   |--- class: 1
+|   |--- synack >  0.09
+|   |   |--- dmean <= 66.50
+|   |   |   |--- class: 0
+|   |   |--- dmean >  66.50
+|   |   |   |--- class: 1
+",,,,,,,,,

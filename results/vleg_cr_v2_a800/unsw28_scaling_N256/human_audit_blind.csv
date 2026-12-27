@@ -1,0 +1,138 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261021_001,MALICIOUS,[[dttl=252.0^service==-=0.0^trans_depth=0.0] V [dttl=252.0^sinpkt=23.14-35.83] V [sttl=254.0] V [dttl=252.0^trans_depth=1.0^sjit=2544.13-3224.8] V [dttl=252.0]],,,,,,,,,
+AUDIT_20261022_002,MALICIOUS,[[dttl=252.0] V [sttl=254.0]],,,,,,,,,
+AUDIT_20261020_003,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- ackdat <= 0.06
+|   |   |--- class: 1
+|   |--- ackdat >  0.06
+|   |   |--- sload <= 23744.90
+|   |   |   |--- class: 1
+|   |   |--- sload >  23744.90
+|   |   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261021_004,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- tcprtt <= 0.27
+|   |   |--- synack <= 0.04
+|   |   |   |--- class: 1
+|   |   |--- synack >  0.04
+|   |   |   |--- class: 1
+|   |--- tcprtt >  0.27
+|   |   |--- sjit <= 10163.43
+|   |   |   |--- class: 0
+|   |   |--- sjit >  10163.43
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_005,MALICIOUS,[[dttl=252.0^service==-=0.0^response_body_len=<153.0^service==ftp=0.0] V [dttl=252.0] V [sttl=254.0]],,,,,,,,,
+AUDIT_20261021_006,MALICIOUS,"if proto == ""tcp"" and (sload + 1) / (dload + 1) > 117.6 then label = MALICIOUS. Rationale: Malicious flows tend to have higher sender-to-receiver byte and load ratios, often indicating data exfiltration or unauthorized access, typically occurring over TCP protocol.",5,0,,,,,,,
+AUDIT_20261021_007,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dload <= 3429.78
+|   |   |--- smean <= 142.00
+|   |   |   |--- class: 1
+|   |   |--- smean >  142.00
+|   |   |   |--- class: 0
+|   |--- dload >  3429.78
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_008,ALL,"Relational & Rule Definitions:
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- ackdat <= 0.15
+|   |   |--- dinpkt <= 71.92
+|   |   |   |--- class: 1
+|   |   |--- dinpkt >  71.92
+|   |   |   |--- class: 1
+|   |--- ackdat >  0.15
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261022_009,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- ackdat <= 0.15
+|   |   |--- dinpkt <= 71.92
+|   |   |   |--- class: 1
+|   |   |--- dinpkt >  71.92
+|   |   |   |--- class: 1
+|   |--- ackdat >  0.15
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261021_010,ALL,"Relational & Rule Definitions:
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_load_ratio := (sload + 1) / (dload + 1)  # Bandwidth asymmetry between source and destination bitrates.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_inpkt_ratio := (sinpkt + 1) / (dinpkt + 1)  # Inter-packet timing asymmetry between initiator and responder.
+  rule_0_MAL := if proto == ""tcp"" and (sload + 1) / (dload + 1) > 117.6 then label = MALICIOUS. Rationale: Malicious flows tend to have higher sender-to-receiver byte and load ratios, often indicating data exfiltration or unauthorized access, typically occurring over TCP protocol.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- tcprtt <= 0.27
+|   |   |--- synack <= 0.04
+|   |   |   |--- class: 1
+|   |   |--- synack >  0.04
+|   |   |   |--- class: 1
+|   |--- tcprtt >  0.27
+|   |   |--- synack <= 0.17
+|   |   |   |--- class: 0
+|   |   |--- synack >  0.17
+|   |   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261020_011,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dmean <= 67.50
+|   |   |--- dbytes <= 662.00
+|   |   |   |--- class: 1
+|   |   |--- dbytes >  662.00
+|   |   |   |--- class: 0
+|   |--- dmean >  67.50
+|   |   |--- rate <= 9.75
+|   |   |   |--- class: 0
+|   |   |--- rate >  9.75
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_012,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- sinpkt <= 2913.23
+|   |   |--- sbytes <= 549.00
+|   |   |   |--- class: 1
+|   |   |--- sbytes >  549.00
+|   |   |   |--- class: 1
+|   |--- sinpkt >  2913.23
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261020_013,ALL,"Relational & Rule Definitions:
+  rel_inpkt_ratio := (sinpkt + 1) / (dinpkt + 1)  # Inter-packet timing asymmetry between initiator and responder.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_jit_ratio := (sjit + 1) / (djit + 1)  # Jitter asymmetry reflecting automated attack pacing vs. natural interactive traffic.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- rel_jit_ratio <= 793.83
+|   |   |--- ackdat <= 0.06
+|   |   |   |--- class: 1
+|   |   |--- ackdat >  0.06
+|   |   |   |--- class: 1
+|   |--- rel_jit_ratio >  793.83
+|   |   |--- class: 0
+",,,,,,,,,

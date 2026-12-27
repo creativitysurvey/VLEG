@@ -1,0 +1,1569 @@
+{
+  "seed": 20261020,
+  "memory_ids": [
+    "ba6b0ee0ec6ea9ec931674b3cfc3ee197994fcc94124e6f26e75bdd691ffddd3",
+    "27ff78f0546c06391fb1677c43f2fdeb9f5e3df1005d972e8c35d1e96c7faa4c",
+    "2557fbca50a6c72268c673160a353d177edf9f31c2bf7a6f63f0fd4accf6fa54",
+    "6d8ee91222de673c6c65c6de52e8c9dfb810c9c0a2947cd1215c6bc5896a996a",
+    "4dbdb4c6f21a347a884fbd6002b02b0a4b6c36c2e39ad233c3da8cca91cf9046",
+    "21b119c28837045e577deccd73a54ffccb085c19523d867eceec62f3c3aed282",
+    "be1c6e6d5c5b3860a91114d6ff8c58549309da92a830fd7ac64239550422aa9a",
+    "fe579a80d35ca8172dfa1e018c06ac906733be7f99b8413e7e88af577877bcbd",
+    "794ed7fab7bff63ef6f6e73abb4f6eacafee8056af25517d07d83eb134a33ba5",
+    "6826ce26033d26943b9d3402b50019305571c6f8e321f110998b9c31b2441c8b",
+    "15b100f60e9411a5088bef3b6f9f5d810e6c1b213326f94d8220003c8ec3efea",
+    "4598d62b5f1ab0c592fb628f853bd1a909b8b0d116dd6dfa1c5a922eb5a86134",
+    "7bafd6d1c37ceba596e53cf079e26a92d967b6e4f0ada06822b5b2046b7960f5",
+    "d2967a44258c26a60ee754373ea42fbdd33f00c8db3db7de002cb417c6562979",
+    "4d26153ac7c111462765b9b4e33a81101ef193e0c66535fd6081ad24019f9667",
+    "f497d83c698f8ec3a7ed95516c3fb0691aec762c19b46c011be6aa3cfda08692",
+    "38cb3f12dbd22d6f73b76c7c84bc59fc093136f11c90ad100844de211f7ddd23",
+    "84791fa3e7f703c2e67bbd62c93e32566dedbc91a6089ab94e5582918368c90e",
+    "cc44402804216314034e4a5a04841d641718844f979ad7c8f2a650770f9315ee",
+    "bfedbccd0235e3ca634549bf259d2b9adf67780fa3634a56e5c2a1843859e096",
+    "759d65e225e4861ec82944268f84338f900c76d9c9850400d9561ff6d23850f9",
+    "d45319ea77d771a8d5dbbe31a65584c6931d631073927c73c92ff292a672aacc",
+    "9968b9052ad995b36f664c4572b8234a04faa0927f556f3af4f71013555ed08f",
+    "23960eca3c60fde09f0bf6fcc5a02c93975639ac01316396d6dc1e2f8caa05a7",
+    "0ee9889e90dec84375f1d47f2c823b6b72a7a383f7f7e9245aced2fa366e6beb",
+    "a5c1c52c867dd24a8f7ebd0c993828e80037fae7ed8c6c8789c2550770a9dae9",
+    "b81e2d8e083f9b6fc01e76a435b271129d91e82c493b5c835af4217c79d85511",
+    "0ab2024477f137f06a79fb9a14cc60435d402ea5c3913d2de87a396457c8008f",
+    "7e7d9edf9dd34fbe2784f6099b7bfe47813d0be374caa12cff285e0747734606",
+    "fe04e7f40fafd7280ce0b660fe2bb39dfbeb98b9d25c58140b63b50a847557dd",
+    "b6c169807d5d7258b87b068f4d35d51a0ebf877bec4b49d93757dab04beef8f2",
+    "ef16418d31bb7c15f5d47687f8b469e63384d2d5a48bcf454a198e7249b9294a",
+    "8a4c64791606ba9c6643c89074e4bbeacd7ebd7f02757a85fdc507f3b48b8bf9",
+    "e567fd1c24e8b55288de630ffc8c5dc1f2b74afdf353464878e9824bf9ada5b9",
+    "570e13ceada835ab88d7b9eac66852c74bab8bbc0b516ad82f645927b61ce4f8",
+    "51134f97a6f9c0e68108242d3ed11c4d90d9caae1eae4186be72ba6e13fa7435",
+    "7d28a74114ddb811ad22b5b287833959c1c2b704352ecd1ec43cfd60fa8b6fd8",
+    "4056ec878059774ca86f18f9d640e39e7ff308ce01e3a60325e8224d9e23e39e",
+    "96af711ed0d91a2e0d2c834b9afaf035577f28b2bea928d82cf8d97be9223fb0",
+    "727f219dc8799e7b158cfed5faaed8c84c2bc0ed33030853d58672bfeae5494d",
+    "7694f89cf299ccb6a9b1d40e663f547bfd97445e276352f7e1b5fae20214ab51",
+    "edb0dc7c5408284aa024bd89f5e3a9ae92ea2e4e62d8aea34cc8a4d6f5103abe",
+    "5dd7cc25dd17bb7053827dec385713cf8ebeb886c9067680da1608b1b929e55b",
+    "8e20cf28069af447a7ef35b0503fd675113674de04cf0cb1a8e629e3ecf86229",
+    "e0c8bacd201614eee5b39871bdfb81843b2a694fc252500a5e6c7c350bcb8d0d",
+    "5a35b269e4604a2ccdb2bde72afcb5ff70b7e83424f9df0aeb80ccdf8b2993e7",
+    "ff16193533193d47d6a645589e7d4b9d2889dde27dee73ca0ef4ca759045eadf",
+    "36218385ab7d240fd75e5ed62a7ddb7b4f56937615b7929af60eba0442877a20",
+    "7ac0e1e2e0a3cdf01e8b2355a23118a7df00d81073fad226b9ef13c3b9e2c5f7",
+    "a27e20e7900a09cff4715badc01ba71e1543880aa5b4ce77ee7e393e8b132358",
+    "ddc3188b9ac4946a05a347fab19e153b6a8bbb16a71c9fd2e8b5d854d369d241",
+    "444233c7893fa6b036f303217d8edc751d560c6eaf3bb7093398d99a9b33cadd",
+    "ea41d2a526a9a0aca3fbecd005a5cc66b7f10915625b920cdf60c44728921997",
+    "245ef44427f3c6cc99cc07df2dc9547eab0f0f129711f5cce33399f6b41c2fa2",
+    "abb07f78db4893a6038db936d88409c4a8757b9dc3200fc48b2778555f8de381",
+    "58bf379b35507bebc8bbf198ac2eea753840cb72b6d3ef861a22ebe633114c1f",
+    "3e856d0eaf51a7bad544130005f7e47872e9b4ed9e2a14206925115c94dfa413",
+    "075cdb01985f2eb63c4ff2f6d0a09bfc32c4214ba749773256af299e7c3ca88e",
+    "76327a48c17ac1cbaf065c1e5a2d16af7e9c00bf76e6ec05c10ca0f591637c9a",
+    "c73c5c7eb66143b71f281c90ae97f48d11979b34450d3fb3c025eefc7e644d58",
+    "46f2756a62233bb43304968d483b41d66b74c70530c51edd84a077e053ae8bac",
+    "525d26da5431824c0ca73ee9a2096431a496b6aca8678e67ed93e237ef735605",
+    "d2e5cb7bcd2852caeec38bb744357b6266720076e0a3339339393722a5d0374b",
+    "2d85f4c5afacf28e70cd206fabd751e7244ee511433264b25c53153ee859a6da",
+    "0c6ee706807cb1da336ef0b0df8438ee240b2b806b5493894f3d439a3c2859b7",
+    "97433b16138c7f90fc636057d9a4cfd3c3519791136c0e4158dfbf0740ec6ad7",
+    "11b58e2e89d77aa4c16e26fdd9af3364dc6add7a8c0bf96b0eaf081bb5a47890",
+    "72740670bfb6966347c4249457e7cd957de70d4e92d8c3e3a7f864b34720717a",
+    "1058d50f18209c03e7fff4286a7bbf65b717cc04d70d5efa5759b5801504b86e",
+    "3419df6efe863361deedfdf3b4dab8d4f322b232638b7bff7b4fe3de12b0d43a",
+    "1dce53c50039fc39ea571dffd1be0571c90756256d976890dce65adfe7c807fc",
+    "c241e91026cfd0778deebadda579599f34f536b9d9e58fcb91ab496e434e5c7b",
+    "e02f54ba14b96d09e925372ab98ddebfd88cad4ef29e8d067b4ccc9b7989a06c",
+    "3c8fc4d16f7d55a53fec608e010a05d31529d40d7d397a84fc727806b401abec",
+    "490d7b827c5f6c4b25a403894bdea36523a4a6112bbf5d42ac68adb8c5f7b8de",
+    "2825924586ac3a6436a971afd3affea2807040cd9fbc39a1569b3c2614195714",
+    "f8903b95ca0cc67c984bbc10e7c819bbaeeb74e9a43640a24bd380579da58042",
+    "6a2b734814bb32ecb08ba98b73ad72816efdfeae64e134617928efcf85aca2af",
+    "150aae0762b7ac95afb3a31526b97489f222067218315b3aa28e7e1cd68bcac2",
+    "5b37b1d156986a84cb076e22a85c56dd468d4db2df51fe3a67aef1a6f2f0134f",
+    "2a2b2fa4bf06d57b33d900d66b2715ec4ec94f5b32e47f91a862e2e32d6aeeeb",
+    "803c1a859c274bd832b58ff8722eac8a5005756f9e6f7a667ba2c3c8ca6d94d6",
+    "c838846d66c4c77e0ce2a287da443b91970bfce78c0e1213574465c960fb83aa",
+    "07a30dd6418a0ab3f70d6aae5423b6b6f91c62d1efce928ad9bae399f24c86d4",
+    "7b42ede1890a3f5373ab2ab9600892b7175d56b49fe621f3d28a88cb59c52625",
+    "2449329e6d5f3bd64e6b3c63060c147f519d65ecf6ddc41ef1113aeb9f341b9d",
+    "ba7f4303004d4fe370ec065babda2f931b68f73c91695f7c71c88c36e3b71b87",
+    "2b2d11e52c74dfaf9971f32cad2a806e9fce51fec7dc2bb6e05406b462aad521",
+    "b08b9bb4ac6bd2cd3663674c1a1d6681756ea6ea54124119d3d21ba035d2f7e7",
+    "df1b6375db780228171c70325fb2ff67d7ba8573b73a4caf7a181d8488c5fe4a",
+    "124bcd3f43cac5e08e5cd42ed82591e347893109389e9d6de80e6868564ca9ec",
+    "9d755334dbc48a5bc3d461174b700bc972c50f725935800e1b6ae46fe86afc65",
+    "16f201663582cb88ce040ee0deef48c5bc4a80da20364ebf9f4b29eee813656b",
+    "b94eae6bad296f519d2a14d84b171d02f20a522312e6e6fe4112e58d45f0f0e0",
+    "5f42816ac76d02e95284ea172dfee5bba2703c427da25eb32f02d1d49c5d45dd",
+    "df612f61a91a35c20e35534db727eb9ac3cb920677b5013a0ba89a1ea713148f"
+  ],
+  "induction_stats": {
+    "proposer": "ollama",
+    "n_support": 96,
+    "classes": [
+      "DoS",
+      "Exploits",
+      "Fuzzers",
+      "Generic",
+      "Normal",
+      "Reconnaissance"
+    ],
+    "llm_calls": 32,
+    "prompt_tokens": 50850,
+    "completion_tokens": 2210,
+    "verifier_checked": 11,
+    "verifier_accepted": 2,
+    "verifier_rejected": 9,
+    "compiler_rejected": 10,
+    "attempt_logs": [
+      {
+        "class": "DoS",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=8, bad_ce=18",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": true,
+        "verifier_critique": ""
+      },
+      {
+        "class": "DoS",
+        "round": 1,
+        "attempt": 0,
+        "compiler_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "verifier_ok": true,
+        "verifier_critique": ""
+      },
+      {
+        "class": "DoS",
+        "round": 2,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=0, bad_ce=0",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 2,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "disjunctive OR not supported in conjunctive rule grammar",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 2,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=0, bad_ce=0",
+        "verifier_ok": null
+      },
+      {
+        "class": "Exploits",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=3, bad_ce=4",
+        "verifier_ok": null
+      },
+      {
+        "class": "Exploits",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=3, bad_ce=4",
+        "verifier_ok": null
+      },
+      {
+        "class": "Exploits",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=3, bad_ce=3",
+        "verifier_ok": null
+      },
+      {
+        "class": "Fuzzers",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions TCP traffic, but the compiled rule does not include a condition for proto == 'tcp'. This discrepancy makes the rationale inconsistent with the actual rule."
+      },
+      {
+        "class": "Fuzzers",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions TCP traffic and similar TTL values, but the compiled rule does not include these conditions, leading to a mismatch in the applied logic."
+      },
+      {
+        "class": "Fuzzers",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions 'similar TTL values' which is not reflected in the compiled rule, indicating a mismatch or omission."
+      },
+      {
+        "class": "Generic",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions 'TCP protocol' but the compiled rule does not include a condition for proto == 'tcp'. This is a contradiction."
+      },
+      {
+        "class": "Generic",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions 'TCP protocol' but the compiled rule does not include a condition for proto == 'tcp'."
+      },
+      {
+        "class": "Generic",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions 'TCP protocol' but the compiled rule does not include a condition for proto == 'tcp'."
+      },
+      {
+        "class": "Normal",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions features (sbytes, dbytes) that are not present in the compiled rule, which could mislead about the basis for classification."
+      },
+      {
+        "class": "Normal",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions 'relatively balanced packet exchange' but the compiled rule does not include any condition related to packet counts (spkts, dpkts), making this part of the rationale inapplicabl"
+      },
+      {
+        "class": "Normal",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions features (sbytes, dbytes) not present in the compiled rule, though this alone is not a rejection criterion. However, the threshold for abs(sttl - dttl) being set to <1 is implau"
+      },
+      {
+        "class": "Reconnaissance",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=12, bad_ce=34",
+        "verifier_ok": null
+      },
+      {
+        "class": "Reconnaissance",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=12, bad_ce=20",
+        "verifier_ok": null
+      },
+      {
+        "class": "Reconnaissance",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=12, bad_ce=10",
+        "verifier_ok": null
+      }
+    ],
+    "seconds": 153.97489888127893,
+    "rules": 2,
+    "relational_rules": 2,
+    "mean_clauses": 2.5
+  },
+  "rules": [
+    {
+      "text": "if proto == \"tcp\" and (sbytes + 1) / (dbytes + 1) > 81 and abs(sttl - dttl) > 19 then label = DoS. Rationale: High sender byte ratio and significant TTL difference indicate potential DoS attack via TCP protocol.",
+      "label": "DoS",
+      "relational": true,
+      "n_clauses": 3,
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "n_pos": 16,
+        "n_neg": 80,
+        "precision": 1.0,
+        "laplace_precision": 0.75,
+        "wilson_lcb": 0.5490929749009786,
+        "recall": 0.125,
+        "fpr": 0.0,
+        "support": 2,
+        "objective": 0.4049838220089692
+      }
+    },
+    {
+      "text": "if (smean + 1) / (dmean + 1) > 27 and proto == \"tcp\" then label = DoS. Rationale: High sender-to-receiver byte and mean packet size ratios, combined with the use of the TCP protocol, indicate potential DoS attack patterns, overwhelming the receiver with an unusually large amount of data relative to what is being sent back, characteristic of TCP-based DoS attacks.",
+      "label": "DoS",
+      "relational": true,
+      "n_clauses": 2,
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "n_pos": 16,
+        "n_neg": 80,
+        "precision": 1.0,
+        "laplace_precision": 0.6666666666666666,
+        "wilson_lcb": 0.3784480779280148,
+        "recall": 0.0625,
+        "fpr": 0.0,
+        "support": 1,
+        "objective": 0.2974372372036674
+      }
+    }
+  ],
+  "auditable_tree": "Decision Tree:\n|--- sttl <= 46.50\n|   |--- class: 4\n|--- sttl >  46.50\n|   |--- sbytes <= 565.00\n|   |   |--- sbytes <= 549.00\n|   |   |   |--- sinpkt <= 0.01\n|   |   |   |   |--- class: 0\n|   |   |   |--- sinpkt >  0.01\n|   |   |   |   |--- class: 3\n|   |   |--- sbytes >  549.00\n|   |   |   |--- class: 5\n|   |--- sbytes >  565.00\n|   |   |--- service==- <= 0.50\n|   |   |   |--- response_body_len <= 7805.50\n|   |   |   |   |--- class: 1\n|   |   |   |--- response_body_len >  7805.50\n|   |   |   |   |--- class: 3\n|   |   |--- service==- >  0.50\n|   |   |   |--- synack <= 0.04\n|   |   |   |   |--- class: 3\n|   |   |   |--- synack >  0.04\n|   |   |   |   |--- class: 2\n",
+  "metrics": {
+    "CART (depth=3)": {
+      "n": 1000,
+      "accuracy": 51.5,
+      "macro_f1": 35.57141844786953,
+      "per_class": {
+        "DoS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 47.84688995215311,
+          "recall": 61.34969325153374,
+          "f1": 53.76344086021505,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 15.360501567398119,
+          "recall": 60.49382716049383,
+          "f1": 24.5,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 3.8461538461538463,
+          "recall": 26.666666666666668,
+          "f1": 6.722689075630252,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 100.0,
+          "recall": 51.02639296187683,
+          "f1": 67.57281553398057,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 70.0,
+          "recall": 53.84615384615385,
+          "f1": 60.86956521739131,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 0,
+          "Exploits": 19,
+          "Fuzzers": 14,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Exploits": {
+          "DoS": 0,
+          "Exploits": 100,
+          "Fuzzers": 50,
+          "Generic": 13,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Fuzzers": {
+          "DoS": 0,
+          "Exploits": 13,
+          "Fuzzers": 49,
+          "Generic": 17,
+          "Normal": 0,
+          "Reconnaissance": 2
+        },
+        "Generic": {
+          "DoS": 0,
+          "Exploits": 5,
+          "Fuzzers": 6,
+          "Generic": 4,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Normal": {
+          "DoS": 0,
+          "Exploits": 65,
+          "Fuzzers": 196,
+          "Generic": 69,
+          "Normal": 348,
+          "Reconnaissance": 4
+        },
+        "Reconnaissance": {
+          "DoS": 0,
+          "Exploits": 7,
+          "Fuzzers": 4,
+          "Generic": 1,
+          "Normal": 0,
+          "Reconnaissance": 14
+        }
+      }
+    },
+    "CART (unconstrained)": {
+      "n": 1000,
+      "accuracy": 53.5,
+      "macro_f1": 33.21045877581179,
+      "per_class": {
+        "DoS": {
+          "precision": 5.594405594405594,
+          "recall": 24.242424242424242,
+          "f1": 9.090909090909092,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 45.67901234567901,
+          "recall": 22.699386503067483,
+          "f1": 30.327868852459016,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 15.972222222222221,
+          "recall": 28.39506172839506,
+          "f1": 20.444444444444446,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 5.46875,
+          "recall": 46.666666666666664,
+          "f1": 9.79020979020979,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 94.66950959488273,
+          "recall": 65.10263929618768,
+          "f1": 77.15030408340573,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 45.714285714285715,
+          "recall": 61.53846153846154,
+          "f1": 52.459016393442624,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 8,
+          "Exploits": 9,
+          "Fuzzers": 8,
+          "Generic": 7,
+          "Normal": 0,
+          "Reconnaissance": 1
+        },
+        "Exploits": {
+          "DoS": 26,
+          "Exploits": 37,
+          "Fuzzers": 30,
+          "Generic": 52,
+          "Normal": 9,
+          "Reconnaissance": 9
+        },
+        "Fuzzers": {
+          "DoS": 19,
+          "Exploits": 6,
+          "Fuzzers": 23,
+          "Generic": 16,
+          "Normal": 14,
+          "Reconnaissance": 3
+        },
+        "Generic": {
+          "DoS": 1,
+          "Exploits": 2,
+          "Fuzzers": 2,
+          "Generic": 7,
+          "Normal": 2,
+          "Reconnaissance": 1
+        },
+        "Normal": {
+          "DoS": 88,
+          "Exploits": 24,
+          "Fuzzers": 76,
+          "Generic": 45,
+          "Normal": 444,
+          "Reconnaissance": 5
+        },
+        "Reconnaissance": {
+          "DoS": 1,
+          "Exploits": 3,
+          "Fuzzers": 5,
+          "Generic": 1,
+          "Normal": 0,
+          "Reconnaissance": 16
+        }
+      }
+    },
+    "Random Forest (200)": {
+      "n": 1000,
+      "accuracy": 51.7,
+      "macro_f1": 33.84705274001457,
+      "per_class": {
+        "DoS": {
+          "precision": 8.98876404494382,
+          "recall": 24.242424242424242,
+          "f1": 13.114754098360656,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 59.12408759124088,
+          "recall": 49.693251533742334,
+          "f1": 54.0,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 20.454545454545457,
+          "recall": 55.55555555555556,
+          "f1": 29.900332225913623,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 8.333333333333332,
+          "recall": 26.666666666666668,
+          "f1": 12.698412698412698,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 98.62258953168043,
+          "recall": 52.49266862170088,
+          "f1": 68.51674641148325,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 14.685314685314685,
+          "recall": 80.76923076923077,
+          "f1": 24.85207100591716,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 8,
+          "Exploits": 12,
+          "Fuzzers": 9,
+          "Generic": 3,
+          "Normal": 1,
+          "Reconnaissance": 0
+        },
+        "Exploits": {
+          "DoS": 21,
+          "Exploits": 81,
+          "Fuzzers": 15,
+          "Generic": 26,
+          "Normal": 1,
+          "Reconnaissance": 19
+        },
+        "Fuzzers": {
+          "DoS": 8,
+          "Exploits": 4,
+          "Fuzzers": 45,
+          "Generic": 3,
+          "Normal": 2,
+          "Reconnaissance": 19
+        },
+        "Generic": {
+          "DoS": 0,
+          "Exploits": 6,
+          "Fuzzers": 2,
+          "Generic": 4,
+          "Normal": 1,
+          "Reconnaissance": 2
+        },
+        "Normal": {
+          "DoS": 50,
+          "Exploits": 34,
+          "Fuzzers": 146,
+          "Generic": 12,
+          "Normal": 358,
+          "Reconnaissance": 82
+        },
+        "Reconnaissance": {
+          "DoS": 2,
+          "Exploits": 0,
+          "Fuzzers": 3,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 21
+        }
+      }
+    },
+    "GBDT": {
+      "n": 1000,
+      "accuracy": 50.7,
+      "macro_f1": 33.86416680672543,
+      "per_class": {
+        "DoS": {
+          "precision": 7.2727272727272725,
+          "recall": 24.242424242424242,
+          "f1": 11.188811188811188,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 54.6875,
+          "recall": 42.944785276073624,
+          "f1": 48.10996563573883,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 18.62348178137652,
+          "recall": 56.79012345679012,
+          "f1": 28.04878048780488,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 11.11111111111111,
+          "recall": 40.0,
+          "f1": 17.391304347826086,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 97.82016348773843,
+          "recall": 52.639296187683286,
+          "f1": 68.4461391801716,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 19.148936170212767,
+          "recall": 69.23076923076923,
+          "f1": 30.0,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 8,
+          "Exploits": 14,
+          "Fuzzers": 7,
+          "Generic": 3,
+          "Normal": 1,
+          "Reconnaissance": 0
+        },
+        "Exploits": {
+          "DoS": 30,
+          "Exploits": 70,
+          "Fuzzers": 24,
+          "Generic": 23,
+          "Normal": 3,
+          "Reconnaissance": 13
+        },
+        "Fuzzers": {
+          "DoS": 11,
+          "Exploits": 7,
+          "Fuzzers": 46,
+          "Generic": 7,
+          "Normal": 4,
+          "Reconnaissance": 6
+        },
+        "Generic": {
+          "DoS": 1,
+          "Exploits": 6,
+          "Fuzzers": 1,
+          "Generic": 6,
+          "Normal": 0,
+          "Reconnaissance": 1
+        },
+        "Normal": {
+          "DoS": 54,
+          "Exploits": 29,
+          "Fuzzers": 169,
+          "Generic": 15,
+          "Normal": 359,
+          "Reconnaissance": 56
+        },
+        "Reconnaissance": {
+          "DoS": 6,
+          "Exploits": 2,
+          "Fuzzers": 0,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 18
+        }
+      }
+    },
+    "Numeric-kNN (zscore, k=3)": {
+      "n": 1000,
+      "accuracy": 47.5,
+      "macro_f1": 31.213157132209695,
+      "per_class": {
+        "DoS": {
+          "precision": 6.923076923076923,
+          "recall": 27.27272727272727,
+          "f1": 11.042944785276074,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 59.183673469387756,
+          "recall": 53.37423312883436,
+          "f1": 56.12903225806451,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 16.95906432748538,
+          "recall": 35.80246913580247,
+          "f1": 23.015873015873016,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 7.6923076923076925,
+          "recall": 40.0,
+          "f1": 12.903225806451612,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 96.47058823529412,
+          "recall": 48.09384164222874,
+          "f1": 64.18786692759295,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 11.940298507462686,
+          "recall": 61.53846153846154,
+          "f1": 20.0,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 9,
+          "Exploits": 14,
+          "Fuzzers": 2,
+          "Generic": 3,
+          "Normal": 1,
+          "Reconnaissance": 4
+        },
+        "Exploits": {
+          "DoS": 26,
+          "Exploits": 87,
+          "Fuzzers": 8,
+          "Generic": 16,
+          "Normal": 4,
+          "Reconnaissance": 22
+        },
+        "Fuzzers": {
+          "DoS": 13,
+          "Exploits": 4,
+          "Fuzzers": 29,
+          "Generic": 11,
+          "Normal": 5,
+          "Reconnaissance": 19
+        },
+        "Generic": {
+          "DoS": 2,
+          "Exploits": 1,
+          "Fuzzers": 3,
+          "Generic": 6,
+          "Normal": 0,
+          "Reconnaissance": 3
+        },
+        "Normal": {
+          "DoS": 78,
+          "Exploits": 38,
+          "Fuzzers": 126,
+          "Generic": 42,
+          "Normal": 328,
+          "Reconnaissance": 70
+        },
+        "Reconnaissance": {
+          "DoS": 2,
+          "Exploits": 3,
+          "Fuzzers": 3,
+          "Generic": 0,
+          "Normal": 2,
+          "Reconnaissance": 16
+        }
+      }
+    },
+    "Numeric-kNN (log-zscore, k=3)": {
+      "n": 1000,
+      "accuracy": 47.3,
+      "macro_f1": 31.46898196803801,
+      "per_class": {
+        "DoS": {
+          "precision": 10.084033613445378,
+          "recall": 36.36363636363637,
+          "f1": 15.789473684210526,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 62.616822429906534,
+          "recall": 41.104294478527606,
+          "f1": 49.629629629629626,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 17.901234567901234,
+          "recall": 35.80246913580247,
+          "f1": 23.868312757201647,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 6.5420560747663545,
+          "recall": 46.666666666666664,
+          "f1": 11.475409836065573,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 94.67787114845937,
+          "recall": 49.56011730205279,
+          "f1": 65.06256015399423,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 13.513513513513514,
+          "recall": 76.92307692307693,
+          "f1": 22.988505747126435,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 12,
+          "Exploits": 8,
+          "Fuzzers": 7,
+          "Generic": 4,
+          "Normal": 1,
+          "Reconnaissance": 1
+        },
+        "Exploits": {
+          "DoS": 26,
+          "Exploits": 67,
+          "Fuzzers": 17,
+          "Generic": 23,
+          "Normal": 5,
+          "Reconnaissance": 25
+        },
+        "Fuzzers": {
+          "DoS": 9,
+          "Exploits": 5,
+          "Fuzzers": 29,
+          "Generic": 7,
+          "Normal": 11,
+          "Reconnaissance": 20
+        },
+        "Generic": {
+          "DoS": 1,
+          "Exploits": 3,
+          "Fuzzers": 0,
+          "Generic": 7,
+          "Normal": 1,
+          "Reconnaissance": 3
+        },
+        "Normal": {
+          "DoS": 69,
+          "Exploits": 24,
+          "Fuzzers": 106,
+          "Generic": 66,
+          "Normal": 338,
+          "Reconnaissance": 79
+        },
+        "Reconnaissance": {
+          "DoS": 2,
+          "Exploits": 0,
+          "Fuzzers": 3,
+          "Generic": 0,
+          "Normal": 1,
+          "Reconnaissance": 20
+        }
+      }
+    },
+    "Gower-kNN (mixed, k=3)": {
+      "n": 1000,
+      "accuracy": 46.6,
+      "macro_f1": 30.77957682483545,
+      "per_class": {
+        "DoS": {
+          "precision": 6.802721088435375,
+          "recall": 30.303030303030305,
+          "f1": 11.11111111111111,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 83.11688311688312,
+          "recall": 39.263803680981596,
+          "f1": 53.333333333333336,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 15.555555555555555,
+          "recall": 34.5679012345679,
+          "f1": 21.455938697318008,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 8.333333333333332,
+          "recall": 40.0,
+          "f1": 13.793103448275861,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 94.6927374301676,
+          "recall": 49.70674486803519,
+          "f1": 65.1923076923077,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 11.44578313253012,
+          "recall": 73.07692307692307,
+          "f1": 19.791666666666664,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 10,
+          "Exploits": 9,
+          "Fuzzers": 3,
+          "Generic": 2,
+          "Normal": 4,
+          "Reconnaissance": 5
+        },
+        "Exploits": {
+          "DoS": 31,
+          "Exploits": 64,
+          "Fuzzers": 16,
+          "Generic": 14,
+          "Normal": 5,
+          "Reconnaissance": 33
+        },
+        "Fuzzers": {
+          "DoS": 15,
+          "Exploits": 0,
+          "Fuzzers": 28,
+          "Generic": 4,
+          "Normal": 10,
+          "Reconnaissance": 24
+        },
+        "Generic": {
+          "DoS": 2,
+          "Exploits": 1,
+          "Fuzzers": 1,
+          "Generic": 6,
+          "Normal": 0,
+          "Reconnaissance": 5
+        },
+        "Normal": {
+          "DoS": 86,
+          "Exploits": 3,
+          "Fuzzers": 130,
+          "Generic": 44,
+          "Normal": 339,
+          "Reconnaissance": 80
+        },
+        "Reconnaissance": {
+          "DoS": 3,
+          "Exploits": 0,
+          "Fuzzers": 2,
+          "Generic": 2,
+          "Normal": 0,
+          "Reconnaissance": 19
+        }
+      }
+    },
+    "Blind-Ratio CART (depth=3)": {
+      "n": 1000,
+      "accuracy": 51.300000000000004,
+      "macro_f1": 29.545433632390157,
+      "per_class": {
+        "DoS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 26.443202979515828,
+          "recall": 87.11656441717791,
+          "f1": 40.57142857142857,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 4.444444444444445,
+          "recall": 26.666666666666668,
+          "f1": 7.6190476190476195,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 100.0,
+          "recall": 51.759530791788855,
+          "f1": 68.21256038647343,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 70.0,
+          "recall": 53.84615384615385,
+          "f1": 60.86956521739131,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 0,
+          "Exploits": 29,
+          "Fuzzers": 0,
+          "Generic": 4,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Exploits": {
+          "DoS": 0,
+          "Exploits": 142,
+          "Fuzzers": 0,
+          "Generic": 21,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Fuzzers": {
+          "DoS": 0,
+          "Exploits": 71,
+          "Fuzzers": 0,
+          "Generic": 8,
+          "Normal": 0,
+          "Reconnaissance": 2
+        },
+        "Generic": {
+          "DoS": 0,
+          "Exploits": 11,
+          "Fuzzers": 0,
+          "Generic": 4,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Normal": {
+          "DoS": 0,
+          "Exploits": 272,
+          "Fuzzers": 0,
+          "Generic": 53,
+          "Normal": 353,
+          "Reconnaissance": 4
+        },
+        "Reconnaissance": {
+          "DoS": 0,
+          "Exploits": 12,
+          "Fuzzers": 0,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 14
+        }
+      }
+    },
+    "Trustee (RF->Tree d=3)": {
+      "n": 1000,
+      "accuracy": 32.4,
+      "macro_f1": 22.07741442937878,
+      "per_class": {
+        "DoS": {
+          "precision": 0.625,
+          "recall": 3.0303030303030303,
+          "f1": 1.0362694300518136,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 54.93827160493827,
+          "recall": 54.601226993865026,
+          "f1": 54.769230769230774,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 14.432989690721648,
+          "recall": 17.28395061728395,
+          "f1": 15.730337078651685,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 0.53475935828877,
+          "recall": 6.666666666666667,
+          "f1": 0.9900990099009901,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 100.0,
+          "recall": 29.91202346041056,
+          "f1": 46.04966139954853,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 7.894736842105263,
+          "recall": 57.692307692307686,
+          "f1": 13.88888888888889,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 1,
+          "Exploits": 19,
+          "Fuzzers": 4,
+          "Generic": 5,
+          "Normal": 0,
+          "Reconnaissance": 4
+        },
+        "Exploits": {
+          "DoS": 3,
+          "Exploits": 89,
+          "Fuzzers": 8,
+          "Generic": 26,
+          "Normal": 0,
+          "Reconnaissance": 37
+        },
+        "Fuzzers": {
+          "DoS": 5,
+          "Exploits": 12,
+          "Fuzzers": 14,
+          "Generic": 25,
+          "Normal": 0,
+          "Reconnaissance": 25
+        },
+        "Generic": {
+          "DoS": 2,
+          "Exploits": 8,
+          "Fuzzers": 0,
+          "Generic": 1,
+          "Normal": 0,
+          "Reconnaissance": 4
+        },
+        "Normal": {
+          "DoS": 149,
+          "Exploits": 30,
+          "Fuzzers": 70,
+          "Generic": 124,
+          "Normal": 204,
+          "Reconnaissance": 105
+        },
+        "Reconnaissance": {
+          "DoS": 0,
+          "Exploits": 4,
+          "Fuzzers": 1,
+          "Generic": 6,
+          "Normal": 0,
+          "Reconnaissance": 15
+        }
+      }
+    },
+    "VLEG-CR v2 Relational-Tree": {
+      "n": 1000,
+      "accuracy": 50.8,
+      "macro_f1": 35.56759805217744,
+      "per_class": {
+        "DoS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 46.568627450980394,
+          "recall": 58.282208588957054,
+          "f1": 51.771117166212534,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 16.117216117216117,
+          "recall": 54.32098765432099,
+          "f1": 24.858757062146893,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 4.57516339869281,
+          "recall": 46.666666666666664,
+          "f1": 8.333333333333332,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 100.0,
+          "recall": 51.02639296187683,
+          "f1": 67.57281553398057,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 70.0,
+          "recall": 53.84615384615385,
+          "f1": 60.86956521739131,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 0,
+          "Exploits": 19,
+          "Fuzzers": 9,
+          "Generic": 5,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Exploits": {
+          "DoS": 0,
+          "Exploits": 95,
+          "Fuzzers": 30,
+          "Generic": 38,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Fuzzers": {
+          "DoS": 2,
+          "Exploits": 13,
+          "Fuzzers": 44,
+          "Generic": 20,
+          "Normal": 0,
+          "Reconnaissance": 2
+        },
+        "Generic": {
+          "DoS": 0,
+          "Exploits": 5,
+          "Fuzzers": 3,
+          "Generic": 7,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Normal": {
+          "DoS": 0,
+          "Exploits": 65,
+          "Fuzzers": 183,
+          "Generic": 82,
+          "Normal": 348,
+          "Reconnaissance": 4
+        },
+        "Reconnaissance": {
+          "DoS": 0,
+          "Exploits": 7,
+          "Fuzzers": 4,
+          "Generic": 1,
+          "Normal": 0,
+          "Reconnaissance": 14
+        }
+      }
+    },
+    "VLEG-CR v2 Sparse-Rule-Scorer": {
+      "n": 1000,
+      "accuracy": 47.5,
+      "macro_f1": 32.33597022734382,
+      "per_class": {
+        "DoS": {
+          "precision": 5.063291139240507,
+          "recall": 12.121212121212121,
+          "f1": 7.142857142857142,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 70.87378640776699,
+          "recall": 44.785276073619634,
+          "f1": 54.88721804511278,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 19.11764705882353,
+          "recall": 64.19753086419753,
+          "f1": 29.461756373937675,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 6.315789473684211,
+          "recall": 40.0,
+          "f1": 10.909090909090908,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 99.06542056074767,
+          "recall": 46.62756598240469,
+          "f1": 63.409770687936195,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 16.923076923076923,
+          "recall": 84.61538461538461,
+          "f1": 28.205128205128204,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 4,
+          "Exploits": 14,
+          "Fuzzers": 5,
+          "Generic": 9,
+          "Normal": 0,
+          "Reconnaissance": 1
+        },
+        "Exploits": {
+          "DoS": 18,
+          "Exploits": 73,
+          "Fuzzers": 23,
+          "Generic": 27,
+          "Normal": 3,
+          "Reconnaissance": 19
+        },
+        "Fuzzers": {
+          "DoS": 4,
+          "Exploits": 1,
+          "Fuzzers": 52,
+          "Generic": 7,
+          "Normal": 0,
+          "Reconnaissance": 17
+        },
+        "Generic": {
+          "DoS": 1,
+          "Exploits": 3,
+          "Fuzzers": 3,
+          "Generic": 6,
+          "Normal": 0,
+          "Reconnaissance": 2
+        },
+        "Normal": {
+          "DoS": 52,
+          "Exploits": 12,
+          "Fuzzers": 185,
+          "Generic": 46,
+          "Normal": 318,
+          "Reconnaissance": 69
+        },
+        "Reconnaissance": {
+          "DoS": 0,
+          "Exploits": 0,
+          "Fuzzers": 4,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 22
+        }
+      }
+    },
+    "VLEG-CR v2 Gated+CART": {
+      "n": 1000,
+      "accuracy": 51.5,
+      "macro_f1": 35.57141844786953,
+      "per_class": {
+        "DoS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 47.84688995215311,
+          "recall": 61.34969325153374,
+          "f1": 53.76344086021505,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 15.360501567398119,
+          "recall": 60.49382716049383,
+          "f1": 24.5,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 3.8461538461538463,
+          "recall": 26.666666666666668,
+          "f1": 6.722689075630252,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 100.0,
+          "recall": 51.02639296187683,
+          "f1": 67.57281553398057,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 70.0,
+          "recall": 53.84615384615385,
+          "f1": 60.86956521739131,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 0,
+          "Exploits": 19,
+          "Fuzzers": 14,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Exploits": {
+          "DoS": 0,
+          "Exploits": 100,
+          "Fuzzers": 50,
+          "Generic": 13,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Fuzzers": {
+          "DoS": 0,
+          "Exploits": 13,
+          "Fuzzers": 49,
+          "Generic": 17,
+          "Normal": 0,
+          "Reconnaissance": 2
+        },
+        "Generic": {
+          "DoS": 0,
+          "Exploits": 5,
+          "Fuzzers": 6,
+          "Generic": 4,
+          "Normal": 0,
+          "Reconnaissance": 0
+        },
+        "Normal": {
+          "DoS": 0,
+          "Exploits": 65,
+          "Fuzzers": 196,
+          "Generic": 69,
+          "Normal": 348,
+          "Reconnaissance": 4
+        },
+        "Reconnaissance": {
+          "DoS": 0,
+          "Exploits": 7,
+          "Fuzzers": 4,
+          "Generic": 1,
+          "Normal": 0,
+          "Reconnaissance": 14
+        }
+      }
+    },
+    "VLEG-CR-NS v2 (Unified)": {
+      "n": 1000,
+      "accuracy": 49.3,
+      "macro_f1": 33.4995595044905,
+      "per_class": {
+        "DoS": {
+          "precision": 7.758620689655173,
+          "recall": 27.27272727272727,
+          "f1": 12.080536912751679,
+          "support": 33
+        },
+        "Exploits": {
+          "precision": 76.69902912621359,
+          "recall": 48.466257668711656,
+          "f1": 59.3984962406015,
+          "support": 163
+        },
+        "Fuzzers": {
+          "precision": 15.354330708661418,
+          "recall": 48.148148148148145,
+          "f1": 23.283582089552237,
+          "support": 81
+        },
+        "Generic": {
+          "precision": 10.714285714285714,
+          "recall": 40.0,
+          "f1": 16.901408450704224,
+          "support": 15
+        },
+        "Normal": {
+          "precision": 98.84726224783861,
+          "recall": 50.29325513196481,
+          "f1": 66.66666666666666,
+          "support": 682
+        },
+        "Reconnaissance": {
+          "precision": 13.709677419354838,
+          "recall": 65.38461538461539,
+          "f1": 22.666666666666664,
+          "support": 26
+        }
+      },
+      "confusion": {
+        "DoS": {
+          "DoS": 9,
+          "Exploits": 10,
+          "Fuzzers": 6,
+          "Generic": 4,
+          "Normal": 0,
+          "Reconnaissance": 4
+        },
+        "Exploits": {
+          "DoS": 26,
+          "Exploits": 79,
+          "Fuzzers": 22,
+          "Generic": 12,
+          "Normal": 1,
+          "Reconnaissance": 23
+        },
+        "Fuzzers": {
+          "DoS": 15,
+          "Exploits": 3,
+          "Fuzzers": 39,
+          "Generic": 7,
+          "Normal": 2,
+          "Reconnaissance": 15
+        },
+        "Generic": {
+          "DoS": 1,
+          "Exploits": 0,
+          "Fuzzers": 4,
+          "Generic": 6,
+          "Normal": 1,
+          "Reconnaissance": 3
+        },
+        "Normal": {
+          "DoS": 64,
+          "Exploits": 7,
+          "Fuzzers": 179,
+          "Generic": 27,
+          "Normal": 343,
+          "Reconnaissance": 62
+        },
+        "Reconnaissance": {
+          "DoS": 1,
+          "Exploits": 4,
+          "Fuzzers": 4,
+          "Generic": 0,
+          "Normal": 0,
+          "Reconnaissance": 17
+        }
+      }
+    }
+  },
+  "ns_v2_rule_coverage_pct": 0.0
+}

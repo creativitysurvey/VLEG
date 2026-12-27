@@ -1,0 +1,187 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261021_001,ALL,"Relational & Rule Definitions:
+  rel_load_ratio := (sload + 1) / (dload + 1)  # Bandwidth asymmetry between source and destination bitrates.
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_inpkt_ratio := (sinpkt + 1) / (dinpkt + 1)  # Inter-packet timing asymmetry between initiator and responder.
+  rel_total_bytes_per_pkt := (sbytes + dbytes) / (spkts + dpkts + 1)  # Overall average packet size across the bidirectional flow.
+  rel_byte_ratio := (sbytes + 1) / (dbytes + 1)  # Directional byte asymmetry (exfiltration, scanning, or one-way flood vs. balanced reply).
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 4
+|--- sttl >  46.50
+|   |--- rel_total_bytes_per_pkt <= 52.63
+|   |   |--- dpkts <= 7.00
+|   |   |   |--- rel_byte_ratio <= 58.51
+|   |   |   |   |--- class: 0
+|   |   |   |--- rel_byte_ratio >  58.51
+|   |   |   |   |--- class: 3
+|   |   |--- dpkts >  7.00
+|   |   |   |--- class: 5
+|   |--- rel_total_bytes_per_pkt >  52.63
+|   |   |--- dbytes <= 1239.00
+|   |   |   |--- sbytes <= 997.00
+|   |   |   |   |--- class: 1
+|   |   |   |--- sbytes >  997.00
+|   |   |   |   |--- class: 2
+|   |   |--- dbytes >  1239.00
+|   |   |   |--- dmean <= 190.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- dmean >  190.50
+|   |   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_002,ALL,"|--- sttl <= 46.50
+|   |--- class: 4
+|--- sttl >  46.50
+|   |--- dbytes <= 897.00
+|   |   |--- sloss <= 2.50
+|   |   |   |--- class: 5
+|   |   |--- sloss >  2.50
+|   |   |   |--- class: 2
+|   |--- dbytes >  897.00
+|   |   |--- response_body_len <= 183.00
+|   |   |   |--- class: 0
+|   |   |--- response_body_len >  183.00
+|   |   |   |--- class: 3
+",,,,,,,,,
+AUDIT_20261020_003,ALL,"|--- sttl <= 46.50
+|   |--- class: 4
+|--- sttl >  46.50
+|   |--- sbytes <= 565.00
+|   |   |--- sbytes <= 549.00
+|   |   |   |--- class: 3
+|   |   |--- sbytes >  549.00
+|   |   |   |--- class: 5
+|   |--- sbytes >  565.00
+|   |   |--- service==- <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- service==- >  0.50
+|   |   |   |--- class: 2
+",,,,,,,,,
+AUDIT_20261021_004,DoS,"if proto == ""tcp"" and (sload + 1) / (dload + 1) > 150 then label = DoS. Rationale: TCP protocol with disproportionately large sent bytes and load compared to received bytes and load, characteristic of a denial-of-service attack.",1,0,,,,,,,
+AUDIT_20261020_005,ALL,"Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 4
+|--- sttl >  46.50
+|   |--- sbytes <= 565.00
+|   |   |--- sbytes <= 549.00
+|   |   |   |--- sinpkt <= 0.01
+|   |   |   |   |--- class: 0
+|   |   |   |--- sinpkt >  0.01
+|   |   |   |   |--- class: 3
+|   |   |--- sbytes >  549.00
+|   |   |   |--- class: 5
+|   |--- sbytes >  565.00
+|   |   |--- service==- <= 0.50
+|   |   |   |--- response_body_len <= 7805.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- response_body_len >  7805.50
+|   |   |   |   |--- class: 3
+|   |   |--- service==- >  0.50
+|   |   |   |--- synack <= 0.04
+|   |   |   |   |--- class: 3
+|   |   |   |--- synack >  0.04
+|   |   |   |   |--- class: 2
+",,,,,,,,,
+AUDIT_20261020_006,ALL,"|--- sload <= 5353.54
+|   |--- synack <= 0.02
+|   |   |--- class: 0
+|   |--- synack >  0.02
+|   |   |--- class: 5
+|--- sload >  5353.54
+|   |--- sttl <= 46.50
+|   |   |--- class: 4
+|   |--- sttl >  46.50
+|   |   |--- service==- <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- service==- >  0.50
+|   |   |   |--- class: 2
+",,,,,,,,,
+AUDIT_20261021_007,ALL,"|--- sttl <= 46.50
+|   |--- class: 4
+|--- sttl >  46.50
+|   |--- sbytes <= 611.00
+|   |   |--- dpkts <= 7.00
+|   |   |   |--- class: 0
+|   |   |--- dpkts >  7.00
+|   |   |   |--- class: 5
+|   |--- sbytes >  611.00
+|   |   |--- dbytes <= 1239.00
+|   |   |   |--- class: 2
+|   |   |--- dbytes >  1239.00
+|   |   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261021_008,ALL,"|--- smean <= 56.50
+|   |--- dinpkt <= 55.85
+|   |   |--- class: 1
+|   |--- dinpkt >  55.85
+|   |   |--- class: 5
+|--- smean >  56.50
+|   |--- smean <= 77.50
+|   |   |--- sload <= 7842095.75
+|   |   |   |--- class: 4
+|   |   |--- sload >  7842095.75
+|   |   |   |--- class: 3
+|   |--- smean >  77.50
+|   |   |--- dbytes <= 1099.00
+|   |   |   |--- class: 2
+|   |   |--- dbytes >  1099.00
+|   |   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261022_009,DoS,"if proto == ""tcp"" and (sbytes + 1) / (dbytes + 1) > 180 then label = DoS. Rationale: TCP flows with significantly more source load and bytes than destination load and bytes are indicative of a Denial-of-Service attack, where the attacker attempts to overwhelm the target system with traffic.",1,0,,,,,,,
+AUDIT_20261021_010,Exploits,"if proto == ""tcp"" and abs(sttl - dttl) > 19 and (sload + 1) / (dload + 1) > 8.9 then label = Exploits. Rationale: TCP flows with significant TTL differences and high upload-to-download load ratios are indicative of exploit attempts, which often involve unusual packet timing and data transfer patterns.",3,0,,,,,,,
+AUDIT_20261020_011,DoS,"if (smean + 1) / (dmean + 1) > 27 and proto == ""tcp"" then label = DoS. Rationale: High sender-to-receiver byte and mean packet size ratios, combined with the use of the TCP protocol, indicate potential DoS attack patterns, overwhelming the receiver with an unusually large amount of data relative to what is being sent back, characteristic of TCP-based DoS attacks.",1,0,,,,,,,
+AUDIT_20261022_012,ALL,"Relational & Rule Definitions:
+  rel_total_bytes_per_pkt := (sbytes + dbytes) / (spkts + dpkts + 1)  # Overall average packet size across the bidirectional flow.
+  rel_byte_ratio := (sbytes + 1) / (dbytes + 1)  # Directional byte asymmetry (exfiltration, scanning, or one-way flood vs. balanced reply).
+  rel_loss_rate := (sloss + dloss) / (spkts + dpkts + 1)  # Retransmission/loss fraction over total packets in the flow.
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 4
+|--- sttl >  46.50
+|   |--- rel_total_bytes_per_pkt <= 75.94
+|   |   |--- rel_byte_ratio <= 1.55
+|   |   |   |--- djit <= 387.66
+|   |   |   |   |--- class: 2
+|   |   |   |--- djit >  387.66
+|   |   |   |   |--- class: 1
+|   |   |--- rel_byte_ratio >  1.55
+|   |   |   |--- rel_total_bytes_per_pkt <= 47.75
+|   |   |   |   |--- class: 2
+|   |   |   |--- rel_total_bytes_per_pkt >  47.75
+|   |   |   |   |--- class: 5
+|   |--- rel_total_bytes_per_pkt >  75.94
+|   |   |--- service==- <= 0.50
+|   |   |   |--- dinpkt <= 37.03
+|   |   |   |   |--- class: 3
+|   |   |   |--- dinpkt >  37.03
+|   |   |   |   |--- class: 0
+|   |   |--- service==- >  0.50
+|   |   |   |--- dload <= 19154.71
+|   |   |   |   |--- class: 2
+|   |   |   |--- dload >  19154.71
+|   |   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_013,ALL,"|--- dbytes <= 389.00
+|   |--- smean <= 95.50
+|   |   |--- synack <= 0.12
+|   |   |   |--- class: 5
+|   |   |--- synack >  0.12
+|   |   |   |--- class: 4
+|   |--- smean >  95.50
+|   |   |--- class: 3
+|--- dbytes >  389.00
+|   |--- dur <= 0.19
+|   |   |--- class: 4
+|   |--- dur >  0.19
+|   |   |--- dloss <= 9.50
+|   |   |   |--- class: 0
+|   |   |--- dloss >  9.50
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_014,DoS,"if proto == ""tcp"" and (sbytes + 1) / (dbytes + 1) > 81 and abs(sttl - dttl) > 19 then label = DoS. Rationale: High sender byte ratio and significant TTL difference indicate potential DoS attack via TCP protocol.",2,0,,,,,,,

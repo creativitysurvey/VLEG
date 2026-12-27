@@ -1,0 +1,120 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261021_001,MALICIOUS,"if (sbytes + 1) / (dbytes + 1) > 1.1 and (spkts + 1) / (dpkts + 1) >= 1.1 and (sload + 1) / (dload + 1) < 7.304 then label = MALICIOUS. Rationale: The rule leverages the higher byte ratio from source to destination, a slightly higher packet ratio, and a lower load ratio, indicative of potential malicious activity in TCP flows while excluding benign traffic.",8,0,,,,,,,
+AUDIT_20261021_002,ALL,"|--- tcprtt <= 0.10
+|   |--- class: 0
+|--- tcprtt >  0.10
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_003,ALL,"Decision Tree:
+|--- ackdat <= 0.00
+|   |--- class: 0
+|--- ackdat >  0.00
+|   |--- sload <= 16798.61
+|   |   |--- class: 1
+|   |--- sload >  16798.61
+|   |   |--- sbytes <= 2533.00
+|   |   |   |--- class: 0
+|   |   |--- sbytes >  2533.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_004,ALL,"|--- ackdat <= 0.00
+|   |--- class: 0
+|--- ackdat >  0.00
+|   |--- sinpkt <= 39.92
+|   |   |--- class: 0
+|   |--- sinpkt >  39.92
+|   |   |--- sload <= 19560.04
+|   |   |   |--- class: 1
+|   |   |--- sload >  19560.04
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_005,MALICIOUS,"if (spkts + 1) / (dpkts + 1) >= 2.2 then label = MALICIOUS. Rationale: The rule identifies flows where the sender sends significantly more bytes and packets relative to the receiver, indicative of potential malicious activity.
+
+This rule aims to capture the essence of the target class by focusing on the ratio of sent bytes and packets compared to received ones, which is a strong indicator of potentially malicious behavior in network traffic.",4,0,,,,,,,
+AUDIT_20261022_006,ALL,"Relational & Rule Definitions:
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_sjit_per_sinpkt := sjit / (sinpkt + 1)  # Normalized sender jitter relative to sender inter-packet arrival time.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- rel_pkt_ratio <= 1.51
+|   |   |--- class: 1
+|   |--- rel_pkt_ratio >  1.51
+|   |   |--- sjit <= 3239.50
+|   |   |   |--- class: 1
+|   |   |--- sjit >  3239.50
+|   |   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261021_007,MALICIOUS,"if (spkts + 1) / (dpkts + 1) >= 1.4 and (smean + 1) / (dmean + 1) <= 8.7 then label = MALICIOUS. Rationale: The rule leverages the characteristics of TCP flows where the sender bytes significantly exceed the receiver bytes, the sender packets are notably more than the receiver packets, and the mean packet sizes ratio is within a specific range, indicative of potential malicious activity while excluding benign flows.",5,0,,,,,,,
+AUDIT_20261022_008,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- smean <= 309.50
+|   |   |--- tcprtt <= 0.20
+|   |   |   |--- class: 1
+|   |   |--- tcprtt >  0.20
+|   |   |   |--- class: 0
+|   |--- smean >  309.50
+|   |   |--- smean <= 951.00
+|   |   |   |--- class: 0
+|   |   |--- smean >  951.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_009,ALL,"|--- tcprtt <= 0.05
+|   |--- class: 0
+|--- tcprtt >  0.05
+|   |--- sbytes <= 869.00
+|   |   |--- class: 0
+|   |--- sbytes >  869.00
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_010,MALICIOUS,"if abs(sttl - dttl) > 19 and (sload + 1) / (dload + 1) < 0.53 then label = MALICIOUS. Rationale: The rule leverages the significant difference in TTL values between source and destination, along with a lower source load compared to the destination, indicating potential malicious activity in TCP flows.",4,0,,,,,,,
+AUDIT_20261020_011,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261021_012,BENIGN,"if (sbytes + 1) / (dbytes + 1) <= 0.94 and abs(sttl - dttl) == 2 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign TCP flows where the ratio of sent to received bytes and packets is balanced, and the TTL difference between source and destination is consistent with normal network behavior.",8,0,,,,,,,
+AUDIT_20261022_013,MALICIOUS,[[dttl=252.0^service==-=0.0] V [dmean=<44.0]],,,,,,,,,
+AUDIT_20261022_014,BENIGN,"if (spkts + 1) / (dpkts + 1) >= 1.6 and (sload + 1) / (dload + 1) < 77 then label = BENIGN. Rationale: TCP flows with significantly higher source bytes and packets compared to destination, along with a controlled source load ratio, indicate benign traffic patterns typical of normal data transfer operations.",3,0,,,,,,,
+AUDIT_20261022_015,BENIGN,"if (spkts + 1) / (dpkts + 1) <= 1.1 and abs(sttl - dttl) <= 19 then label = BENIGN. Rationale: These conditions ensure that the ratio of sent to received bytes and packets is within a reasonable range, and the TTL difference between source and destination is small, indicative of normal network behavior for benign flows.",10,0,,,,,,,
+AUDIT_20261021_016,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261020_017,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- service==ftp <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- service==ftp >  0.50
+|   |   |   |--- class: 0
+|   |--- synack >  0.09
+|   |   |--- service==http <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- service==http >  0.50
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_018,ALL,"|--- sload <= 10802.19
+|   |--- class: 1
+|--- sload >  10802.19
+|   |--- synack <= 0.12
+|   |   |--- class: 0
+|   |--- synack >  0.12
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_019,ALL,"Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- sbytes <= 704.00
+|   |   |   |--- class: 0
+|   |   |--- sbytes >  704.00
+|   |   |   |--- class: 1
+|   |--- synack >  0.09
+|   |   |--- sload <= 7915.46
+|   |   |   |--- class: 0
+|   |   |--- sload >  7915.46
+|   |   |   |--- class: 0
+",,,,,,,,,

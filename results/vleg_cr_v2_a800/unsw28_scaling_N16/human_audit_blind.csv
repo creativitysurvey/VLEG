@@ -1,0 +1,81 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261021_001,ALL,"Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- sload <= 16676.59
+|   |   |--- class: 1
+|   |--- sload >  16676.59
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261022_002,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261020_003,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- service==ftp <= 0.50
+|   |   |--- class: 1
+|   |--- service==ftp >  0.50
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261021_004,BENIGN,if (sbytes + 1) / (dbytes + 1) > 0.51 and (smean + 1) / (dmean + 1) < 0.78 then label = BENIGN. Rationale: TCP flows with relatively balanced byte ratios and mean packet sizes are likely benign.,3,0,,,,,,,
+AUDIT_20261020_005,ALL,"Relational & Rule Definitions:
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_load_ratio := (sload + 1) / (dload + 1)  # Bandwidth asymmetry between source and destination bitrates.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- service==ftp <= 0.50
+|   |   |--- class: 1
+|   |--- service==ftp >  0.50
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261020_006,MALICIOUS,[[dloss=1.0]],,,,,,,,,
+AUDIT_20261021_007,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- sload <= 16676.59
+|   |   |--- class: 1
+|   |--- sload >  16676.59
+|   |   |--- dbytes <= 311.00
+|   |   |   |--- class: 1
+|   |   |--- dbytes >  311.00
+|   |   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261021_008,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261021_009,ALL,"|--- dttl <= 140.50
+|   |--- class: 0
+|--- dttl >  140.50
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_010,ALL,"|--- sbytes <= 505.00
+|   |--- class: 1
+|--- sbytes >  505.00
+|   |--- class: 0
+",,,,,,,,,
+AUDIT_20261020_011,BENIGN,"if (sbytes + 1) / (dbytes + 1) > 1.5 and (sload + 1) / (dload + 1) < 2.8 then label = BENIGN. Rationale: Benign flows tend to have relatively balanced byte and load ratios, with a mix of TCP and UDP protocols.",2,0,,,,,,,
+AUDIT_20261022_012,ALL,"Decision Tree:
+|--- synack <= 0.01
+|   |--- class: 0
+|--- synack >  0.01
+|   |--- sload <= 59270.49
+|   |   |--- class: 1
+|   |--- sload >  59270.49
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261022_013,ALL,"|--- synack <= 0.01
+|   |--- class: 0
+|--- synack >  0.01
+|   |--- dloss <= 0.50
+|   |   |--- class: 0
+|   |--- dloss >  0.50
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_014,ALL,"|--- dur <= 0.96
+|   |--- class: 0
+|--- dur >  0.96
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_015,MALICIOUS,"if (sload + 1) / (dload + 1) > 28 then label = MALICIOUS. Rationale: TCP flows with a significant source-to-destination load imbalance are indicative of malicious activity, potentially involving data exfiltration or unauthorized access.",2,0,,,,,,,

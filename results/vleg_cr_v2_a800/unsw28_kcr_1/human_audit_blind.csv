@@ -1,0 +1,111 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261020_001,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- service==ftp <= 0.50
+|   |   |--- class: 1
+|   |--- service==ftp >  0.50
+|   |   |--- class: 0
+",,,,,,,,,
+AUDIT_20261022_002,ALL,"Relational & Rule Definitions:
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
+  rel_sjit_per_sinpkt := sjit / (sinpkt + 1)  # Normalized sender jitter relative to sender inter-packet arrival time.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_ttl_diff := sttl - dttl  # Signed source-minus-destination TTL differential capturing spoofed/one-way hops or OS mismatch.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- smean <= 309.50
+|   |   |--- synack <= 0.11
+|   |   |   |--- class: 1
+|   |   |--- synack >  0.11
+|   |   |   |--- class: 0
+|   |--- smean >  309.50
+|   |   |--- smean <= 951.00
+|   |   |   |--- class: 0
+|   |   |--- smean >  951.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_003,MALICIOUS,[[dttl=252.0^service==-=0.0] V [dmean=<44.0]],,,,,,,,,
+AUDIT_20261021_004,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261021_005,ALL,"Decision Tree:
+|--- ackdat <= 0.00
+|   |--- class: 0
+|--- ackdat >  0.00
+|   |--- sload <= 16798.61
+|   |   |--- class: 1
+|   |--- sload >  16798.61
+|   |   |--- sbytes <= 2533.00
+|   |   |   |--- class: 0
+|   |   |--- sbytes >  2533.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_006,ALL,"|--- tcprtt <= 0.05
+|   |--- class: 0
+|--- tcprtt >  0.05
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_007,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261022_008,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- smean <= 309.50
+|   |   |--- tcprtt <= 0.20
+|   |   |   |--- class: 1
+|   |   |--- tcprtt >  0.20
+|   |   |   |--- class: 0
+|   |--- smean >  309.50
+|   |   |--- smean <= 951.00
+|   |   |   |--- class: 0
+|   |   |--- smean >  951.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_009,ALL,"|--- ackdat <= 0.00
+|   |--- class: 0
+|--- ackdat >  0.00
+|   |--- sinpkt <= 39.92
+|   |   |--- class: 0
+|   |--- sinpkt >  39.92
+|   |   |--- sload <= 19560.04
+|   |   |   |--- class: 1
+|   |   |--- sload >  19560.04
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_010,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- service==ftp <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- service==ftp >  0.50
+|   |   |   |--- class: 0
+|   |--- synack >  0.09
+|   |   |--- service==http <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- service==http >  0.50
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_011,ALL,"|--- dur <= 0.59
+|   |--- class: 0
+|--- dur >  0.59
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_012,ALL,"Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- sbytes <= 704.00
+|   |   |   |--- class: 0
+|   |   |--- sbytes >  704.00
+|   |   |   |--- class: 1
+|   |--- synack >  0.09
+|   |   |--- sload <= 7915.46
+|   |   |   |--- class: 0
+|   |   |--- sload >  7915.46
+|   |   |   |--- class: 0
+",,,,,,,,,

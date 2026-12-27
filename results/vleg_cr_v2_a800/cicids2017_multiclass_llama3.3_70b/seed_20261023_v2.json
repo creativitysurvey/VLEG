@@ -1,0 +1,2261 @@
+{
+  "seed": 20261023,
+  "memory_ids": [
+    "c4fbb0ef23ba8a86df95783a90b8c8c08e610a2da6876200ddfb1eebe7adafa4",
+    "de6a945a04b0bd3e6cb7cc08795781104df0da9dc6a13cdf94efc6a81404f8a9",
+    "851a2f5e02afb86892317d2e94d96417ea659ad0ef752a10b0a0ea3f00738dbe",
+    "d9dcbcfc6b09757884e33ece1be5c70a15646d6904632c63165ad4bf65b602cc",
+    "5bdff297eedeb81c8c95851cc3d57332ed3722c86c182973459d17dcbc49856e",
+    "889fdeea6638b8900ead4476512394d52638612819e38403c5b88d1f4baf4924",
+    "c578e2fa427937b98121926df616b36da84b07e1481d6d8fb21a665f5686c481",
+    "bd13c605d83beb3628acf06b148c1c505f86985156109ca3e614e2d7d04a709b",
+    "3184824a7cb15010b0bfb30880a40174fcffe7ec20346ba29ea55faa1622323f",
+    "fe26af92088c84e812bb5a6c55a27c44f6c4a76960ff2d4c0505df1aaf3c146d",
+    "c0fd74306c8d4bf634570ed9d1cd7551d9572c8ca3381419f9d072e152797818",
+    "bcad803aa9bc5d9a5b46904b535ea15ce1578bc37ebecc9edd613d87dde2d7ad",
+    "0236b2296d18464351570cad284c6e8731d88d1f1fdb5960dab6df5af0f8e21a",
+    "f0ff07cb6f86013912161678676cbc281774ffae9cc99ee4c0c134742ae18c81",
+    "6daf25a1c1dc5cc8177e4aefbd42431c9ce2f07fd30a8f7a7d1b2fb107466258",
+    "e53e1b91bea968f4d8bb1e542d752dc67172985626a6e256b8e0638f20884fab",
+    "4d5f1e5a6169bda4815b9b7fc0cad5378942e3326c841ed261da2acfd190e81e",
+    "96bfe126137d5116ffc8df9a5c0916cbed0353c36c1954353a07cc3307801ac4",
+    "2d0b3a6604d43d2bec8f683f3318d3fefc5e87b1a3944b2b97298c3846bb03f3",
+    "39f8992b3d39bc503f11d80b7f5db35c57b9d72912f9a8c7e675542e2c6409d8",
+    "1066c96f11dc2c1d405911f2ac987e031718ff23dec1bee5a1486a8b4fcb4c5d",
+    "2b5ee06a5d5adadc63f87f0b83f6f643feb68a7a34d8e51afc6c1952ef5a9e0c",
+    "4e3cf7b15610ced2127e15a89c2b177094b776447932b5671bf29504b662e0e8",
+    "46ddcb844ab2bb7c49f0b33f1f0a20b168413c76e11c31b0071877d31a91bc29",
+    "fd42bea7cc26c9b38edfc90b0c5bdf60da83502ed50937482f157a8558f87149",
+    "4ef09bd48f57d52fdad542de98808035aaa688ebb08a78518c876f8185f36320",
+    "8d153a216508d942fc5f931af6fd3afa619b1aafedc9d621cc2a875dd2345d51",
+    "8ecc74a1d1e9e01e1c4cd2794c3badf56a4f44cda4309e19d63577f1a3b10943",
+    "0935580c2ea8e8e0694dfe87f31cbcb7d24490838c1a51e9f366bf8fb93ce54e",
+    "d1279bc0e52845ce3e8ec77fa2ad58b1f197b09a92aaa75ed04bf273eb9e8dd6",
+    "f2fc4d87b1baaaa097e1d4dc123e4a199fb40ff63bb74865843208f4499ae788",
+    "9c830532decafa4f338eff2229647a007660fd4d3d4ed5cca5c593e318275aff",
+    "26efdb7a6cfbccd44120aa48d86386962b35451c0d51615ddffa8aef629eed97",
+    "de6b8355d38047c2aa84aea1cec595cbe9dd95e66dda4433f8cf3ed29ac21216",
+    "edb64083223514125562daee6b8af01d9b8165b4bf90293bff2c6affe46478b1",
+    "5d3c40065dd41a082bb339ebf028fb96a63eaa6978ed37b1bd171425b4e6b84a",
+    "b73388aff1672c369064d3d4eed547b5d1930faca56c440aac022817134da57d",
+    "45307c50a8f612835153d8b10aae8b8949544bb90f4ceb90c823b8918cdd285d",
+    "2575c72dfb14df228cc315ccabf0b61e33f01682882990646c8df1dfaea26096",
+    "1e57c6033ea337b83033499b315a2dad19d544e78208a4388308267a87ac31b3",
+    "b9b7fff97601dfdd05d9cdd198991892df121775f2120cb1d2cd184f096ee481",
+    "202cddb20aac9fe7820947bdc00dc74886dbe229029b42eeee4bfcfe906bda6c",
+    "c384c5381f39791e36759272a59dd3bba92f1ab7c198ba4409dd6dc94e87705a",
+    "2c1c60f0886f7ef12e06f56a00188f1d8071677b89836da7f4b8c78145fd2fec",
+    "c6b1eede97823f7cccf809bf08680b731ff7c36d6e276ee35d23e7573f162b8c",
+    "368baf3f9ca905984dda461bd1b0b4521a34cb1338da74bf3d7e1382fa306175",
+    "7d1669a5f4fb014a9907d0b438ee0b3eb69f30506fac37c1b3326c5a0fed4708",
+    "383a8db25dc1378300bbfa5d582ce107f80f5a731a08364c7cb9832ec2c907d6",
+    "35371583cb8617be53efd9105784c59a5331305643d66f50e51fe0466774a108",
+    "b84b305dcb769e5fbb8de463ca99bf3ccd0ba5891e6e6155b147b90bbf410111",
+    "abfb6bbd46353a5a4963fe2c3f7287e4bf5aed6a536e2d01e5c485f53c7b462c",
+    "e73c4c7deb099cc979e8136046a8a9afc1304c7126881f84fb6a50bcd7c14474",
+    "bc773abed6b4214c56f8468507e40461ec9a881ef4e0791f92900f9d49f3bfdf",
+    "3de2f95564cbac2bd68299104bb7001e4f26a8632ca02865b42ac43ed156ff00",
+    "aeaf07abd6b11eecf5e17ea2a30e1eeb442b3f92e3a1ba61ffc31bc5c67244f6",
+    "fc831748bb670705899bb7a445518b098f8df36b0d1569353df77a366bec2b0c",
+    "d0dcc5d949928942ac7501c36e1154ce6eec87d0078a26bb68d59b5efc4fa38a",
+    "88e3363256ba6b1080eba4db27a3d84febe02842270a4bca19ca24af93e59fe9",
+    "fe22537799657d2ba0255e7eeeef1699862110c43e010ead643ac16d5989a4d3",
+    "ff15e56bef5744c12b7c16cad2e51d276eab170962cb253dd70966a055ba1c5e",
+    "df7ede3a5914f71005245560371b1154c30e7ccffbadfc13140eb6a31d202e5f",
+    "cfd9482d7c10fcd272a08bfaa8752932cf0616b881873a791007e065e75ec60b",
+    "fc07d562657b03594a530fd7455a5abb9e6ca0a17e54899ed932915ab3bb4736",
+    "d6e46d7d4d534bb26e5ddb0aab7056918cdb82a624e491e9ccfc811af29e9dd0",
+    "f46510cee91d9cad4990cc798ac054c5b598cf9f189cc47433458e4687b8c089",
+    "ca6bae063787d8588c5911b2c5220e6f3e6088da2955b6b4fee9788e8f5438db",
+    "bd21134237bac8f84bcf55d430d69664f72b2995152068a6245db028496b3f7b",
+    "50673f0034746d32b0767320d9996315c610bf11206fcebb8b77c269fc293d19",
+    "a1897156db2cd8643a1f167b3a54bad725511dfcfa5197bfea466b34c0415ec4",
+    "34216774412165aa990b4ffebf49a78fbf80f75ec6ca0481a170c7e3039fdce4",
+    "9cb47b089a1816163cdad4be2d29ae33bd8ad302317244674b68f01afb05bdbb",
+    "9d6c3dc02efedd1162a4c21a53827018ba53ddf2069f570133d92a0270c69ef9",
+    "b2ffc71312d932b4fabf581ec6012bc0e6ada2787212488cdb68f11c4bb101c1",
+    "83ad1958f87b1ad85f5dd4bfae69d18b5828bf0a0601847f5d53f7f253980924",
+    "709bed89f880e1c30ba02119defde13c10c143f90cec1fac168a66ccdbcd2b2c",
+    "c0bdaf39387089522185b3f6b405c64669a8742223b301df8e7ef64e5674c3c5",
+    "12064e2b264f1ac345462323f30c8938050ff82280f5182a3271438a62a79488",
+    "f14b3b115c9098ef5d215587390d4b2631f8612afe4d1d367300bb7e08342919",
+    "2e05e38d11e7398c11785fe685f955a0df27058ec1bd1b5737abd5a3a08fff7e",
+    "acaf5d082b87e8527d422bafdb1ba3ebc2b6ad95d39f1db857ba1a1d93883eed",
+    "7b2c65f7c208a5d8e642eacb10dc26f322e07db0952fba32dde8106b9fb6e750",
+    "98d1825487166d47504ca06b7597392cdb45b883752b39f39cee8c6f42fa43f8",
+    "88e450c6c403d195700d384a00c6eee56363c2d5e83f00272dd805f1fa7035ce",
+    "7c4b13f9f5b2416f3fdef412d77c8ddd794f577dadad49d5e690e46db13cd943",
+    "26c321f83dc44a6bf110813982bcda873c4ae8c3c83be82d224cd5d87fc62c94",
+    "e8afb9feb3be96b1de0ab786c91fa36613dfa9fb9954df123561683c8edec1cc",
+    "ff51beeadd0cf17d9a54a2c5efcb0e1adeacaad3bd27b0b18532e65ae839c71a",
+    "8b01777b529925b6d907715f8a28cbb855f95ae6157057c6f8f9d6f91b8807f7",
+    "487c30711db6c53b4577971f68f5219e09670070f7828b88e7eff2f648013163",
+    "6008778272d9e83041a3e88538a7c366ece157577661b6e976e77e9c4fafb7e4",
+    "6b263f01378bfbf3a1a9c16e17dbad2ae686f65eb0ab32a2a13715e98e5e10df",
+    "0b966f63d1b19bb24288bff07ae6b0cff2bf00255f4c9d8547ed93ba4e531fd4",
+    "d38a2c4a830a48eff1810afdd6cd6f128dffc0b36a3632bc98c7a43c13b693e3",
+    "5f50fe91e098ec7ec772b1305c3d66ea784871b91544f94962b94c1546874eb9",
+    "dd7005e7d63e8fb60c7f326d784b1ac6b9565ce7d5dd44407bc50609be685296",
+    "12208e6529223306d1fe14e381ba54f3a03cae47c2988c2b5624f1c6d5b33bcd",
+    "a2f7f41d8a439b62c08fb6f879258d532d3a6d92643196e465080a6a3c846640",
+    "94521ba949ea4e8fea44f9b85be034d4c22bac69273030f63eeb1de6fa382d21",
+    "d8814706344120f868b3f0562e5a57202a9be6d281b8c75b9ba80bfeb89ff13d",
+    "1fb8d2eff4bb29968350faa45fa567d95a666ef0450bbd4a652cb8b1b708b7d5",
+    "1d3068a286201352f2ad3445391d6e5b1aad347b10fc804dbe7cbc68b521f7a1",
+    "ecc621634abcf875cf23a41b0cb6658c955685f024899b05cbb5ac226841f5d2",
+    "a7dfb8911c838e35e2a1a41cf38c6a58d2bfe4c6eced85788dc7efea98a5a013",
+    "ce6995e63c403d1a0fa56aefe6cc2ccacf8a54ed8db23d366fb9794313c2918c",
+    "2644a1771f80e95d2961c32e56c8a6846124a8c50dcd89b707fb672e830d0c80",
+    "f93f8bb7ca1fb76f240ef152e3ea7f4c994524bdd96a6ffd7acdcda50cbd3268",
+    "abfaefd289aee3f935976234ab76bb5afbec15f869fe7944ee44d0ba55409068",
+    "6b6bac4c4ae65fcdd13ab0f96227eba2a49b3d9075d94de7e7176efe681c3661",
+    "24f7794a461635cfc3fcd12b983a25c5cf931bdaec939aecad26c6f866975ebf",
+    "724f43e9bf5c12bcc4a5eebb13600d25f28101a7c8b1a08b9b1713d8dd8c5cc6",
+    "d1e6fa5524a2c5fb3d6a7afd052af74d5dd27bc192e1cd4b58575f622a8a2903",
+    "ef4dbe5628a4fc831690cc3153914c7447a5f8c6a2aaea74d5336e4c90908ede",
+    "16da18dbdae3a4b514ade129f9a6dce445133b58908f853bcd41a5b61dddcf2c",
+    "a6da02e6635433e6c9be7d2fd4a4c1a8d216d69b352a8560ca2ccdccbcd49d1c",
+    "c3d5a52470416f055e1ad2ee742b494ea95a5bbad5d998507b0be7e295169fab",
+    "8b3bf1e1fe1662c94c8347da112920ac8f5521460e8173e0fdbea18106a4c4ad",
+    "dee6f051ef4bd0442d7b2f6fe3469b2e71ad093d5afdfa021693e9b1e3fc889a",
+    "8fb206fdbd7a13027f4dd4f9d93bf0f72b4e77ea9ca1a11c3b908304be932ae4",
+    "6865886e373f66eab62915c2ee462ad2f529412d2a420ede0c16eb599f29477f",
+    "64379804e18cc09a493bd4bfe88b6861df14df36a01dcc589ecbe9f02c85292f",
+    "88c3bb98829aa4873f121ab7d1dd65925d4809b7ceabc81bac2758f69b54aec1",
+    "642940264def2f1bcd950bda00d152dfbb54a922f6f6ee8cf06f0e9a20944ebe",
+    "04707be62c66b244c57286042d81169e695fef06f1c19b722609006cabc28ebc",
+    "0a60bc2e28f3da23b18a59c2110eb13e673a534fbaced5781d3d87c6e9b77c56",
+    "ac20d596ffb4f5f7200cdf243470ea3befb858c5c76d28777c733b2c46a40c05",
+    "18a52eafd20ff22de908498ebde88d1151753cb33648d0c749e584afb19fdc0b",
+    "c87ebdd15061171999f762621a6089e79d80d5267cb9da11776d17aca42a4df4",
+    "8661e5e1399b8ce39a81ff744536ed1529f4d25d6f981b8279f8034948d25eee"
+  ],
+  "induction_stats": {
+    "proposer": "ollama",
+    "n_support": 128,
+    "classes": [
+      "BENIGN",
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Infiltration",
+      "PortScan",
+      "WebAttack"
+    ],
+    "llm_calls": 35,
+    "prompt_tokens": 50963,
+    "completion_tokens": 3383,
+    "verifier_checked": 7,
+    "verifier_accepted": 4,
+    "verifier_rejected": 3,
+    "compiler_rejected": 21,
+    "attempt_logs": [
+      {
+        "class": "BENIGN",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=8, bad_ce=41",
+        "verifier_ok": null
+      },
+      {
+        "class": "BENIGN",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=8, bad_ce=41",
+        "verifier_ok": null
+      },
+      {
+        "class": "BENIGN",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=5, bad_ce=21",
+        "verifier_ok": null
+      },
+      {
+        "class": "Bot",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=10, bad_ce=18",
+        "verifier_ok": null
+      },
+      {
+        "class": "Bot",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 3,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The numeric threshold (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) > 350 is implausibly high and contradicts the rationale's description of 'balanced forward and backward packet len"
+      },
+      {
+        "class": "Bot",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=10, bad_ce=22",
+        "verifier_ok": null
+      },
+      {
+        "class": "BruteForce",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "string literal '21' compared with numeric expr __f_Destination_Port",
+        "verifier_ok": null
+      },
+      {
+        "class": "BruteForce",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 16,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions features (`Total Length of Fwd Packets`, `SYN Flag Count`, `ACK Flag Count`) that are not present in the compiled rule, which only checks for `Destination Port` == 21."
+      },
+      {
+        "class": "BruteForce",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": true,
+        "tp": 16,
+        "fp": 0,
+        "verifier_ok": false,
+        "verifier_critique": "The rationale mentions features that are not present in the compiled rule, which could mislead about the actual criteria used for classification."
+      },
+      {
+        "class": "DDoS",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=9, bad_ce=27",
+        "verifier_ok": null
+      },
+      {
+        "class": "DDoS",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": true,
+        "tp": 7,
+        "fp": 0,
+        "verifier_ok": true,
+        "verifier_critique": ""
+      },
+      {
+        "class": "DDoS",
+        "round": 1,
+        "attempt": 0,
+        "compiler_ok": true,
+        "tp": 9,
+        "fp": 0,
+        "verifier_ok": true,
+        "verifier_critique": ""
+      },
+      {
+        "class": "DoS",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=14, bad_ce=9",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=14, bad_ce=9",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "verifier_ok": true,
+        "verifier_critique": ""
+      },
+      {
+        "class": "DoS",
+        "round": 1,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=12, bad_ce=9",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 1,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=12, bad_ce=9",
+        "verifier_ok": null
+      },
+      {
+        "class": "DoS",
+        "round": 1,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=0, bad_ce=0",
+        "verifier_ok": null
+      },
+      {
+        "class": "Infiltration",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "verifier_ok": true,
+        "verifier_critique": ""
+      },
+      {
+        "class": "Infiltration",
+        "round": 1,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=0, bad_ce=0",
+        "verifier_ok": null
+      },
+      {
+        "class": "Infiltration",
+        "round": 1,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=0, bad_ce=0",
+        "verifier_ok": null
+      },
+      {
+        "class": "Infiltration",
+        "round": 1,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=0, bad_ce=0",
+        "verifier_ok": null
+      },
+      {
+        "class": "PortScan",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=16, bad_ce=29",
+        "verifier_ok": null
+      },
+      {
+        "class": "PortScan",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=16, bad_ce=1",
+        "verifier_ok": null
+      },
+      {
+        "class": "PortScan",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=16, bad_ce=18",
+        "verifier_ok": null
+      },
+      {
+        "class": "WebAttack",
+        "round": 0,
+        "attempt": 0,
+        "compiler_ok": false,
+        "compiler_error": "string literal '80' compared with numeric expr __f_Destination_Port",
+        "verifier_ok": null
+      },
+      {
+        "class": "WebAttack",
+        "round": 0,
+        "attempt": 1,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=14, bad_ce=2",
+        "verifier_ok": null
+      },
+      {
+        "class": "WebAttack",
+        "round": 0,
+        "attempt": 2,
+        "compiler_ok": false,
+        "compiler_error": "newly_cov=14, bad_ce=2",
+        "verifier_ok": null
+      }
+    ],
+    "seconds": 236.77495716977865,
+    "rules": 4,
+    "relational_rules": 4,
+    "mean_clauses": 1.5
+  },
+  "rules": [
+    {
+      "text": "if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.011 then label = DDoS. Rationale: DDoS attacks often involve a large number of small packets sent from the source to the destination, resulting in a low ratio of forward to backward packet lengths and a low ratio of forward to backward packet means.",
+      "label": "DDoS",
+      "relational": true,
+      "n_clauses": 1,
+      "metrics": {
+        "tp": 9,
+        "fp": 0,
+        "n_pos": 16,
+        "n_neg": 112,
+        "precision": 1.0,
+        "laplace_precision": 0.9090909090909091,
+        "wilson_lcb": 0.8456762600450187,
+        "recall": 0.5625,
+        "fpr": 0.0,
+        "support": 9,
+        "objective": 0.7644585828039375
+      }
+    },
+    {
+      "text": "if (`SYN Flag Count` - `ACK Flag Count`) < -0.5 and (`Total Fwd Packets` + 1) / (`Total Backward Packets` + 1) > 4 then label = DDoS. Rationale: DDoS flows tend to have a high ratio of forward to backward packet length, often lack SYN flags, and exhibit an imbalance in forward and backward packet counts, indicating a potential flood attack.",
+      "label": "DDoS",
+      "relational": true,
+      "n_clauses": 2,
+      "metrics": {
+        "tp": 7,
+        "fp": 0,
+        "n_pos": 16,
+        "n_neg": 112,
+        "precision": 1.0,
+        "laplace_precision": 0.8888888888888888,
+        "wilson_lcb": 0.8099629701100398,
+        "recall": 0.4375,
+        "fpr": 0.0,
+        "support": 7,
+        "objective": 0.6924585906620463
+      }
+    },
+    {
+      "text": "if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.98 and `Flow IAT Std` / (`Flow IAT Mean` + 1) > 3.4 then label = DoS. Rationale: Low forward packet length and total length compared to backward packets, combined with high variability in flow inter-arrival times, indicates a potential DoS attack, where the attacker sends small packets at irregular intervals to flood the server with requests, overwhelming it with traffic from a single source IP.",
+      "label": "DoS",
+      "relational": true,
+      "n_clauses": 2,
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "n_pos": 16,
+        "n_neg": 112,
+        "precision": 1.0,
+        "laplace_precision": 0.75,
+        "wilson_lcb": 0.5490929749009786,
+        "recall": 0.125,
+        "fpr": 0.0,
+        "support": 2,
+        "objective": 0.4199838220089692
+      }
+    },
+    {
+      "text": "if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) > 680 then label = Infiltration. Rationale: Large forward packet size and length ratios indicate potential exfiltration of sensitive data, characteristic of infiltration attacks.",
+      "label": "Infiltration",
+      "relational": true,
+      "n_clauses": 1,
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "n_pos": 16,
+        "n_neg": 112,
+        "precision": 1.0,
+        "laplace_precision": 0.6666666666666666,
+        "wilson_lcb": 0.3784480779280148,
+        "recall": 0.0625,
+        "fpr": 0.0,
+        "support": 1,
+        "objective": 0.3124372372036674
+      }
+    }
+  ],
+  "auditable_tree": "Decision Tree:\n|--- Destination Port <= 37.00\n|   |--- class: 2\n|--- Destination Port >  37.00\n|   |--- Destination Port <= 261.50\n|   |   |--- Fwd Packet Length Mean <= 18.58\n|   |   |   |--- Fwd Packet Length Mean <= 3.00\n|   |   |   |   |--- class: 7\n|   |   |   |--- Fwd Packet Length Mean >  3.00\n|   |   |   |   |--- class: 3\n|   |   |--- Fwd Packet Length Mean >  18.58\n|   |   |   |--- Bwd Packet Length Mean <= 1175.20\n|   |   |   |   |--- class: 0\n|   |   |   |--- Bwd Packet Length Mean >  1175.20\n|   |   |   |   |--- class: 4\n|   |--- Destination Port >  261.50\n|   |   |--- Fwd Packet Length Mean <= 4.00\n|   |   |   |--- Destination Port <= 1532.00\n|   |   |   |   |--- class: 5\n|   |   |   |--- Destination Port >  1532.00\n|   |   |   |   |--- class: 6\n|   |   |--- Fwd Packet Length Mean >  4.00\n|   |   |   |--- Destination Port <= 1597.00\n|   |   |   |   |--- class: 5\n|   |   |   |--- Destination Port >  1597.00\n|   |   |   |   |--- class: 1\n",
+  "metrics": {
+    "CART (depth=3)": {
+      "n": 1000,
+      "accuracy": 25.5,
+      "macro_f1": 35.62831045060849,
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 0.4444444444444444,
+          "recall": 50.0,
+          "f1": 0.881057268722467,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 73.68421052631578,
+          "recall": 100.0,
+          "f1": 84.84848484848484,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 66.66666666666666,
+          "recall": 100.0,
+          "f1": 80.0,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 16.74418604651163,
+          "recall": 86.74698795180723,
+          "f1": 28.07017543859649,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 39.56043956043956,
+          "recall": 93.5064935064935,
+          "f1": 55.5984555984556,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "Bot": 224,
+          "BruteForce": 2,
+          "DDoS": 33,
+          "DoS": 358,
+          "Infiltration": 0,
+          "PortScan": 109,
+          "WebAttack": 0
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 96,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 11,
+          "DoS": 72,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 3,
+          "DDoS": 2,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 72,
+          "WebAttack": 0
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 2,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        }
+      }
+    },
+    "CART (unconstrained)": {
+      "n": 1000,
+      "accuracy": 73.5,
+      "macro_f1": 58.494510685010184,
+      "per_class": {
+        "BENIGN": {
+          "precision": 100.0,
+          "recall": 66.39118457300276,
+          "f1": 79.80132450331125,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 1.4492753623188406,
+          "recall": 50.0,
+          "f1": 2.8169014084507045,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 73.68421052631578,
+          "recall": 100.0,
+          "f1": 84.84848484848484,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 82.05128205128204,
+          "recall": 100.0,
+          "f1": 90.14084507042254,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 98.55072463768117,
+          "recall": 81.92771084337349,
+          "f1": 89.47368421052632,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 40.0,
+          "recall": 93.5064935064935,
+          "f1": 56.03112840466926,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 3.278688524590164,
+          "recall": 100.0,
+          "f1": 6.349206349206349,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 482,
+          "Bot": 68,
+          "BruteForce": 2,
+          "DDoS": 17,
+          "DoS": 1,
+          "Infiltration": 3,
+          "PortScan": 107,
+          "WebAttack": 46
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 96,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 4,
+          "DoS": 68,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 11
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 3,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 72,
+          "WebAttack": 2
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "Random Forest (200)": {
+      "n": 1000,
+      "accuracy": 71.2,
+      "macro_f1": 56.44450402594955,
+      "per_class": {
+        "BENIGN": {
+          "precision": 98.74739039665971,
+          "recall": 65.15151515151516,
+          "f1": 78.50622406639005,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 1.4705882352941175,
+          "recall": 50.0,
+          "f1": 2.857142857142857,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 82.35294117647058,
+          "recall": 100.0,
+          "f1": 90.32258064516128,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 71.81818181818181,
+          "recall": 82.29166666666666,
+          "f1": 76.69902912621359,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 72.3404255319149,
+          "recall": 81.92771084337349,
+          "f1": 76.8361581920904,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 47.46835443037975,
+          "recall": 97.40259740259741,
+          "f1": 63.829787234042556,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 3.125,
+          "recall": 100.0,
+          "f1": 6.0606060606060606,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 473,
+          "Bot": 67,
+          "BruteForce": 2,
+          "DDoS": 31,
+          "DoS": 11,
+          "Infiltration": 9,
+          "PortScan": 83,
+          "WebAttack": 50
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 1,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 2,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 79,
+          "DoS": 15,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 4,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 68,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 11
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 1,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 75,
+          "WebAttack": 1
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "GBDT": {
+      "n": 1000,
+      "accuracy": 72.1,
+      "macro_f1": 56.95520660917024,
+      "per_class": {
+        "BENIGN": {
+          "precision": 97.26027397260275,
+          "recall": 68.4573002754821,
+          "f1": 80.35569927243331,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 1.2987012987012987,
+          "recall": 50.0,
+          "f1": 2.5316455696202533,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 73.68421052631578,
+          "recall": 100.0,
+          "f1": 84.84848484848484,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 81.05263157894737,
+          "recall": 80.20833333333334,
+          "f1": 80.6282722513089,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 68.04123711340206,
+          "recall": 79.51807228915662,
+          "f1": 73.33333333333333,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 65.3061224489796,
+          "recall": 83.11688311688312,
+          "f1": 73.14285714285714,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 1.9607843137254901,
+          "recall": 100.0,
+          "f1": 3.8461538461538463,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 497,
+          "Bot": 73,
+          "BruteForce": 2,
+          "DDoS": 9,
+          "DoS": 13,
+          "Infiltration": 0,
+          "PortScan": 34,
+          "WebAttack": 98
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 1
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 1,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 77,
+          "DoS": 18,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 8,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 9,
+          "DoS": 66,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 5,
+          "Bot": 3,
+          "BruteForce": 3,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 1,
+          "PortScan": 64,
+          "WebAttack": 1
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "Numeric-kNN (zscore, k=3)": {
+      "n": 1000,
+      "accuracy": 72.89999999999999,
+      "macro_f1": 53.43875393248223,
+      "per_class": {
+        "BENIGN": {
+          "precision": 96.7557251908397,
+          "recall": 69.83471074380165,
+          "f1": 81.12,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 4.081632653061225,
+          "recall": 100.0,
+          "f1": 7.8431372549019605,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 56.00000000000001,
+          "recall": 100.0,
+          "f1": 71.7948717948718,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 79.12087912087912,
+          "recall": 75.0,
+          "f1": 77.00534759358288,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 64.21052631578948,
+          "recall": 73.49397590361446,
+          "f1": 68.53932584269663,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 43.03030303030303,
+          "recall": 92.20779220779221,
+          "f1": 58.67768595041323,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 4.761904761904762,
+          "recall": 100.0,
+          "f1": 9.090909090909092,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 507,
+          "Bot": 44,
+          "BruteForce": 11,
+          "DDoS": 9,
+          "DoS": 16,
+          "Infiltration": 9,
+          "PortScan": 94,
+          "WebAttack": 36
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 2,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 6,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 72,
+          "DoS": 18,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 8,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 10,
+          "DoS": 61,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 4
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 3,
+          "Bot": 3,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 71,
+          "WebAttack": 0
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "Numeric-kNN (log-zscore, k=3)": {
+      "n": 1000,
+      "accuracy": 74.1,
+      "macro_f1": 51.65890820284118,
+      "per_class": {
+        "BENIGN": {
+          "precision": 96.83794466403161,
+          "recall": 67.4931129476584,
+          "f1": 79.54545454545455,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 1.6129032258064515,
+          "recall": 50.0,
+          "f1": 3.125,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 66.66666666666666,
+          "recall": 28.57142857142857,
+          "f1": 40.0,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 66.20689655172414,
+          "recall": 100.0,
+          "f1": 79.66804979253112,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 57.14285714285714,
+          "recall": 86.74698795180723,
+          "f1": 68.89952153110048,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 69.0909090909091,
+          "recall": 98.7012987012987,
+          "f1": 81.28342245989305,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 4.761904761904762,
+          "recall": 100.0,
+          "f1": 9.090909090909092,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 490,
+          "Bot": 61,
+          "BruteForce": 2,
+          "DDoS": 44,
+          "DoS": 54,
+          "Infiltration": 3,
+          "PortScan": 34,
+          "WebAttack": 38
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 1
+        },
+        "BruteForce": {
+          "BENIGN": 10,
+          "Bot": 0,
+          "BruteForce": 4,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 96,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 6,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 5,
+          "DoS": 72,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 76,
+          "WebAttack": 1
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "Gower-kNN (mixed, k=3)": {
+      "n": 1000,
+      "accuracy": 76.4,
+      "macro_f1": 52.53678914857998,
+      "per_class": {
+        "BENIGN": {
+          "precision": 97.13774597495528,
+          "recall": 74.79338842975206,
+          "f1": 84.5136186770428,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 4.545454545454546,
+          "recall": 100.0,
+          "f1": 8.695652173913043,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 32.55813953488372,
+          "recall": 100.0,
+          "f1": 49.122807017543856,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 69.23076923076923,
+          "recall": 75.0,
+          "f1": 72.0,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 63.73626373626373,
+          "recall": 69.87951807228916,
+          "f1": 66.66666666666666,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 62.93103448275862,
+          "recall": 94.8051948051948,
+          "f1": 75.64766839378238,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 5.88235294117647,
+          "recall": 100.0,
+          "f1": 11.11111111111111,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 543,
+          "Bot": 41,
+          "BruteForce": 29,
+          "DDoS": 19,
+          "DoS": 14,
+          "Infiltration": 9,
+          "PortScan": 43,
+          "WebAttack": 28
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 2,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 5,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 72,
+          "DoS": 19,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 8,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 13,
+          "DoS": 58,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 4
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 3,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 73,
+          "WebAttack": 0
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "Blind-Ratio CART (depth=3)": {
+      "n": 1000,
+      "accuracy": 25.4,
+      "macro_f1": 34.22404872549922,
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 0.4878048780487805,
+          "recall": 50.0,
+          "f1": 0.966183574879227,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 77.77777777777779,
+          "recall": 100.0,
+          "f1": 87.5,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 22.041763341067284,
+          "recall": 98.95833333333334,
+          "f1": 36.05313092979127,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 50.0,
+          "recall": 86.74698795180723,
+          "f1": 63.436123348017624,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 35.64356435643564,
+          "recall": 93.5064935064935,
+          "f1": 51.61290322580645,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "Bot": 204,
+          "BruteForce": 2,
+          "DDoS": 320,
+          "DoS": 71,
+          "Infiltration": 0,
+          "PortScan": 129,
+          "WebAttack": 0
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 95,
+          "DoS": 1,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 11,
+          "DoS": 72,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 2,
+          "DDoS": 3,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 72,
+          "WebAttack": 0
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 2,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        }
+      }
+    },
+    "Trustee (RF->Tree d=3)": {
+      "n": 1000,
+      "accuracy": 58.599999999999994,
+      "macro_f1": 44.74094810702231,
+      "per_class": {
+        "BENIGN": {
+          "precision": 98.83720930232558,
+          "recall": 46.83195592286501,
+          "f1": 63.55140186915887,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 0.6756756756756757,
+          "recall": 50.0,
+          "f1": 1.3333333333333335,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 62.913907284768214,
+          "recall": 98.95833333333334,
+          "f1": 76.92307692307693,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 58.536585365853654,
+          "recall": 86.74698795180723,
+          "f1": 69.90291262135922,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 67.85714285714286,
+          "recall": 98.7012987012987,
+          "f1": 80.42328042328042,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 11.76470588235294,
+          "recall": 100.0,
+          "f1": 21.052631578947366,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 340,
+          "Bot": 144,
+          "BruteForce": 0,
+          "DDoS": 52,
+          "DoS": 41,
+          "Infiltration": 105,
+          "PortScan": 35,
+          "WebAttack": 9
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 1
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 4,
+          "DoS": 10,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 1,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 95,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 3,
+          "Bot": 3,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 72,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 4
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 76,
+          "WebAttack": 1
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "VLEG-CR v2 Relational-Tree": {
+      "n": 1000,
+      "accuracy": 58.699999999999996,
+      "macro_f1": 55.82420673600764,
+      "per_class": {
+        "BENIGN": {
+          "precision": 98.89196675900277,
+          "recall": 49.17355371900827,
+          "f1": 65.68537258509659,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 0.847457627118644,
+          "recall": 50.0,
+          "f1": 1.6666666666666667,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 73.68421052631578,
+          "recall": 100.0,
+          "f1": 84.84848484848484,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 82.05128205128204,
+          "recall": 100.0,
+          "f1": 90.14084507042254,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 98.55072463768117,
+          "recall": 81.92771084337349,
+          "f1": 89.47368421052632,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 35.0,
+          "recall": 63.63636363636363,
+          "f1": 45.16129032258064,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 7.4074074074074066,
+          "recall": 100.0,
+          "f1": 13.793103448275861,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 357,
+          "Bot": 117,
+          "BruteForce": 2,
+          "DDoS": 17,
+          "DoS": 1,
+          "Infiltration": 126,
+          "PortScan": 90,
+          "WebAttack": 16
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 96,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 4,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 4,
+          "DoS": 68,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 7
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 3,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 23,
+          "PortScan": 49,
+          "WebAttack": 2
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "VLEG-CR v2 Sparse-Rule-Scorer": {
+      "n": 1000,
+      "accuracy": 71.5,
+      "macro_f1": 58.75804786292803,
+      "per_class": {
+        "BENIGN": {
+          "precision": 99.34640522875817,
+          "recall": 62.8099173553719,
+          "f1": 76.9620253164557,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 0.8547008547008548,
+          "recall": 50.0,
+          "f1": 1.680672268907563,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 66.66666666666666,
+          "recall": 100.0,
+          "f1": 80.0,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 88.07339449541286,
+          "recall": 100.0,
+          "f1": 93.65853658536587,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 75.78947368421053,
+          "recall": 86.74698795180723,
+          "f1": 80.89887640449437,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 52.112676056338024,
+          "recall": 96.1038961038961,
+          "f1": 67.57990867579909,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 5.555555555555555,
+          "recall": 100.0,
+          "f1": 10.526315789473683,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 456,
+          "Bot": 116,
+          "BruteForce": 2,
+          "DDoS": 9,
+          "DoS": 23,
+          "Infiltration": 21,
+          "PortScan": 67,
+          "WebAttack": 32
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 96,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 3,
+          "Bot": 0,
+          "BruteForce": 3,
+          "DDoS": 4,
+          "DoS": 72,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 1
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 2,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 74,
+          "WebAttack": 1
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    },
+    "VLEG-CR v2 Gated+CART": {
+      "n": 1000,
+      "accuracy": 25.5,
+      "macro_f1": 35.51912119190781,
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 0.4484304932735426,
+          "recall": 50.0,
+          "f1": 0.8888888888888888,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 73.68421052631578,
+          "recall": 100.0,
+          "f1": 84.84848484848484,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 65.3061224489796,
+          "recall": 100.0,
+          "f1": 79.01234567901234,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 16.74418604651163,
+          "recall": 86.74698795180723,
+          "f1": 28.07017543859649,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 39.77900552486188,
+          "recall": 93.5064935064935,
+          "f1": 55.81395348837209,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 0,
+          "Bot": 222,
+          "BruteForce": 2,
+          "DDoS": 36,
+          "DoS": 358,
+          "Infiltration": 0,
+          "PortScan": 108,
+          "WebAttack": 0
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 1,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 96,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 11,
+          "DoS": 72,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 3,
+          "DDoS": 2,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 72,
+          "WebAttack": 0
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 2,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        }
+      }
+    },
+    "VLEG-CR-NS v2 (Unified)": {
+      "n": 1000,
+      "accuracy": 72.5,
+      "macro_f1": 53.03196883800112,
+      "per_class": {
+        "BENIGN": {
+          "precision": 98.78296146044624,
+          "recall": 67.07988980716253,
+          "f1": 79.90155865463495,
+          "support": 726
+        },
+        "Bot": {
+          "precision": 2.3255813953488373,
+          "recall": 100.0,
+          "f1": 4.545454545454546,
+          "support": 2
+        },
+        "BruteForce": {
+          "precision": 28.000000000000004,
+          "recall": 100.0,
+          "f1": 43.75,
+          "support": 14
+        },
+        "DDoS": {
+          "precision": 71.9298245614035,
+          "recall": 85.41666666666666,
+          "f1": 78.0952380952381,
+          "support": 96
+        },
+        "DoS": {
+          "precision": 74.4186046511628,
+          "recall": 77.10843373493977,
+          "f1": 75.7396449704142,
+          "support": 83
+        },
+        "Infiltration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "PortScan": {
+          "precision": 63.24786324786324,
+          "recall": 96.1038961038961,
+          "f1": 76.28865979381443,
+          "support": 77
+        },
+        "WebAttack": {
+          "precision": 6.896551724137931,
+          "recall": 100.0,
+          "f1": 12.903225806451612,
+          "support": 2
+        }
+      },
+      "confusion": {
+        "BENIGN": {
+          "BENIGN": 487,
+          "Bot": 82,
+          "BruteForce": 36,
+          "DDoS": 22,
+          "DoS": 8,
+          "Infiltration": 25,
+          "PortScan": 43,
+          "WebAttack": 23
+        },
+        "Bot": {
+          "BENIGN": 0,
+          "Bot": 2,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "BruteForce": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 14,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DDoS": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 82,
+          "DoS": 14,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "DoS": {
+          "BENIGN": 4,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 10,
+          "DoS": 64,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 4
+        },
+        "Infiltration": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 0
+        },
+        "PortScan": {
+          "BENIGN": 2,
+          "Bot": 1,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 74,
+          "WebAttack": 0
+        },
+        "WebAttack": {
+          "BENIGN": 0,
+          "Bot": 0,
+          "BruteForce": 0,
+          "DDoS": 0,
+          "DoS": 0,
+          "Infiltration": 0,
+          "PortScan": 0,
+          "WebAttack": 2
+        }
+      }
+    }
+  },
+  "ns_v2_rule_coverage_pct": 10.3
+}

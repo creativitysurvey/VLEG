@@ -1,0 +1,440 @@
+{
+  "meta": {
+    "backend": "ollama",
+    "dataset": "cicids2017",
+    "task": "binary",
+    "model": "qwen2.5:32b-instruct",
+    "verifier_model": "llama3.3:70b",
+    "per_class": 16,
+    "K_cr": 3,
+    "target_prior": null,
+    "model_metadata": {
+      "status": "recorded",
+      "models": {
+        "qwen2.5:32b-instruct": {
+          "name": "qwen2.5:32b-instruct",
+          "digest": "9f13ba1299afea09d9a956fc6a85becc99115a6d596fae201a5487a03bdc4368",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "32.8B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 32768,
+            "embedding_length": 5120
+          }
+        },
+        "nomic-embed-text": {
+          "name": "nomic-embed-text:latest",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "nomic-bert",
+            "families": [
+              "nomic-bert"
+            ],
+            "parameter_size": "137M",
+            "quantization_level": "F16",
+            "context_length": 2048,
+            "embedding_length": 768
+          }
+        }
+      }
+    },
+    "verifier_metadata": {
+      "status": "recorded",
+      "models": {
+        "llama3.3:70b": {
+          "name": "llama3.3:70b",
+          "digest": "a6eb4748fd2990ad2952b2335a95a7f952d1a06119a0aa6a2df6cd052a93a3fa",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "70.6B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 131072,
+            "embedding_length": 8192
+          }
+        },
+        "nomic-embed-text": {
+          "name": "nomic-embed-text:latest",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "nomic-bert",
+            "families": [
+              "nomic-bert"
+            ],
+            "parameter_size": "137M",
+            "quantization_level": "F16",
+            "context_length": 2048,
+            "embedding_length": 768
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "n_features": 14,
+    "memory_cleaning": {
+      "raw_rows": 409002,
+      "raw_class_counts": {
+        "BENIGN": 280000,
+        "MALICIOUS": 129002
+      },
+      "ambiguous_groups": 324,
+      "ambiguous_rows_removed": 8016,
+      "duplicate_rows_removed": 33087,
+      "retained_rows": 367899,
+      "retained_class_counts": {
+        "BENIGN": 260405,
+        "MALICIOUS": 107494
+      }
+    },
+    "test_cleaning": {
+      "raw_rows": 409002,
+      "raw_class_counts": {
+        "BENIGN": 280000,
+        "MALICIOUS": 129002
+      },
+      "ambiguous_groups": 215,
+      "ambiguous_rows_removed": 8127,
+      "duplicate_rows_removed": 39932,
+      "retained_rows": 360943,
+      "retained_class_counts": {
+        "BENIGN": 257252,
+        "MALICIOUS": 103691
+      }
+    },
+    "cross_partition_removed": 10303,
+    "final_test_pool": 350640,
+    "final_test_pool_classes": {
+      "MALICIOUS": 103391,
+      "BENIGN": 247249
+    }
+  },
+  "seeds": [
+    20261020,
+    20261021,
+    20261022,
+    20261023,
+    20261024,
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029
+  ],
+  "test_ids_sha256": "8228c44c9cb5f691828d787114ef3be5c0940153b36a7baa690ca93640503767",
+  "summary_table": {
+    "CART (depth=3)": {
+      "accuracy": "80.11 +/- 3.23",
+      "macro_f1": "77.04 +/- 5.07",
+      "attack_recall": "81.39 +/- 17.47",
+      "fpr": "20.39 +/- 5.90",
+      "roc_auc": "84.34 +/- 4.60",
+      "pr_auc": "62.57 +/- 6.64",
+      "recall_at_fpr_5": "13.31 +/- 21.64",
+      "recall_at_fpr_10": "19.64 +/- 26.12"
+    },
+    "CART (unconstrained)": {
+      "accuracy": "80.27 +/- 3.88",
+      "macro_f1": "77.48 +/- 5.61",
+      "attack_recall": "83.02 +/- 15.71",
+      "fpr": "20.81 +/- 3.79",
+      "roc_auc": "84.50 +/- 5.15",
+      "pr_auc": "62.77 +/- 7.67",
+      "recall_at_fpr_5": "13.31 +/- 21.64",
+      "recall_at_fpr_10": "19.64 +/- 26.12"
+    },
+    "Random Forest (200)": {
+      "accuracy": "80.61 +/- 3.05",
+      "macro_f1": "78.46 +/- 2.92",
+      "attack_recall": "87.26 +/- 6.84",
+      "fpr": "21.99 +/- 5.49",
+      "roc_auc": "90.17 +/- 1.69",
+      "pr_auc": "79.39 +/- 4.89",
+      "recall_at_fpr_5": "57.72 +/- 11.63",
+      "recall_at_fpr_10": "69.79 +/- 9.21"
+    },
+    "GBDT": {
+      "accuracy": "80.12 +/- 5.67",
+      "macro_f1": "77.72 +/- 6.03",
+      "attack_recall": "84.20 +/- 10.25",
+      "fpr": "21.47 +/- 6.19",
+      "roc_auc": "87.31 +/- 3.31",
+      "pr_auc": "69.63 +/- 6.08",
+      "recall_at_fpr_5": "13.63 +/- 22.13",
+      "recall_at_fpr_10": "26.55 +/- 35.61"
+    },
+    "Numeric-kNN (zscore, k=3)": {
+      "accuracy": "85.91 +/- 2.85",
+      "macro_f1": "83.75 +/- 3.13",
+      "attack_recall": "87.86 +/- 6.20",
+      "fpr": "14.85 +/- 4.14",
+      "roc_auc": "89.52 +/- 3.79",
+      "pr_auc": "75.98 +/- 8.04",
+      "recall_at_fpr_5": "31.57 +/- 40.77",
+      "recall_at_fpr_10": "83.02 +/- 8.26"
+    },
+    "Numeric-kNN (log-zscore, k=3)": {
+      "accuracy": "81.60 +/- 4.71",
+      "macro_f1": "79.09 +/- 4.96",
+      "attack_recall": "83.02 +/- 6.42",
+      "fpr": "18.96 +/- 5.62",
+      "roc_auc": "86.33 +/- 4.02",
+      "pr_auc": "65.35 +/- 7.48",
+      "recall_at_fpr_5": "7.15 +/- 22.62",
+      "recall_at_fpr_10": "39.61 +/- 42.06"
+    },
+    "Gower-kNN (mixed, k=3)": {
+      "accuracy": "87.39 +/- 3.08",
+      "macro_f1": "85.11 +/- 3.69",
+      "attack_recall": "86.19 +/- 8.00",
+      "fpr": "12.14 +/- 3.46",
+      "roc_auc": "90.01 +/- 5.84",
+      "pr_auc": "78.61 +/- 8.98",
+      "recall_at_fpr_5": "31.71 +/- 40.96",
+      "recall_at_fpr_10": "84.70 +/- 8.91"
+    },
+    "Blind-Ratio CART (depth=3)": {
+      "accuracy": "80.54 +/- 8.03",
+      "macro_f1": "78.36 +/- 8.07",
+      "attack_recall": "84.38 +/- 6.74",
+      "fpr": "20.96 +/- 10.56",
+      "roc_auc": "82.62 +/- 4.32",
+      "pr_auc": "59.90 +/- 10.07",
+      "recall_at_fpr_5": "17.94 +/- 30.43",
+      "recall_at_fpr_10": "20.57 +/- 35.69"
+    },
+    "RIPPER (wittgenstein)": {
+      "accuracy": "81.62 +/- 2.19",
+      "macro_f1": "76.38 +/- 5.76",
+      "attack_recall": "68.54 +/- 23.88",
+      "fpr": "13.27 +/- 8.07",
+      "roc_auc": "76.75 +/- 7.75",
+      "pr_auc": "55.18 +/- 7.66",
+      "recall_at_fpr_5": "9.15 +/- 15.15",
+      "recall_at_fpr_10": "28.36 +/- 28.47"
+    },
+    "Trustee (RF->Tree d=3)": {
+      "accuracy": "68.37 +/- 8.56",
+      "macro_f1": "64.89 +/- 7.93",
+      "attack_recall": "65.66 +/- 10.89",
+      "fpr": "30.57 +/- 11.35",
+      "roc_auc": "68.78 +/- 9.25",
+      "pr_auc": "42.36 +/- 10.29",
+      "recall_at_fpr_5": "4.80 +/- 15.19",
+      "recall_at_fpr_10": "4.80 +/- 15.19"
+    },
+    "VLEG-CR v2 Relational-Tree": {
+      "accuracy": "82.89 +/- 5.41",
+      "macro_f1": "80.57 +/- 5.93",
+      "attack_recall": "86.19 +/- 10.78",
+      "fpr": "18.40 +/- 6.74",
+      "roc_auc": "87.31 +/- 3.99",
+      "pr_auc": "66.95 +/- 8.32",
+      "recall_at_fpr_5": "13.13 +/- 21.35",
+      "recall_at_fpr_10": "42.21 +/- 32.02"
+    },
+    "VLEG-CR v2 Sparse-Rule-Scorer": {
+      "accuracy": "81.77 +/- 3.65",
+      "macro_f1": "79.70 +/- 3.63",
+      "attack_recall": "88.29 +/- 5.10",
+      "fpr": "20.78 +/- 5.27",
+      "roc_auc": "88.09 +/- 2.45",
+      "pr_auc": "74.32 +/- 9.66",
+      "recall_at_fpr_5": "49.86 +/- 13.94",
+      "recall_at_fpr_10": "65.05 +/- 20.67"
+    },
+    "VLEG-CR v2 Gated+CART": {
+      "accuracy": "79.88 +/- 4.05",
+      "macro_f1": "77.32 +/- 3.80",
+      "attack_recall": "83.17 +/- 12.08",
+      "fpr": "21.40 +/- 8.43",
+      "roc_auc": "86.39 +/- 2.95",
+      "pr_auc": "65.55 +/- 6.36",
+      "recall_at_fpr_5": "13.35 +/- 21.70",
+      "recall_at_fpr_10": "34.77 +/- 32.73"
+    },
+    "VLEG-CR-NS v2 (Unified)": {
+      "accuracy": "85.77 +/- 4.15",
+      "macro_f1": "83.81 +/- 4.25",
+      "attack_recall": "89.68 +/- 3.06",
+      "fpr": "15.76 +/- 5.45",
+      "roc_auc": "92.81 +/- 2.00",
+      "pr_auc": "83.18 +/- 7.92",
+      "recall_at_fpr_5": "74.88 +/- 8.88",
+      "recall_at_fpr_10": "86.01 +/- 5.95"
+    }
+  },
+  "paired_vs_cart3": {
+    "VLEG-CR v2 Gated+CART": {
+      "n_seeds": 10,
+      "mean_delta": 0.28307463033593194,
+      "sd_delta": 5.291603633865971,
+      "ci95": [
+        -3.502310572809555,
+        4.068459833481419
+      ],
+      "ttest_t": 0.1691662190914606,
+      "ttest_p": 0.8694069837285634,
+      "wilcoxon_stat": 20.0,
+      "wilcoxon_p": 0.8203125,
+      "wins_ties_losses": "3/1/6",
+      "per_seed_deltas": [
+        -0.77,
+        -0.187,
+        1.824,
+        -10.056,
+        -0.375,
+        9.929,
+        -2.683,
+        -1.204,
+        0.0,
+        6.352
+      ]
+    },
+    "VLEG-CR v2 Relational-Tree": {
+      "n_seeds": 10,
+      "mean_delta": 3.531712694353639,
+      "sd_delta": 7.128099797268392,
+      "ci95": [
+        -1.5674227220704005,
+        8.630848110777679
+      ],
+      "ttest_t": 1.5667929003698087,
+      "ttest_p": 0.1516056316505785,
+      "wilcoxon_stat": 14.0,
+      "wilcoxon_p": 0.193359375,
+      "wins_ties_losses": "6/0/4",
+      "per_seed_deltas": [
+        -8.859,
+        -2.115,
+        9.472,
+        -3.805,
+        7.194,
+        -0.193,
+        4.092,
+        7.649,
+        7.173,
+        14.709
+      ]
+    },
+    "VLEG-CR v2 Sparse-Rule-Scorer": {
+      "n_seeds": 10,
+      "mean_delta": 2.660044774916051,
+      "sd_delta": 5.558854425390121,
+      "ci95": [
+        -1.3165201275723626,
+        6.636609677404465
+      ],
+      "ttest_t": 1.5132254819165032,
+      "ttest_p": 0.1645169140195446,
+      "wilcoxon_stat": 15.0,
+      "wilcoxon_p": 0.232421875,
+      "wins_ties_losses": "7/0/3",
+      "per_seed_deltas": [
+        -5.36,
+        3.85,
+        2.173,
+        -0.923,
+        10.146,
+        3.745,
+        -4.961,
+        5.035,
+        1.465,
+        11.431
+      ]
+    },
+    "VLEG-CR-NS v2 (Unified)": {
+      "n_seeds": 10,
+      "mean_delta": 6.777428122807221,
+      "sd_delta": 6.831136095673888,
+      "ci95": [
+        1.890727741141422,
+        11.66412850447302
+      ],
+      "ttest_t": 3.137415101380135,
+      "ttest_p": 0.01197778076126905,
+      "wilcoxon_stat": 6.0,
+      "wilcoxon_p": 0.02734375,
+      "wins_ties_losses": "9/0/1",
+      "per_seed_deltas": [
+        3.606,
+        4.637,
+        10.745,
+        -8.578,
+        8.223,
+        10.377,
+        2.736,
+        10.936,
+        8.155,
+        16.938
+      ]
+    }
+  },
+  "paired_vs_rf": {
+    "VLEG-CR v2 Relational-Tree": {
+      "n_seeds": 10,
+      "mean_delta": 2.1071814276213714,
+      "sd_delta": 5.989856245943649,
+      "ci95": [
+        -2.1777036036859374,
+        6.39206645892868
+      ],
+      "ttest_t": 1.1124628840635893,
+      "ttest_p": 0.29476968390992386,
+      "wilcoxon_stat": 16.0,
+      "wilcoxon_p": 0.275390625,
+      "wins_ties_losses": "6/0/4",
+      "per_seed_deltas": [
+        -4.35,
+        -8.112,
+        10.329,
+        4.98,
+        4.234,
+        -2.351,
+        9.412,
+        3.375,
+        5.045,
+        -1.49
+      ]
+    },
+    "VLEG-CR-NS v2 (Unified)": {
+      "n_seeds": 10,
+      "mean_delta": 5.3528968560749535,
+      "sd_delta": 4.179260029955348,
+      "ci95": [
+        2.363234331799229,
+        8.342559380350679
+      ],
+      "ttest_t": 4.050321354455715,
+      "ttest_p": 0.0028835360243060965,
+      "wilcoxon_stat": 3.0,
+      "wilcoxon_p": 0.009765625,
+      "wins_ties_losses": "9/0/1",
+      "per_seed_deltas": [
+        8.115,
+        -1.36,
+        11.601,
+        0.207,
+        5.263,
+        8.22,
+        8.055,
+        6.661,
+        6.027,
+        0.739
+      ]
+    }
+  }
+}

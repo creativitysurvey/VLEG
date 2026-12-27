@@ -1,0 +1,122 @@
+audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
+AUDIT_20261021_001,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dmean <= 124.50
+|   |   |--- sbytes <= 533.00
+|   |   |   |--- class: 1
+|   |   |--- sbytes >  533.00
+|   |   |   |--- class: 1
+|   |--- dmean >  124.50
+|   |   |--- dpkts <= 19.00
+|   |   |   |--- class: 0
+|   |   |--- dpkts >  19.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_002,MALICIOUS,[[dttl=252.0] V [dload=<1473.68]],,,,,,,,,
+AUDIT_20261020_003,MALICIOUS,[[dttl=252.0^service==http=1.0] V [dload=<1844.96]],,,,,,,,,
+AUDIT_20261021_004,ALL,"Relational & Rule Definitions:
+  rel_byte_ratio := (sbytes + 1) / (dbytes + 1)  # Directional byte asymmetry (exfiltration, scanning, or one-way flood vs. balanced reply).
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_mean_pkt_ratio := (smean + 1) / (dmean + 1)  # Mean payload size ratio separating small-request/large-response web traffic from outbound exploits.
+
+Decision Tree:
+|--- dttl <= 140.50
+|   |--- class: 0
+|--- dttl >  140.50
+|   |--- rel_byte_ratio <= 0.71
+|   |   |--- class: 0
+|   |--- rel_byte_ratio >  0.71
+|   |   |--- sbytes <= 533.00
+|   |   |   |--- class: 1
+|   |   |--- sbytes >  533.00
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_005,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dinpkt <= 67.08
+|   |   |--- class: 1
+|   |--- dinpkt >  67.08
+|   |   |--- dinpkt <= 145.08
+|   |   |   |--- class: 0
+|   |   |--- dinpkt >  145.08
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_006,ALL,"|--- sjit <= 4423.85
+|   |--- service==http <= 0.50
+|   |   |--- class: 0
+|   |--- service==http >  0.50
+|   |   |--- class: 1
+|--- sjit >  4423.85
+|   |--- class: 1
+",,,,,,,,,
+AUDIT_20261021_007,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+AUDIT_20261021_008,ALL,"|--- dmean <= 82.00
+|   |--- class: 1
+|--- dmean >  82.00
+|   |--- class: 0
+",,,,,,,,,
+AUDIT_20261022_009,BENIGN,"if (sbytes + 1) / (dbytes + 1) > 0.11 and (spkts + 1) / (dpkts + 1) < 0.96 then label = BENIGN. Rationale: TCP flows with relatively balanced byte and packet exchange rates are likely benign, indicating normal HTTP or FTP data transfer activities.",8,0,,,,,,,
+AUDIT_20261021_010,BENIGN,if (sbytes + 1) / (dbytes + 1) > 0.038 and (smean + 1) / (dmean + 1) < 0.62 then label = BENIGN. Rationale: TCP flows with relatively balanced byte ratios and lower mean packet size ratios are likely benign.,10,0,,,,,,,
+AUDIT_20261020_011,ALL,"Relational & Rule Definitions:
+  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+  rel_ttl_diff := sttl - dttl  # Signed source-minus-destination TTL differential capturing spoofed/one-way hops or OS mismatch.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dinpkt <= 67.08
+|   |   |--- class: 1
+|   |--- dinpkt >  67.08
+|   |   |--- dinpkt <= 145.08
+|   |   |   |--- class: 0
+|   |   |--- dinpkt >  145.08
+|   |   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_012,ALL,"Relational & Rule Definitions:
+  rel_byte_ratio := (sbytes + 1) / (dbytes + 1)  # Directional byte asymmetry (exfiltration, scanning, or one-way flood vs. balanced reply).
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+  rel_load_ratio := (sload + 1) / (dload + 1)  # Bandwidth asymmetry between source and destination bitrates.
+  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
+  rel_mean_pkt_ratio := (smean + 1) / (dmean + 1)  # Mean payload size ratio separating small-request/large-response web traffic from outbound exploits.
+  rel_inpkt_ratio := (sinpkt + 1) / (dinpkt + 1)  # Inter-packet timing asymmetry between initiator and responder.
+  rule_0_BEN := if (sbytes + 1) / (dbytes + 1) > 0.11 and (spkts + 1) / (dpkts + 1) < 0.96 then label = BENIGN. Rationale: TCP flows with relatively balanced byte and packet exchange rates are likely benign, indicating normal HTTP or FTP data transfer activities.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dmean <= 44.50
+|   |   |--- rel_mean_pkt_ratio <= 21.28
+|   |   |   |--- class: 0
+|   |   |--- rel_mean_pkt_ratio >  21.28
+|   |   |   |--- class: 1
+|   |--- dmean >  44.50
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_013,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- dmean <= 44.50
+|   |   |--- sjit <= 9209.14
+|   |   |   |--- class: 1
+|   |   |--- sjit >  9209.14
+|   |   |   |--- class: 0
+|   |--- dmean >  44.50
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261022_014,ALL,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- sjit <= 1250.27
+|   |   |--- smean <= 469.50
+|   |   |   |--- class: 1
+|   |   |--- smean >  469.50
+|   |   |   |--- class: 0
+|   |--- sjit >  1250.27
+|   |   |--- class: 1
+",,,,,,,,,
+AUDIT_20261020_015,BENIGN,if (sbytes + 1) / (dbytes + 1) > 1.6 and (sload + 1) / (dload + 1) < 2.2 then label = BENIGN. Rationale: TCP protocol with relatively balanced byte and load ratios indicates benign traffic.,3,0,,,,,,,
