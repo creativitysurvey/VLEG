@@ -1,10 +1,10 @@
 audit_id,predicted_class,rule_text,support_tp,support_fp,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,rater2_readability_1to5,rater2_protocol_plausibility_1to5,rater2_soc_actionable_1to5,notes
-AUDIT_20261021_001,MALICIOUS,"if (sbytes + 1) / (dbytes + 1) > 1.1 and (spkts + 1) / (dpkts + 1) >= 1.1 and (sload + 1) / (dload + 1) < 7.304 then label = MALICIOUS. Rationale: The rule leverages the higher byte ratio from source to destination, a slightly higher packet ratio, and a lower load ratio, indicative of potential malicious activity in TCP flows while excluding benign traffic.",8,0,,,,,,,
+AUDIT_20261021_001,MALICIOUS,"if (sbytes + 1) / (dbytes + 1) > 1.1 and (spkts + 1) / (dpkts + 1) >= 1.1 and (sload + 1) / (dload + 1) < 7.304 then label = MALICIOUS. Rationale: The rule leverages the higher byte ratio from source to destination, a slightly higher packet ratio, and a lower load ratio, indicative of potential malicious activity in TCP flows while excluding benign traffic.",8,0,3,3,3,3,2,3,R1: 结构较清晰，双向非对称特征较合理 | R2: 便于工单转译与调参，常规上传需防误报
 AUDIT_20261021_002,ALL,"|--- tcprtt <= 0.10
 |   |--- class: 0
 |--- tcprtt >  0.10
 |   |--- class: 1
-",,,,,,,,,
+",,,3,2,2,3,2,2,R1: 单节点直观，但单靠时延缺乏攻击特异性 | R2: 一眼可读，但纯RTT告警在SOC难以落地
 AUDIT_20261021_003,ALL,"Decision Tree:
 |--- ackdat <= 0.00
 |   |--- class: 0
@@ -16,7 +16,7 @@ AUDIT_20261021_003,ALL,"Decision Tree:
 |   |   |   |--- class: 0
 |   |   |--- sbytes >  2533.00
 |   |   |   |--- class: 1
-",,,,,,,,,
+",,,3,2,2,2,2,2,R1: 树形直观，但数值切分缺乏协议依据 | R2: 阈值缺乏业务含义，工单解释成本高
 AUDIT_20261021_004,ALL,"|--- ackdat <= 0.00
 |   |--- class: 0
 |--- ackdat >  0.00
@@ -27,10 +27,10 @@ AUDIT_20261021_004,ALL,"|--- ackdat <= 0.00
 |   |   |   |--- class: 1
 |   |   |--- sload >  19560.04
 |   |   |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 存在冗余叶子分支，正常交互易误报 | R2: 含冗余判断，交互会话误报风险大
 AUDIT_20261020_005,MALICIOUS,"if (spkts + 1) / (dpkts + 1) >= 2.2 then label = MALICIOUS. Rationale: The rule identifies flows where the sender sends significantly more bytes and packets relative to the receiver, indicative of potential malicious activity.
 
-This rule aims to capture the essence of the target class by focusing on the ratio of sent bytes and packets compared to received ones, which is a strong indicator of potentially malicious behavior in network traffic.",4,0,,,,,,,
+This rule aims to capture the essence of the target class by focusing on the ratio of sent bytes and packets compared to received ones, which is a strong indicator of potentially malicious behavior in network traffic.",4,0,3,3,3,3,2,3,R1: 单条件简洁，但解释文本略有偏差 | R2: 适合轻量初筛调优，解释略冗长
 AUDIT_20261022_006,ALL,"Relational & Rule Definitions:
   rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
   rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
@@ -50,8 +50,8 @@ Decision Tree:
 |   |   |   |--- class: 1
 |   |   |--- sjit >  3239.50
 |   |   |   |--- class: 0
-",,,,,,,,,
-AUDIT_20261021_007,MALICIOUS,"if (spkts + 1) / (dpkts + 1) >= 1.4 and (smean + 1) / (dmean + 1) <= 8.7 then label = MALICIOUS. Rationale: The rule leverages the characteristics of TCP flows where the sender bytes significantly exceed the receiver bytes, the sender packets are notably more than the receiver packets, and the mean packet sizes ratio is within a specific range, indicative of potential malicious activity while excluding benign flows.",5,0,,,,,,,
+",,,2,2,2,2,2,2,R1: 前置未使用定义偏多，TTL切分偏脆弱 | R2: 前置公式过多，核验与维护成本偏高
+AUDIT_20261021_007,MALICIOUS,"if (spkts + 1) / (dpkts + 1) >= 1.4 and (smean + 1) / (dmean + 1) <= 8.7 then label = MALICIOUS. Rationale: The rule leverages the characteristics of TCP flows where the sender bytes significantly exceed the receiver bytes, the sender packets are notably more than the receiver packets, and the mean packet sizes ratio is within a specific range, indicative of potential malicious activity while excluding benign flows.",5,0,3,2,2,3,2,2,R1: 结构直观，但解释与条件未完全一致 | R2: 可读性尚可，但解释与规则略有脱节
 AUDIT_20261022_008,ALL,"|--- sttl <= 46.50
 |   |--- class: 0
 |--- sttl >  46.50
@@ -65,7 +65,7 @@ AUDIT_20261022_008,ALL,"|--- sttl <= 46.50
 |   |   |   |--- class: 0
 |   |   |--- smean >  951.00
 |   |   |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 分段切分较零散，依赖特定TTL阈值 | R2: 多区间组合不直观，策略调优困难
 AUDIT_20261020_009,ALL,"|--- tcprtt <= 0.05
 |   |--- class: 0
 |--- tcprtt >  0.05
@@ -73,14 +73,14 @@ AUDIT_20261020_009,ALL,"|--- tcprtt <= 0.05
 |   |   |--- class: 0
 |   |--- sbytes >  869.00
 |   |   |--- class: 1
-",,,,,,,,,
-AUDIT_20261021_010,MALICIOUS,"if abs(sttl - dttl) > 19 and (sload + 1) / (dload + 1) < 0.53 then label = MALICIOUS. Rationale: The rule leverages the significant difference in TTL values between source and destination, along with a lower source load compared to the destination, indicating potential malicious activity in TCP flows.",4,0,,,,,,,
-AUDIT_20261020_011,MALICIOUS,[[dttl=252.0]],,,,,,,,,
-AUDIT_20261021_012,BENIGN,"if (sbytes + 1) / (dbytes + 1) <= 0.94 and abs(sttl - dttl) == 2 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign TCP flows where the ratio of sent to received bytes and packets is balanced, and the TTL difference between source and destination is consistent with normal network behavior.",8,0,,,,,,,
-AUDIT_20261022_013,MALICIOUS,[[dttl=252.0^service==-=0.0] V [dmean=<44.0]],,,,,,,,,
-AUDIT_20261022_014,BENIGN,"if (spkts + 1) / (dpkts + 1) >= 1.6 and (sload + 1) / (dload + 1) < 77 then label = BENIGN. Rationale: TCP flows with significantly higher source bytes and packets compared to destination, along with a controlled source load ratio, indicate benign traffic patterns typical of normal data transfer operations.",3,0,,,,,,,
-AUDIT_20261022_015,BENIGN,"if (spkts + 1) / (dpkts + 1) <= 1.1 and abs(sttl - dttl) <= 19 then label = BENIGN. Rationale: These conditions ensure that the ratio of sent to received bytes and packets is within a reasonable range, and the TTL difference between source and destination is small, indicative of normal network behavior for benign flows.",10,0,,,,,,,
-AUDIT_20261021_016,MALICIOUS,[[dttl=252.0]],,,,,,,,,
+",,,3,2,2,3,2,2,R1: 逻辑简单，但跨网正常流量易触发 | R2: 结构简单，公网环境误报量会过大
+AUDIT_20261021_010,MALICIOUS,"if abs(sttl - dttl) > 19 and (sload + 1) / (dload + 1) < 0.53 then label = MALICIOUS. Rationale: The rule leverages the significant difference in TTL values between source and destination, along with a lower source load compared to the destination, indicating potential malicious activity in TCP flows.",4,0,3,3,3,3,2,3,R1: 条件精炼，TTL差与负载比具备语义 | R2: 易于编写检测策略，跨系统TTL需微调
+AUDIT_20261020_011,MALICIOUS,[[dttl=252.0]],,,2,2,2,2,2,2,R1: 语法简略，单一TTL值疑似环境特征 | R2: 符号偏晦涩，单TTL值无法用于工单核验
+AUDIT_20261021_012,BENIGN,"if (sbytes + 1) / (dbytes + 1) <= 0.94 and abs(sttl - dttl) == 2 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign TCP flows where the ratio of sent to received bytes and packets is balanced, and the TTL difference between source and destination is consistent with normal network behavior.",8,0,3,2,2,3,2,2,R1: 表达清晰，但固定TTL差值过于脆弱 | R2: 语法清晰，但严格TTL差值难做白名单
+AUDIT_20261022_013,MALICIOUS,[[dttl=252.0^service==-=0.0] V [dmean=<44.0]],,,2,2,2,2,2,2,R1: 编码表达晦涩，包含特定TTL与过宽阈值 | R2: 表达式不友好，运维侧难以理解和维护
+AUDIT_20261022_014,BENIGN,"if (spkts + 1) / (dpkts + 1) >= 1.6 and (sload + 1) / (dload + 1) < 77 then label = BENIGN. Rationale: TCP flows with significantly higher source bytes and packets compared to destination, along with a controlled source load ratio, indicate benign traffic patterns typical of normal data transfer operations.",3,0,3,2,2,3,2,2,R1: 条件简洁，但作为良性判据区分度有限 | R2: 条件直观，作白名单存在漏报风险
+AUDIT_20261022_015,BENIGN,"if (spkts + 1) / (dpkts + 1) <= 1.1 and abs(sttl - dttl) <= 19 then label = BENIGN. Rationale: These conditions ensure that the ratio of sent to received bytes and packets is within a reasonable range, and the TTL difference between source and destination is small, indicative of normal network behavior for benign flows.",10,0,3,3,3,3,3,3,R1: 结构清晰，包比与TTL差符合正常交互 | R2: 逻辑直观，适合作为基线降噪参考
+AUDIT_20261021_016,MALICIOUS,[[dttl=252.0]],,,2,2,2,2,2,2,R1: 与单值TTL规则同类，泛化能力弱 | R2: 语法简略且依赖固定TTL，不具可操作性
 AUDIT_20261020_017,ALL,"|--- sttl <= 46.50
 |   |--- class: 0
 |--- sttl >  46.50
@@ -94,7 +94,7 @@ AUDIT_20261020_017,ALL,"|--- sttl <= 46.50
 |   |   |   |--- class: 0
 |   |   |--- service==http >  0.50
 |   |   |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 独热编码表达生硬，协议逻辑偏弱 | R2: 独热阈值不直观，业务场景解释困难
 AUDIT_20261022_018,ALL,"|--- sload <= 10802.19
 |   |--- class: 1
 |--- sload >  10802.19
@@ -102,7 +102,7 @@ AUDIT_20261022_018,ALL,"|--- sload <= 10802.19
 |   |   |--- class: 0
 |   |--- synack >  0.12
 |   |   |--- class: 1
-",,,,,,,,,
+",,,3,2,2,3,2,2,R1: 结构紧凑，但低速与时延阈值易误报 | R2: 规则简短，但低速连接误报难以接受
 AUDIT_20261020_019,ALL,"Decision Tree:
 |--- sttl <= 46.50
 |   |--- class: 0
@@ -117,4 +117,4 @@ AUDIT_20261020_019,ALL,"Decision Tree:
 |   |   |   |--- class: 0
 |   |   |--- sload >  7915.46
 |   |   |   |--- class: 0
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 存在无效分支，依赖特定TTL切分 | R2: 含无效分支，不利于策略审计与部署

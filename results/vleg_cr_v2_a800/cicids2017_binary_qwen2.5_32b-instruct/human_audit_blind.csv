@@ -15,8 +15,8 @@ Decision Tree:
 |   |   |   |--- class: 1
 |   |--- Total Length of Bwd Packets >  18.00
 |   |   |--- class: 0
-",,,,,,,,,
-AUDIT_20261022_002,BENIGN,"if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) <= 0.41 and (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) >= 0.046 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packet lengths are relatively smaller compared to backward packets, and the flow inter-arrival times exhibit less variability relative to their mean.",5,0,,,,,,,
+",,,2,3,2,2,2,2,R1: 部分前置定义未用，非对称特征有一定意义 | R2: 前置冗余略多，需配合业务场景降噪
+AUDIT_20261022_002,BENIGN,"if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) <= 0.41 and (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) >= 0.046 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packet lengths are relatively smaller compared to backward packets, and the flow inter-arrival times exhibit less variability relative to their mean.",5,0,2,3,2,2,2,2,R1: 条件合理，但解释引入未出现特征 | R2: 解释与条件不符，影响SOC文档可信度
 AUDIT_20261021_003,ALL,"|--- Total Length of Fwd Packets <= 44.00
 |   |--- Flow Duration <= 5872036.50
 |   |   |--- class: 1
@@ -24,9 +24,9 @@ AUDIT_20261021_003,ALL,"|--- Total Length of Fwd Packets <= 44.00
 |   |   |--- class: 0
 |--- Total Length of Fwd Packets >  44.00
 |   |--- class: 0
-",,,,,,,,,
-AUDIT_20261022_004,MALICIOUS,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.046 then label = MALICIOUS. Rationale: Malicious flows often exhibit a lower ratio of forward to backward packet lengths and a smaller total length of forward packets compared to backward packets, indicating unusual traffic patterns that deviate from benign behavior.",6,0,,,,,,,
-AUDIT_20261020_005,MALICIOUS,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.059 then label = MALICIOUS. Rationale: Malicious flows often exhibit atypical packet length ratios and high variability in inter-arrival times, distinguishing them from benign traffic.",5,0,,,,,,,
+",,,3,2,2,3,3,3,R1: 短树直观，但与正常短连接存在重叠 | R2: 短连接探针有一定参考，需排除常规服务
+AUDIT_20261022_004,MALICIOUS,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.046 then label = MALICIOUS. Rationale: Malicious flows often exhibit a lower ratio of forward to backward packet lengths and a smaller total length of forward packets compared to backward packets, indicating unusual traffic patterns that deviate from benign behavior.",6,0,3,3,3,3,2,2,R1: 条件简洁，非对称特征明显但下载易重叠 | R2: 易于配置，但单独使用易误报正常下载
+AUDIT_20261020_005,MALICIOUS,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.059 then label = MALICIOUS. Rationale: Malicious flows often exhibit atypical packet length ratios and high variability in inter-arrival times, distinguishing them from benign traffic.",5,0,3,2,2,2,2,2,R1: 条件直观，但解释文本存在偏差 | R2: 解释提及未用特征，核验时易造成误解
 AUDIT_20261022_006,ALL,"Relational & Rule Definitions:
   rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.
   rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.
@@ -49,7 +49,7 @@ Decision Tree:
 |   |   |--- class: 0
 |   |--- Flow IAT Std >  12344509.75
 |   |   |--- class: 0
-",,,,,,,,,
+",,,2,3,2,2,3,2,R1: 冗余定义和无效分支过多，核心逻辑尚可 | R2: 整体过于冗长且含死分支，需精简后使用
 AUDIT_20261021_007,ALL,"|--- Total Length of Bwd Packets <= 10502.50
 |   |--- Total Length of Bwd Packets <= 18.00
 |   |   |--- Flow Bytes/s <= 6083333.34
@@ -60,7 +60,7 @@ AUDIT_20261021_007,ALL,"|--- Total Length of Bwd Packets <= 10502.50
 |   |   |--- class: 0
 |--- Total Length of Bwd Packets >  10502.50
 |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 同特征嵌套切分，大流量易产生误报 | R2: 高字节响应告警会导致严重告警疲劳
 AUDIT_20261022_008,ALL,"|--- Fwd Packet Length Mean <= 11.50
 |   |--- Destination Port <= 33592.50
 |   |   |--- class: 1
@@ -74,7 +74,7 @@ AUDIT_20261022_008,ALL,"|--- Fwd Packet Length Mean <= 11.50
 |   |   |--- class: 0
 |   |--- Flow IAT Std >  25450000.00
 |   |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 端口连续区间切分缺乏协议合理性 | R2: 端口与微秒数值不直观，难以调优
 AUDIT_20261020_009,ALL,"|--- Destination Port <= 66.50
 |   |--- Total Length of Fwd Packets <= 35.50
 |   |   |--- class: 1
@@ -85,14 +85,14 @@ AUDIT_20261020_009,ALL,"|--- Destination Port <= 66.50
 |   |   |--- class: 0
 |   |--- Flow Bytes/s >  60.61
 |   |   |--- class: 1
-",,,,,,,,,
-AUDIT_20261021_010,MALICIOUS,[[DestinationPort=80.0^FwdPacketLengthMean=6.8-8.67] V [FlowBytes/s=85445.05-163265.31]],,,,,,,,,
-AUDIT_20261020_011,MALICIOUS,[[BwdPacketLengthMean=<6.0^ACKFlagCount=0.0] V [DestinationPort=53.0-80.0^TotalBackwardPackets=6.0] V [FwdPacketLengthMean=6.0-7.67]],,,,,,,,,
-AUDIT_20261021_012,MALICIOUS,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.075 then label = MALICIOUS. Rationale: The rule identifies flows with a low ratio of forward to backward packets and an even lower ratio of total length of forward to backward packets, indicating potential malicious activity where minimal data is sent in the forward direction compared to the backward direction.",10,0,,,,,,,
-AUDIT_20261022_013,MALICIOUS,[[FwdPacketLengthMean=<2.0] V [TotalLengthofFwdPackets=15.6-26.0] V [TotalBackwardPackets=4.7-5.8]],,,,,,,,,
-AUDIT_20261022_014,BENIGN,"if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) > 11 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packets are significantly larger than backward packets, and the total length of forward packets is greater than that of backward packets, indicating normal data transmission patterns.",3,0,,,,,,,
-AUDIT_20261022_015,BENIGN,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.89 then label = BENIGN. Rationale: Benign flows typically have a balanced ratio of forward to backward packet lengths and a lower mean forward packet length relative to backward packets, indicating normal traffic patterns.",4,0,,,,,,,
-AUDIT_20261022_016,BENIGN,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and `Flow IAT Std` / (`Flow IAT Mean` + 1) < 1.6 then label = BENIGN. Rationale: Benign flows often have a higher ratio of forward to backward packet lengths and lower variability in inter-arrival times, indicating normal traffic patterns without significant reverse traffic or irregular timing.",6,0,,,,,,,
+",,,3,2,2,3,2,2,R1: 结构简单，但端口数值切分不合常规 | R2: 形式简洁，但端口与速率切分误报极高
+AUDIT_20261021_010,MALICIOUS,[[DestinationPort=80.0^FwdPacketLengthMean=6.8-8.67] V [FlowBytes/s=85445.05-163265.31]],,,2,2,2,2,2,2,R1: 语法紧凑，窄速率区间偏数值巧合 | R2: 窄数值区间难解释，几乎无法调优
+AUDIT_20261020_011,MALICIOUS,[[BwdPacketLengthMean=<6.0^ACKFlagCount=0.0] V [DestinationPort=53.0-80.0^TotalBackwardPackets=6.0] V [FwdPacketLengthMean=6.0-7.67]],,,2,2,2,2,2,2,R1: 多析取式难读，端口连续区间偏脆弱 | R2: 符号密集且条件混杂，不适合直接上线
+AUDIT_20261021_012,MALICIOUS,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.075 then label = MALICIOUS. Rationale: The rule identifies flows with a low ratio of forward to backward packets and an even lower ratio of total length of forward to backward packets, indicating potential malicious activity where minimal data is sent in the forward direction compared to the backward direction.",10,0,3,3,2,3,2,2,R1: 单比例简洁，但解释表述略有偏差 | R2: 适合做关联规则子条件，单用噪声偏高
+AUDIT_20261022_013,MALICIOUS,[[FwdPacketLengthMean=<2.0] V [TotalLengthofFwdPackets=15.6-26.0] V [TotalBackwardPackets=4.7-5.8]],,,2,2,2,2,2,2,R1: 非整数包数区间明显属于离散化巧合 | R2: 小数包数区间不合理，无法向运维解释
+AUDIT_20261022_014,BENIGN,"if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) > 11 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packets are significantly larger than backward packets, and the total length of forward packets is greater than that of backward packets, indicating normal data transmission patterns.",3,0,3,2,2,3,2,2,R1: 结构直观，但良性放行可能漏报外传 | R2: 单条件易懂，但放行策略存在安全隐患
+AUDIT_20261022_015,BENIGN,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.89 then label = BENIGN. Rationale: Benign flows typically have a balanced ratio of forward to backward packet lengths and a lower mean forward packet length relative to backward packets, indicating normal traffic patterns.",4,0,3,3,3,3,3,3,R1: 双比例清晰，符合常规双向交互特征 | R2: 清晰可控，适合用于良性基线过滤
+AUDIT_20261022_016,BENIGN,"if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and `Flow IAT Std` / (`Flow IAT Mean` + 1) < 1.6 then label = BENIGN. Rationale: Benign flows often have a higher ratio of forward to backward packet lengths and lower variability in inter-arrival times, indicating normal traffic patterns without significant reverse traffic or irregular timing.",6,0,3,3,3,3,3,3,R1: 兼顾负载比与时序稳定性，机理较强 | R2: 维度互补，适合作为稳定降噪规则
 AUDIT_20261020_017,ALL,"|--- Fwd Packet Length Mean <= 22.56
 |   |--- Flow Bytes/s <= 1.86
 |   |   |--- class: 0
@@ -106,12 +106,12 @@ AUDIT_20261020_017,ALL,"|--- Fwd Packet Length Mean <= 22.56
 |   |   |--- class: 0
 |   |--- Bwd Packet Length Mean >  1419.08
 |   |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 存在冗余分支，大包响应易与下载混淆 | R2: 含冗余分支，流媒体与下载场景易误报
 AUDIT_20261022_018,ALL,"|--- Total Length of Fwd Packets <= 39.00
 |   |--- class: 1
 |--- Total Length of Fwd Packets >  39.00
 |   |--- class: 0
-",,,,,,,,,
+",,,3,2,2,3,2,2,R1: 单节点易读，但缺乏协议与上下文约束 | R2: 极简但粒度过粗，直接告警噪声太大
 AUDIT_20261020_019,ALL,"Relational & Rule Definitions:
   rel_iat_cv := `Flow IAT Std` / (`Flow IAT Mean` + 1)  # Coefficient of variation of inter-arrival times (low CV indicates periodic automated tools).
   rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.
@@ -131,4 +131,4 @@ Decision Tree:
 |   |   |--- class: 0
 |   |--- Bwd Packet Length Mean >  1419.08
 |   |   |--- class: 1
-",,,,,,,,,
+",,,2,2,2,2,2,2,R1: 前置定义未有效参与决策，存在冗余分支 | R2: 定义未生效且含死分支，维护体验较差
