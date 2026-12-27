@@ -265,6 +265,7 @@ class VLEGCRv2Tests(unittest.TestCase):
 
             def fake_verifier(sys_p: str, usr_p: str):
                 call_state["ver"] += 1
+                self.assertIn("Original LLM proposal:", usr_p)
                 # Reject once to verify retry loop, then accept
                 if call_state["ver"] == 1:
                     return '{"valid": false, "critique": "State flow asymmetry clearly."}', {"calls": 1, "prompt_tokens": 40, "completion_tokens": 12}
@@ -304,10 +305,40 @@ class VLEGCRv2Tests(unittest.TestCase):
             answer_key = json.loads((out_dir / "human_audit_answer_key.json").read_text(encoding="utf-8"))
             self.assertIn("vleg_cr_v2", set(answer_key.values()))
             self.assertIn("cart_depth3", set(answer_key.values()))
+            # Multi-seed audit pool includes artifacts from both seeds 101 and 102
+            self.assertTrue(any(k.startswith("AUDIT_101_") for k in answer_key))
+            self.assertTrue(any(k.startswith("AUDIT_102_") for k in answer_key))
 
             # Resume run reuses saved checkpoints cleanly
             summary2 = run_server_experiment(args)
             self.assertEqual(summary2["summary_table"]["VLEG-CR-NS v2 (Unified)"]["macro_f1"], "100.00 +/- 0.00")
+
+    def test_warm_start_recovers_overly_strict_conjunction(self) -> None:
+        """Two numeric clauses that are jointly too strict (raw TP=0) recover via warm-start."""
+        rows = []
+        # Neither clause alone separates cleanly with FP=0, only their conjunction does!
+        for i in range(6):
+            rows.append({"id": f"m{i}", "label": "MALICIOUS", "features": {"sbytes": 500 + i * 10, "dbytes": 50, "sttl": 250, "dttl": 50}})
+        for i in range(6):
+            # Negatives either have high sbytes OR high sttl, never both
+            if i < 3:
+                rows.append({"id": f"b{i}", "label": "BENIGN", "features": {"sbytes": 600 + i * 10, "dbytes": 50, "sttl": 31, "dttl": 29}})
+            else:
+                rows.append({"id": f"b{i}", "label": "BENIGN", "features": {"sbytes": 50, "dbytes": 500, "sttl": 250, "dttl": 50}})
+        # Raw thresholds 99999 and 999 match 0 rows initially, yet conjunction is cleanly separable
+        rule, err = compile_rule(
+            "if sbytes > 99999 and abs(sttl - dttl) > 999 then label = MALICIOUS.",
+            rows[0]["features"],
+            rows=rows,
+            expected_label="MALICIOUS",
+            calibrate=True,
+            prune=True,
+            max_ce=0,
+        )
+        self.assertEqual(err, "")
+        self.assertIsNotNone(rule)
+        self.assertEqual(rule.metrics.tp, 6)
+        self.assertEqual(rule.metrics.fp, 0)
 
 
 if __name__ == "__main__":

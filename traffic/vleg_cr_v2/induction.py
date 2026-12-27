@@ -53,10 +53,14 @@ RELATIONAL_GENERATOR_PROMPT = (
 
 PROTOCOL_VERIFIER_PROMPT = (
     "Audit a candidate network-flow triage rule that has ALREADY passed deterministic compiler "
-    "syntax and support-bank counterexample checks. Verify ONLY whether:\n"
+    "syntax and support-bank counterexample checks. Note that the deterministic compiler may "
+    "re-calibrate numeric thresholds or prune redundant clauses from the original LLM proposal. "
+    "Verify ONLY whether:\n"
     "1. Its stated label matches the target class.\n"
-    "2. Its rationale cites only supplied flow features and gives a plausible protocol/traffic "
-    "interpretation without hallucinating payload contents, IPs, or topology.\n"
+    "2. Its rationale gives a plausible protocol/traffic interpretation using real telemetry "
+    "concepts from the supplied feature schema (do NOT reject solely because the original "
+    "rationale mentions a feature from a compiler-pruned clause; DO reject if it hallucinates "
+    "raw packet payloads, IP addresses, or contradicts the target class).\n"
     'Reply with ONLY valid JSON: {"valid": true or false, "critique": "brief reason"}.'
 )
 
@@ -378,6 +382,10 @@ def _summarize_cluster_for_llm(
         lines.append(f"Contrary-label counterexamples to EXCLUDE ({len(ce_rows)} shown):")
         for i, r in enumerate(ce_rows[:3], 1):
             lines.append(f"  [CE{i}, label={r['label']}] {json.dumps(r['features'], sort_keys=True)}")
+    lines.append(
+        f"IMPORTANT: Induce a rule that covers the TARGET class `{target_label}` (NOT the counterexamples). "
+        f"Your output MUST end with: `then label = {target_label}. Rationale: <short protocol explanation>`"
+    )
     return "\n".join(lines)
 
 
@@ -510,7 +518,8 @@ def induce_covering_rules(
                         v_user = (
                             f"Target class: {target_label}\n"
                             f"Compiler support metrics: TP={m.tp}/{m.n_pos}, FP={m.fp}/{m.n_neg}, WilsonLCB={m.wilson_lcb:.2f}\n"
-                            f"Candidate rule: {cand_rule.to_text()}"
+                            f"Original LLM proposal: {cand_txt.strip()}\n"
+                            f"Compiled (calibrated & pruned) rule: {cand_rule.to_text()}"
                         )
                         v_reply, v_cost = verifier_call(PROTOCOL_VERIFIER_PROMPT, v_user)
                         audit_stats["llm_calls"] += v_cost.get("calls", 1)

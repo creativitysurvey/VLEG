@@ -169,24 +169,13 @@ def load_cicids_dedup(
     return mem_pool, clean_test, audit
 
 
-def export_double_blind_human_audit(
-    out_dir: Path,
+def collect_human_audit_items(
     seed: int,
     mem_rows: Sequence[dict[str, Any]],
     vleg_rules: Sequence[Any],
     rel_tree: VLEGCRRelationalTree,
-) -> None:
-    """Export true double-blind human audit CSV + separate answer key (Reviewer 4 #17).
-
-    Includes anonymized artifacts from:
-      - `vleg_cr_v2` (compiled relational rules)
-      - `vleg_cr_v2_relational_tree` (depth-3 relational tree)
-      - `cart_depth3` (standalone depth-3 CART tree)
-      - `ripper` (wittgenstein RIPPER rule set, when binary)
-      - `trustee_depth3` (RF-distilled depth-3 Trustee tree)
-    The CSV omits method identity so raters score strictly blind; `human_audit_answer_key.json`
-    maps `audit_id -> source_method` for `scripts/score_human_audit.py`.
-    """
+) -> list[dict[str, Any]]:
+    """Collect anonymized audit artifacts for one seed across VLEG-CR v2 and symbolic baselines."""
     enc = FlowEncoder().fit(mem_rows)
     classes = sorted({r["label"] for r in mem_rows})
     c2i = {c: i for i, c in enumerate(classes)}
@@ -196,6 +185,7 @@ def export_double_blind_human_audit(
     items: list[dict[str, Any]] = []
     for r in vleg_rules:
         items.append({
+            "seed": seed,
             "source_method": "vleg_cr_v2",
             "predicted_class": r.label,
             "artifact_text": r.to_text(),
@@ -203,6 +193,7 @@ def export_double_blind_human_audit(
             "support_fp": r.metrics.fp if r.metrics else "",
         })
     items.append({
+        "seed": seed,
         "source_method": "vleg_cr_v2_relational_tree",
         "predicted_class": "ALL",
         "artifact_text": rel_tree.export_auditable_tree(),
@@ -212,6 +203,7 @@ def export_double_blind_human_audit(
 
     cart3 = DecisionTreeClassifier(max_depth=3, random_state=seed).fit(X_tr, y_tr)
     items.append({
+        "seed": seed,
         "source_method": "cart_depth3",
         "predicted_class": "ALL",
         "artifact_text": export_text(cart3, feature_names=enc.feature_names),
@@ -230,6 +222,7 @@ def export_double_blind_human_audit(
                 rip = lw.RIPPER(random_state=seed, verbosity=0)
                 rip.fit(df_tr, y_bin)
             items.append({
+                "seed": seed,
                 "source_method": "ripper",
                 "predicted_class": "MALICIOUS",
                 "artifact_text": str(rip.ruleset_),
@@ -250,6 +243,7 @@ def export_double_blind_human_audit(
             tr.fit(X_tr, y_tr, num_iter=15, num_stability_iter=3, samples_size=0.7, max_depth=3, top_k=5, verbose=False)
             _, pruned_dt, _, _ = tr.explain(top_k=5)
         items.append({
+            "seed": seed,
             "source_method": "trustee_depth3",
             "predicted_class": "ALL",
             "artifact_text": export_text(pruned_dt, feature_names=enc.feature_names),
@@ -259,13 +253,21 @@ def export_double_blind_human_audit(
     except Exception:
         pass
 
-    rng = random.Random(seed + 999)
-    rng.shuffle(items)
+    return items
+
+
+def write_double_blind_human_audit(out_dir: Path, items: Sequence[dict[str, Any]], shuffle_seed: int = 20261020) -> None:
+    """Write shuffled blind CSV (no method labels) + separate answer key JSON."""
+    if not items:
+        return
+    shuffled = list(items)
+    rng = random.Random(shuffle_seed + 999)
+    rng.shuffle(shuffled)
 
     csv_rows = []
     answer_key: dict[str, str] = {}
-    for idx, it in enumerate(items, 1):
-        aid = f"AUDIT_{seed}_{idx:03d}"
+    for idx, it in enumerate(shuffled, 1):
+        aid = f"AUDIT_{it.get('seed', shuffle_seed)}_{idx:03d}"
         answer_key[aid] = it["source_method"]
         csv_rows.append({
             "audit_id": aid,
@@ -288,6 +290,18 @@ def export_double_blind_human_audit(
         w.writeheader()
         w.writerows(csv_rows)
     save_json(out_dir / "human_audit_answer_key.json", answer_key)
+
+
+def export_double_blind_human_audit(
+    out_dir: Path,
+    seed: int,
+    mem_rows: Sequence[dict[str, Any]],
+    vleg_rules: Sequence[Any],
+    rel_tree: VLEGCRRelationalTree,
+) -> None:
+    """Export true double-blind human audit CSV + separate answer key (Reviewer 4 #17)."""
+    items = collect_human_audit_items(seed, mem_rows, vleg_rules, rel_tree)
+    write_double_blind_human_audit(out_dir, items, shuffle_seed=seed)
 
 
 def _restore_rules_from_ckpt(ckpt_data: dict[str, Any], mem_rows: Sequence[dict[str, Any]], classes: Sequence[str]):
@@ -366,6 +380,8 @@ def run_server_experiment(args: argparse.Namespace) -> dict[str, Any]:
     per_method: dict[str, list[dict[str, Any]]] = {}
     sorted_classes = sorted(classes)
     is_binary_bm = set(classes) == {"BENIGN", "MALICIOUS"}
+    human_audit_items: list[dict[str, Any]] = []
+    audit_seeds = set(seeds[:3])
 
     for s in seeds:
         ckpt_path = args.output / f"seed_{s}_v2.json"
@@ -469,8 +485,8 @@ def run_server_experiment(args: argparse.Namespace) -> dict[str, Any]:
         }
         save_json(ckpt_path, seed_rec)
 
-        if s == seeds[0]:
-            export_double_blind_human_audit(args.output, s, mem_rows, rules, rtree)
+        if s in audit_seeds:
+            human_audit_items.extend(collect_human_audit_items(s, mem_rows, rules, rtree))
 
         print(
             f"  CART(d=3) F1={seed_metrics['CART (depth=3)']['macro_f1']:.2f}% | "
@@ -478,6 +494,9 @@ def run_server_experiment(args: argparse.Namespace) -> dict[str, Any]:
             f"Rules={ind_stats['rules']} (rel={ind_stats['relational_rules']}, calls={ind_stats['llm_calls']})",
             flush=True,
         )
+
+    if human_audit_items:
+        write_double_blind_human_audit(args.output, human_audit_items, shuffle_seed=seeds[0])
 
     summary = {
         "meta": meta,

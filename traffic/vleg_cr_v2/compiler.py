@@ -629,6 +629,30 @@ def calibrate_rule_thresholds(
 
     n_pos_total = sum(1 for r in rows if r["label"] == rule_label)
 
+    # Warm-start overly strict raw LLM numeric thresholds when initial conjunction
+    # matches zero positive flows, preventing coordinate-descent dead-zones.
+    init_m = score_rule(cur_atoms, rule_label, rows, fp_penalty=fp_penalty, complexity_penalty=complexity_penalty)
+    if init_m.tp == 0 and len(cur_atoms) > 1:
+        pos_rows = [r for r in rows if r["label"] == rule_label]
+        for idx, atom in enumerate(cur_atoms):
+            if not atom.is_numeric or atom.rhs_kind != "literal" or atom.op not in (">", ">=", "<", "<="):
+                continue
+            pvals = [eval_expr(atom.lhs_expr, r["features"]) for r in pos_rows]
+            pvals = sorted(float(v) for v in pvals if v is not None)
+            if not pvals:
+                continue
+            if atom.op in (">", ">="):
+                warm_thr = pvals[max(0, int(0.1 * (len(pvals) - 1)))] - 1e-6
+            else:
+                warm_thr = pvals[min(len(pvals) - 1, int(0.9 * (len(pvals) - 1)))] + 1e-6
+            cur_atoms[idx] = Atom(
+                lhs_expr=atom.lhs_expr,
+                op=atom.op,
+                rhs_kind="literal",
+                rhs_value=warm_thr,
+                is_numeric=True,
+            )
+
     for _ in range(n_passes):
         changed = False
         for idx, atom in enumerate(cur_atoms):
