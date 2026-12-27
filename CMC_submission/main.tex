@@ -145,13 +145,13 @@ Let $\mathcal{E}_{\mathrm{seed}} = \{e_1, \dots, e_N\}$ denote a scarce labeled 
     arr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, thick, draw=black!75}
 ]
 % Phase 1 Banner
-\node[anchor=west, font=\footnotesize\bfseries, text=blue!65!black] at (-0.1, 3.05) {Phase 1: Offline $O(M)$ Sequential-Covering Relational Induction \& Cross-Family Verification};
-\node[stage1] (bank0) at (1.15, 2.00) {Uncovered Cluster\\$\mathcal{U}_c \subseteq \mathcal{E}_{\mathrm{seed}}$ + CEs};
-\node[stage1] (gen) at (4.45, 2.00) {Generator $\mathcal{G}_\theta$\\Relational Proposal $r^{(t)}$};
-\node[comp] (ast) at (8.20, 2.00) {Deterministic Compiler $\Psi$\\AST + $O(N\log N)$ Calib. + IREP};
-\node[dec] (ver) at (12.15, 2.00) {Cross-Family $\mathcal{V}_\phi$\\Valid?};
-\node[mem] (rbank) at (15.85, 2.00) {Compiled Rule Bank $\mathcal{R}$\\($M \le 6$/class, Wilson LCB)};
-\node[box, fill=red!9] (crit) at (8.20, 0.22) {Structured CE / Verifier Feedback ($t < K_{\mathrm{CR}}$)};
+\node[anchor=west, font=\footnotesize\bfseries, text=blue!65!black] at (-0.1, 3.15) {Phase 1: Offline $O(M)$ Sequential-Covering Relational Induction \& Cross-Family Verification};
+\node[stage1] (bank0) at (1.20, 2.00) {Uncovered Cluster\\$\mathcal{U}_c \subseteq \mathcal{E}_{\mathrm{seed}}$ + CEs};
+\node[stage1] (gen) at (4.90, 2.00) {Generator $\mathcal{G}_\theta$\\Relational Proposal $r^{(t)}$};
+\node[comp] (ast) at (9.35, 2.00) {Deterministic Compiler $\Psi$\\AST + $O(N\log N)$ Calib. + IREP};
+\node[dec] (ver) at (14.05, 2.00) {Cross-Family $\mathcal{V}_\phi$\\Valid?};
+\node[mem] (rbank) at (18.00, 2.00) {Compiled Rule Bank $\mathcal{R}$\\($M \le 6$/class, Wilson LCB)};
+\node[box, fill=red!9] (crit) at (9.35, 0.20) {Structured CE / Verifier Feedback ($t < K_{\mathrm{CR}}$)};
 
 \draw[arr] (bank0) -- (gen);
 \draw[arr] (gen) -- node[above=2pt, font=\tiny]{$r^{(t)}$} (ast);
@@ -162,24 +162,24 @@ Let $\mathcal{E}_{\mathrm{seed}} = \{e_1, \dots, e_N\}$ denote a scarce labeled 
 \draw[arr] (crit.west) -| node[pos=0.25, below=1pt, font=\tiny]{Refine} (gen.south);
 
 % Divider
-\draw[dashed, gray!70, thick] (-0.1, -0.58) -- (17.55, -0.58);
+\draw[dashed, gray!70, thick] (-0.1, -0.58) -- (19.65, -0.58);
 
 % Phase 2 Banner
-\node[anchor=west, font=\footnotesize\bfseries, text=green!45!black] at (-0.1, -0.92) {Phase 2: Online Zero-LLM Neuro-Symbolic Posterior Fusion \& Bayes Prior-Shift Calibration ($<0.5$~ms CPU)};
-\node[phase2] (q) at (1.05, -2.05) {Target Flow\\$x_T$};
-\node[phase2] (s1) at (5.10, -1.32) {Stream 1: Compiled Rules $\mathcal{R}$\\Wilson-LCB Weighted Vote $p_{\mathrm{rule}}$};
-\node[phase2] (s2) at (5.10, -2.18) {Stream 2: Relational-Gower ($k=5$)\\Mixed-Type Episodic Retrieval $p_{\mathrm{rg}}$};
-\node[phase2] (s3) at (5.10, -3.04) {Stream 3: Relational-Tree ($d=3$)\\CV-Screened Relational Splits $p_{\mathrm{rt}}$};
-\node[comp, minimum width=3.1cm] (fuse) at (10.55, -2.18) {Zero-Overfit Convex Fusion\\$p_{\mathrm{ns}}(y\mid x_T)$ (Eq.~\ref{eq:fusion})};
-\node[box, fill=green!18, minimum width=3.45cm] (cal) at (15.55, -2.18) {Bayes Prior Calibration ($\pi_{\mathrm{tgt}}$)\\Alert Rank + Auditable Rules};
+\node[anchor=west, font=\footnotesize\bfseries, text=green!45!black] at (-0.1, -0.98) {Phase 2: Online Zero-LLM Neuro-Symbolic Posterior Fusion \& Bayes Prior-Shift Calibration ($<0.5$~ms CPU)};
+\node[phase2] (q) at (1.20, -3.05) {Target Flow\\$x_T$};
+\node[phase2] (s1) at (5.60, -2.05) {Stream 1: Compiled Rules $\mathcal{R}$\\Wilson-LCB Weighted Vote $p_{\mathrm{rule}}$};
+\node[phase2] (s2) at (5.60, -3.05) {Stream 2: Relational-Gower ($k=5$)\\Mixed-Type Episodic Retrieval $p_{\mathrm{rg}}$};
+\node[phase2] (s3) at (5.60, -4.05) {Stream 3: Relational-Tree ($d=3$)\\CV-Screened Relational Splits $p_{\mathrm{rt}}$};
+\node[comp, minimum width=3.3cm] (fuse) at (11.75, -3.05) {Zero-Overfit Convex Fusion\\$p_{\mathrm{ns}}(y\mid x_T)$ (Eq.~\ref{eq:fusion})};
+\node[box, fill=green!18, minimum width=3.65cm] (cal) at (17.50, -3.05) {Bayes Prior Calibration ($\pi_{\mathrm{tgt}}$)\\Alert Rank + Auditable Rules};
 
-\draw[arr] (q.east) -- ++(0.35,0) |- (s1.west);
+\draw[arr] (q.east) -- ++(0.45,0) |- (s1.west);
 \draw[arr] (q.east) -- (s2.west);
-\draw[arr] (q.east) -- ++(0.35,0) |- (s3.west);
-\draw[arr, densely dashed, teal!70!black] (rbank.south) -- (15.85, -0.40) -- (5.10, -0.40) -- (s1.north);
-\draw[arr] (s1.east) -- ++(0.35,0) |- (fuse.north west);
+\draw[arr] (q.east) -- ++(0.45,0) |- (s3.west);
+\draw[arr, densely dashed, teal!70!black] (rbank.south) -- (18.00, -1.40) -- node[below=2pt, pos=0.38, font=\tiny, text=teal!70!black]{Compiled rules $\mathcal{R}$ (offline)} (5.60, -1.40) -- (s1.north);
+\draw[arr] (s1.east) -- ++(0.45,0) |- (fuse.north west);
 \draw[arr] (s2.east) -- (fuse.west);
-\draw[arr] (s3.east) -- ++(0.35,0) |- (fuse.south west);
+\draw[arr] (s3.east) -- ++(0.45,0) |- (fuse.south west);
 \draw[arr] (fuse) -- node[above=2pt, font=\tiny]{Eq.~\ref{eq:bayes_prior}} (cal);
 \end{tikzpicture}
 \end{adjustbox}
@@ -274,7 +274,7 @@ To evaluate feature-selection sensitivity rigorously without temporal leakage \c
     \item \textbf{UNSW-19 (Legacy):} 3 categorical fields (\texttt{proto}, \texttt{service}, \texttt{state}) and 16 numerical flow attributes (\texttt{dur}, \texttt{spkts}, \texttt{dpkts}, \texttt{sbytes}, \texttt{dbytes}, \texttt{rate}, \texttt{sttl}, \texttt{dttl}, \texttt{sload}, \texttt{dload}, \texttt{sinpkt}, \texttt{dinpkt}, \texttt{sjit}, \texttt{djit}, \texttt{smean}, \texttt{dmean}).
     \item \textbf{UNSW-28 (Non-Leaky Intrinsic):} Restores 9 additional single-flow TCP/HTTP/loss fields (\texttt{sloss}, \texttt{dloss}, \texttt{swin}, \texttt{dwin}, \texttt{tcprtt}, \texttt{synack}, \texttt{ackdat}, \texttt{trans\_depth}, \texttt{response\_body\_len}) while still strictly excluding the 12 sliding 100-connection window aggregates (\texttt{ct\_*}, \texttt{is\_ftp\_login}, \texttt{is\_sm\_ips\_ports}) and raw TCP sequence numbers (\texttt{stcpb}, \texttt{dtcpb}) that leak temporal burst context.
     \item \textbf{UNSW-42 (Full Schema Audit):} Used strictly to verify deduplication sensitivity and demonstrate that even full-feature 32-flow CART retains high uncalibrated FPR ($38.13\%$).
-    \item \textbf{CICIDS2017-14 (External Modern Benchmark):} 14 intrinsic CICFlowMeter attributes (\texttt{Destination Port}, \texttt{Flow Duration}, \texttt{Total Fwd/Backward Packets}, \texttt{Total Length of Fwd/Bwd Packets}, \texttt{Flow Bytes/s}, \texttt{Flow Packets/s}, \texttt{Flow IAT Mean/Std}, \texttt{Fwd/Bwd Packet Length Mean}, \texttt{SYN/ACK Flag Count}) extracted from Tuesday--Friday captures, split \emph{chronologically} (first $50\%$ of each capture file to train, second $50\%$ to test) before exact deduplication and cross-split purging.
+    \item \textbf{CICIDS2017-14 (External Benchmark):} 14 intrinsic CICFlowMeter attributes ({\small\texttt{Destination Port}}, {\small\texttt{Flow Duration}}, {\small\texttt{Total Fwd/Backward Packets}}, {\small\texttt{Total Length of Fwd/Bwd Packets}}, {\small\texttt{Flow Bytes/s}}, {\small\texttt{Flow Packets/s}}, {\small\texttt{Flow IAT Mean/Std}}, {\small\texttt{Fwd/Bwd Packet Length Mean}}, {\small\texttt{SYN/ACK Flag Count}}) extracted from Tuesday--Friday captures, split \emph{chronologically} (first $50\%$ of each capture file to train, second $50\%$ to test) before exact deduplication and cross-split purging.
 \end{itemize}
 
 For tabular episodic retrieval, serializing floats into dense text embeddings (\texttt{nomic-embed-text}) distorts numerical proximity (verified in Section~\ref{sec:ablation_scaling}). VLEG-CR-NS v2 replaces text embeddings with \textbf{Relational-Gower retrieval}: given raw categorical features $\mathcal{F}_{\mathrm{cat}}$, raw numerical features $\mathcal{F}_{\mathrm{num}}$ with training range $R_j = \max(x_j) - \min(x_j)$, and the top-3 CV-screened relational expressions $\{g_r\}_{r=1}^3$ compressed via $\tilde{g}_r(x) = \operatorname{sign}(g_r)\ln(1+|g_r|)$ with range $\tilde{R}_r$, the mixed-type distance between query $x_T$ and support flow $x_i$ is:

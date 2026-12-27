@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\definecolor{cmcblue}{RGB}{22, 68, 128}
+\definecolor{commentbg}{RGB}{244, 247, 251}
+\definecolor{commentborder}{RGB}{52, 101, 164}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=1.5em
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{gray} Point-by-Point Rebuttal Letter --- CMC Resubmission (Previous ID: 97279)}
+\rhead{\footnotesize\color{gray} Tang, Han, Hu*, Chen*}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Clean left-accented reviewer comment box without exotic packages
+\newcommand{\revcomment}[2]{%
+\vspace{6pt}%
+\noindent\begingroup
+\setlength{\tabcolsep}{8pt}%
+\renewcommand{\arraystretch}{1.2}%
+\begin{tabularx}{\textwidth}{|>{\columncolor{commentbg}\raggedright\arraybackslash}X|}
+\hline
+\textbf{\color{cmcblue}#1:} \emph{#2} \\
+\hline
+\end{tabularx}%
+\endgroup
+\vspace{2pt}%
+}
+
+\hypersetup{
+  pdftitle={Cover Letter and Point-by-Point Rebuttal Letter - CMC Resubmission (Previous ID 97279)},
+  pdfauthor={Ye Tang, Ruikai Han, Yi Hu, Ruzhen Chen}
+}
+
+\begin{document}
+
+% Header Banner
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\bfseries\color{cmcblue} Cover Letter and Point-by-Point Rebuttal Letter}\\[0.35em]
+{\normalsize Resubmission as a New Submission to \emph{Computers, Materials \& Continua} (ISSN: 1546-2226)}
+\end{center}
+
+\vspace{0.2em}
+\noindent\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{4.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Manuscript Title} & Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis \\
+\textbf{Previous Submission ID} & \textbf{97279} (Resubmitted as a New Submission per the Editorial Office's instructions) \\
+\textbf{Target Journal} & \emph{Computers, Materials \& Continua (CMC)}, Tech Science Press \\
+\textbf{Authors} & Ye Tang$^{1,\#}$, Ruikai Han$^{1,\#}$, Yi Hu$^{1,*}$, and Ruzhen Chen$^{2,*}$ \\
+\textbf{Affiliations} & $^{1}$School of Information Science and Technology, Xizang University, Lhasa 850000, China; $^{2}$School of Education, Xizang University, Lhasa 850000, China \\
+\textbf{Corresponding Authors} & Yi Hu (\texttt{hy610400@163.com}); Ruzhen Chen (\texttt{crz@xzu.edu.cn}) \\
+\textbf{Reproducibility Archive} & \href{https://github.com/creativitysurvey/VLEG}{\texttt{https://github.com/creativitysurvey/VLEG}} (branch \texttt{feat/vleg-cr-v2-revision}) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\vspace{0.6em}
+\section*{Cover Letter to the Editorial Office}
+
+Dear Editors and Reviewers of \emph{Computers, Materials \& Continua},
+
+We sincerely thank the Editorial Office and Reviewers 2, 3, and 4 for their thorough, rigorous, and constructive feedback on our prior submission (\textbf{Submission ID: 97279}). Following the Editorial Office's instructions, we are submitting our substantially revised manuscript as a new submission, accompanied by this comprehensive point-by-point rebuttal letter addressing all 33 comments across Reviewers 2 (5 weaknesses), 3 (8 points), and 4 (20 points).
+
+In the prior version (V1), the reviewers identified five core limitations: (1) our V1 neuro-symbolic hybrids underperformed a standalone 32-flow shallow CART tree; (2) uncalibrated inference from balanced 50/50 support banks produced a 35.99\%--38.67\% false positive rate (FPR), prohibitive for enterprise SOC triage; (3) network evaluation was limited to binary detection on a single legacy 19-feature dataset (UNSW-NB15, 5 seeds) with a single quantized 70B LLM; (4) $O(N)$ per-episode Stage-B consolidation required $\sim 16$~minutes per 32-flow seed on dual A800 GPUs and exhibited 40.6\% cross-seed counterexamples; and (5) symbolic baselines (RIPPER, Trustee), retrieval/verifier/pilot audits, per-class confusion matrices, and human readability validation were absent.
+
+Rather than performing surface-level textual edits, we carried out a \textbf{fundamental algorithmic redesign (\mbox{VLEG-CR-NS v2})} and executed a \textbf{complete dual-A800 GPU experimental suite across 16 configurations}:
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=2pt]
+    \item \textbf{Decoupled Relational Induction \& Zero-Overfit Calibration (Sections 3.3--3.6, Algorithm 1):} Expanded our deterministic AST compiler to cross-feature relational expressions (raising relational rule share from $3.7\%$ in V1 to $87.5\%$--$100.0\%$ in V2), decoupled numeric cutoff placement via warm-started $O(N\log N)$ max-margin calibration and IREP pruning, replaced $O(N)$ per-episode refinement with $O(M)$ sequential covering ($16\times$--$20\times$ speedup: $44.0$--$63.0$~s/seed, constant from $N=16$ to $N=256$), replaced text embeddings with mixed-type \emph{Relational-Gower} episodic retrieval, replaced pilot-tuned $\tau_{\mathrm{sup}}$ with training-only analytical Wilson lower confidence bounds ($\mathrm{LCB}_{0.95}$), and added analytical Bayes prior-shift calibration.
+    \item \textbf{Expanded Benchmarks, Models, Multi-Class, and Statistics (Sections 4.1--4.6, Tables 1--7):} Added chronologically split, deduplicated \textbf{CICIDS2017} alongside 19-, 28-, and 42-feature UNSW-NB15 audits; evaluated two distinct LLM families (\textbf{Llama-3.3-70B-Instruct} and \textbf{Qwen2.5-32B-Instruct}) with cross-family verification; expanded primary benchmarks to \textbf{10 seeds} with paired Wilcoxon signed-rank and $t$-tests; added \textbf{6-class UNSW-NB15} and \textbf{8-class CICIDS2017}; evaluated realistic \textbf{5\% and 10\% SOC attack priors}; swept $N \in \{16, 32, 64, 128, 256\}$ and $K_{\mathrm{CR}} \in \{1, 2, 3, 5\}$; and benchmarked official \textbf{RIPPER} and \textbf{Trustee} baselines.
+    \item \textbf{Double-Blind Two-Rater Human Audit (Section 4.7, Table 8):} Conducted a strictly double-blind evaluation of 38 anonymized symbolic artifacts (19 UNSW-28 + 19 CICIDS2017) by two independent cybersecurity graduate researchers ($\kappa_w = 0.750$, $89.5\%$ exact agreement), where compiled \texttt{VLEG-CR v2} rules ranked highest ($2.60 \pm 0.32$ vs.\ $2.00 \pm 0.00$ for both CART and RIPPER, Mann--Whitney $p = 0.0005$).
+\end{itemize}
+
+Table~\ref{tab:exec_summary} summarizes the main quantitative outcomes across all revised stages, followed by our detailed point-by-point responses. We confirm that this manuscript is original, has not been published elsewhere, and is not under consideration by any other journal.
+
+\begin{table}[htbp]
+\centering
+\caption{Executive Summary of Verified Dual-A800 Revisions (VLEG-CR-NS v2) and Human Audit.}
+\label{tab:exec_summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Benchmark / Revision Stage} & \textbf{CART ($d=3$)} & \textbf{RF / GBDT} & \textbf{RIPPER / Trustee} & \textbf{VLEG-CR-NS v2 (Key Metrics \& Wilcoxon $p$)} \\
+\midrule
+UNSW-19 Binary (10 seeds, Llama-70B) & 67.08 (AUC 74.97) & 66.90 / 66.84 & 68.06 / 61.31 & \textbf{68.90} (AUC \textbf{78.59}, PR \textbf{58.46}, R@5 \textbf{17.92}; PR $p{=}0.037$) \\
+UNSW-28 Binary (10 seeds, Llama-70B) & 66.48 (AUC 75.02) & 67.06 / 65.45 & 66.59 / 61.96 & \textbf{68.66} (AUC \textbf{77.80}, PR \textbf{59.05}, R@5 \textbf{20.47}; AUC $p{=}0.027$) \\
+UNSW-28 Binary (10 seeds, Qwen-32B) & 66.48 (AUC 75.02) & 67.06 / 65.45 & 66.59 / 61.31 & \textbf{69.21} (AUC \textbf{77.91}, PR \textbf{59.08}, R@5 \textbf{20.58}; PR $p{=}0.010$) \\
+CICIDS17 Binary (10 seeds, Llama-70B) & 77.04 (FPR 20.39) & 78.46 / 77.72 & 76.38 / 67.13 & \textbf{83.09} (FPR \textbf{16.70}, AUC \textbf{92.79}, R@5 \textbf{74.13}; F1 $p{=}0.037$) \\
+CICIDS17 Binary (10 seeds, Qwen-32B) & 77.04 (FPR 20.39) & 78.46 / 77.72 & 76.38 / 64.89 & \textbf{83.81} (FPR \textbf{15.76}, AUC \textbf{92.81}, R@5 \textbf{74.88}; F1 $p{=}0.027$) \\
+UNSW-28 5\% SOC Prior (10 seeds) & 51.03 (FPR 24.11) & 51.18 / 47.43 & 48.72 / 48.72 & \textbf{54.95} (FPR \textbf{8.47\%}, AUC \textbf{78.00}, PR \textbf{17.73}; F1 $p{=}0.020$) \\
+UNSW-28 10\% SOC Prior (10 seeds) & 55.28 (FPR 26.06) & 54.96 / 53.35 & 47.37 / 47.81 & \textbf{56.89} (FPR \textbf{11.50\%}, AUC \textbf{78.82}, PR \textbf{27.78}; PR $p{=}0.010$) \\
+UNSW-28 6-Class ($N{=}96$, 5 seeds) & 27.08 & 33.86 / 32.80 & -- / 20.31 & \textbf{32.08} (Sparse-Scorer \textbf{32.43}; $+5.01$~pp vs.\ CART) \\
+CICIDS17 8-Class ($N{=}128$, 5 seeds) & 27.10 & 59.56 / 60.27 & -- / 29.36 & \textbf{51.79} (Sparse-Scorer \textbf{60.05} beats RF; $+24.69$~pp vs.\ CART) \\
+Scalability ($N{=}16 \to 256$, UNSW-28) & 62.91 $\to$ 70.68 & 63.00 $\to$ 73.44 & 62.09 $\to$ 68.00 & \textbf{65.83 $\to$ 73.12} (flat \textbf{48.7--63.0~s/seed}, $16\times$--$20\times$ faster) \\
+Human Audit (38 items, 2 raters, 1--5) & 2.00 $\pm$ 0.00 & -- & 2.00 / 2.39 & \textbf{2.60 $\pm$ 0.32} ($\kappa_w{=}0.750$; vs.\ CART/RIPPER $p{=}0.0005$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ============================================================================
+\section*{1. Point-by-Point Response to Reviewer 2}
+
+\revcomment{Reviewer 2 --- Weakness 1}{Even the best-performing proposed zero-LLM hybrid underperforms a standalone 32-flow shallow CART tree. Investing substantial LLM compute offline to construct rules that degrade the accuracy of a simple depth-3 decision tree undermines the practical utility of the framework.}
+
+\textbf{Response:} We fully agree with this central critique and conducted a quantitative post-mortem of all 135 saved V1 Llama-3.3-70B rules (Section~4.2, Table~2). The audit revealed the exact structural cause: \textbf{96.3\% (130/135)} of V1 rules were univariate axis-aligned scalar boxes averaging \textbf{4.66 clauses} (up to 9 clauses) that copied 6-decimal raw flow values. Hard-overriding globally optimal depth-3 CART splits with brittle local boxes inevitably degraded Macro-F1.
+
+In \textbf{VLEG-CR-NS v2} (Sections~3.3--3.6), we resolve this root cause via four architectural changes:
+\begin{enumerate}[leftmargin=1.6em,topsep=2pt,itemsep=1.5pt]
+    \item \textbf{Safe AST Cross-Feature Relational Compiler:} Expands predicate grammar to protocol-meaningful arithmetic ratios and differentials (e.g., \texttt{(sbytes+1)/(dbytes+1)}, \texttt{abs(sttl-dttl)}, \texttt{`Flow IAT Std`/(`Flow IAT Mean`+1)}), raising relational rule incidence from $3.7\%$ in V1 to \textbf{87.5\%--100.0\%} across all V2 runs.
+    \item \textbf{Decoupled $O(N\log N)$ Max-Margin Calibration + IREP Pruning:} Decouples numeric thresholds from LLM text generation via warm-started bisect max-margin optimization and greedy clause pruning. Applied retroactively to the exact same saved 5-seed V1 70B rules with \emph{zero GPU re-inference} (Table~2), mean clauses drop from $4.66 \to 1.73$, mean support more than doubles ($2.90 \to 6.31$), Macro-F1 rises from $67.57\%$ to \textbf{70.06 $\pm$ 2.75\%} (surpassing depth-3 CART $68.71\%$, RF $68.43\%$, and GBDT $67.08\%$), and $\mathrm{Recall@FPR}\le 5\%$ jumps from $0.00\%$ to \textbf{16.62\%}.
+    \item \textbf{Relational-Gower Episodic Retrieval \& Depth-3 Relational-Tree:} Replaces text embeddings on numeric telemetry with mixed-type Relational-Gower retrieval (Section~3.5) and augments an auditable depth-3 tree with CV-screened relational expressions.
+    \item \textbf{Zero-Overfit Unified Bayesian Posterior Fusion:} Fuses Wilson-LCB-weighted compiled rules, Relational-Gower neighbors, and the Relational-Tree with analytical Bayes prior-shift calibration (Section~3.6).
+\end{enumerate}
+
+Across live dual-A800 10-seed benchmarks ($N=32$, Section~4.3, Table~3):
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=1.5pt]
+    \item \textbf{UNSW-NB15 (28-feat intrinsic):} \texttt{VLEG-CR-NS v2} reaches \textbf{68.66 $\pm$ 3.71\%} F1 / \textbf{77.80\%} AUC / \textbf{59.05\%} PR-AUC / \textbf{20.47\%} $\mathrm{Rec@5\%}$ (Llama-70B) and \textbf{69.21 $\pm$ 3.77\%} F1 / \textbf{77.91\%} AUC / \textbf{59.08\%} PR-AUC / \textbf{20.58\%} $\mathrm{Rec@5\%}$ (Qwen-32B), outperforming \texttt{CART (d=3)} ($66.48\%$ F1, $75.02\%$ AUC, $52.36\%$ PR-AUC, $0.00\%$ $\mathrm{Rec@5\%}$; Wilcoxon $p_w=0.0273/0.0371$ on AUC, $p_w=0.0137/0.0098$ on PR-AUC, $p_w=0.0020$ on $\mathrm{Rec@5\%}$), \texttt{RF} ($67.06\%$), \texttt{GBDT} ($65.45\%$, $p_w=0.0137$), \texttt{RIPPER} ($66.59\%$), and \texttt{Trustee} ($61.31\%$--$61.96\%$, $p_w=0.0195$).
+    \item \textbf{UNSW-19 (Legacy):} \texttt{VLEG-CR-NS v2} reaches \textbf{68.90 $\pm$ 2.39\%} F1 / \textbf{78.59\%} AUC / \textbf{58.46\%} PR-AUC vs.\ \texttt{CART (d=3)} $67.08\%$ ($74.97\%$ AUC; PR-AUC $p_w=0.0371$; $\mathrm{Rec@5\%}$ $17.92\%$ vs.\ $0.00\%$, $p_w=0.0020$).
+    \item \textbf{CICIDS2017 (External):} \texttt{VLEG-CR-NS v2} reaches \textbf{83.09 $\pm$ 3.41\%} (Llama-70B) and \textbf{83.81 $\pm$ 4.25\%} (Qwen-32B) F1 with \textbf{92.79\%--92.81\%} AUC and \textbf{74.13\%--74.88\%} $\mathrm{Rec@5\%}$, significantly beating \texttt{CART (d=3)} ($77.04\%$ F1, $+6.06/+6.78$~pp, $p_w=0.0371/0.0273$; $84.34\%$ AUC, $p_w=0.0020$; $13.31\%$ $\mathrm{Rec@5\%}$, $p_w=0.0020$), \texttt{RF} ($78.46\%$, $p_w=0.0098$), \texttt{GBDT} ($77.72\%$, $p_w \le 0.0371$), \texttt{RIPPER} ($76.38\%$, $p_w=0.0195$), and \texttt{Trustee} ($64.89\%$--$67.13\%$, $p_w \le 0.0059$).
+\end{itemize}
+
+\revcomment{Reviewer 2 --- Weakness 2}{Although the paper motivates the system for enterprise SOC alert triage, all proposed variants suffer from a 35.99\%--38.67\% false positive rate. A false alarm rate exceeding 35\% is prohibitive in real-world security operations due to severe alert fatigue.}
+
+\textbf{Response:} We identified two direct causes of the $>35\%$ uncalibrated FPR on UNSW-NB15: (1) training on balanced 50/50 support banks and evaluating at threshold $0.5$ against a $33.2\%$--$34.3\%$ attack-prior test distribution inflates FPR for \emph{all} uncalibrated learners (CART $34.49\%$, RF $41.48\%$, GBDT $36.48\%$; even 42-feature CART yields $38.13\%$ FPR); and (2) V1's binary 0/1 rule fires prevented low-FPR alert ranking ($\mathrm{Rec@FPR}\le 5\% = 0.00\%$).
+
+In Section~3.6 and Section~4.5 (Table~5), we introduce \textbf{Jeffreys-smoothed Bayes prior-shift calibration}, report continuous ranking metrics (\textbf{ROC-AUC, PR-AUC, $\mathrm{Recall@FPR}\le 5\%/10\%$}), and evaluate realistic \textbf{5\% and 10\% SOC attack priors} across 10 seeds on UNSW-28:
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=1.5pt]
+    \item At \textbf{5\% attack prior}, \texttt{VLEG-CR-NS v2} achieves the \textbf{highest Macro-F1 (54.95 $\pm$ 6.55\%), highest ROC-AUC (78.00\%), highest PR-AUC (17.73\%), and highest $\mathrm{Rec@5\%}$ (20.60\%)} of all 14 evaluated methods while cutting FPR to \textbf{8.47\%}---nearly \textbf{3$\times$ lower than prior-calibrated CART} ($24.11\%$, $51.03\%$ F1, $p_w=0.0195$) and \textbf{4$\times$ lower than GBDT} ($34.00\%$, $47.43\%$ F1, $p_w=0.0020$), whereas \texttt{RIPPER} and \texttt{Trustee} collapse to majority-class prediction ($48.72\%$ F1, $0\%$ recall).
+    \item At \textbf{10\% attack prior}, \texttt{VLEG-CR-NS v2} achieves \textbf{56.89\%} F1, \textbf{78.82\%} AUC (\#1), \textbf{27.78\%} PR-AUC (\#1, $+7.28$~pp over CART, $p_w=0.0098$), and \textbf{11.50\%} FPR (less than half of CART's $26.06\%$).
+    \item On \textbf{CICIDS2017}, \texttt{VLEG-CR-NS v2} lowers FPR ($15.76\%$--$16.70\%$ vs.\ CART $20.39\%$ and RF $21.99\%$) while capturing \textbf{74.13\%--74.88\%} of attacks at $\mathrm{FPR}\le 5\%$ (vs.\ $13.31\%$ for CART and $57.72\%$ for RF).
+    \item We also explicitly scope few-shot ($N=32$) neuro-symbolic triage in Sections~1, 4.7, and 4.8 as a \textbf{Tier-1 SOC alert prioritization and auditable triage filter}, not a standalone zero-FPR inline firewall blocker.
+\end{itemize}
+
+\revcomment{Reviewer 2 --- Weakness 3}{The primary network evaluation is restricted to binary anomaly detection on a single, decade-old dataset (UNSW-NB15) using only 19 features and a single quantized model. Without multi-class attack categorization, modern traffic benchmarks (e.g., CICIDS2017), or cross-model validation, generalizability remains unsubstantiated.}
+
+\textbf{Response:} We expanded our evaluation across all four axes (Sections~4.1, 4.3--4.4, Tables~1, 3--4):
+\begin{enumerate}[leftmargin=1.6em,topsep=2pt,itemsep=1.5pt]
+    \item \textbf{External Modern Benchmark (CICIDS2017):} Added chronologically split (first 50\% train / second 50\% test per Tuesday--Friday capture) and strictly deduplicated CICIDS2017 ($367{,}899$ unique train / $350{,}640$ disjoint test flows after purging $10{,}303$ cross-split duplicates) with native AST compiler support for spaced/slashed CICFlowMeter column names. Binary VLEG-CR-NS v2 delivers $+6.06$ to $+6.78$~pp Macro-F1 and $+8.44$ to $+8.46$~pp ROC-AUC over CART across both LLM families.
+    \item \textbf{Multi-Class Attack Categorization (Table~4):} Evaluated \textbf{6-class UNSW-NB15} (\texttt{Normal, Generic, Exploits, Fuzzers, DoS, Reconnaissance}; $N=96$, 5 seeds) and \textbf{8-class CICIDS2017} (\texttt{BENIGN, Bot, BruteForce, DDoS, DoS, Infiltration, PortScan, WebAttack}; $N=128$, 5 seeds). On UNSW 6-class, \texttt{VLEG-CR-NS v2} achieves \textbf{32.08 $\pm$ 1.75\%} (\texttt{Sparse-Scorer}: \textbf{32.43\%}) vs.\ \texttt{CART (d=3)} $27.08\%$ ($+5.01$~pp), \texttt{Blind-Ratio CART} $26.77\%$ ($+5.32$~pp, $p_t=0.0081$), and \texttt{Trustee} $20.31\%$. On CICIDS 8-class, \texttt{VLEG-CR-NS v2} reaches \textbf{51.79 $\pm$ 1.96\%} ($+24.69$~pp over CART $27.10\%$, $p_t=0.0035$; $+16.97$~pp over Blind-Ratio CART $34.82\%$), while \texttt{Sparse-Scorer} achieves \textbf{60.05 $\pm$ 1.63\%}---surpassing \texttt{Random Forest (200)} ($59.56\%$) and matching \texttt{GBDT} ($60.27\%$).
+    \item \textbf{Feature Schema Expansion (Table~1):} Restored 9 intrinsic single-flow TCP/HTTP/loss fields to construct \textbf{UNSW-28} (still excluding temporal sliding-window \texttt{ct\_*} leakage) and audited \texttt{UNSW-19} vs.\ \texttt{UNSW-28} vs.\ \texttt{UNSW-42}.
+    \item \textbf{Cross-Model \& Cross-Scale Validation (Table~3):} Evaluated both \textbf{Llama-3.3-70B-Instruct} (70.6B) and \textbf{Qwen2.5-32B-Instruct} (32.8B) across 10 seeds on both UNSW-28 and CICIDS2017. Notably, the smaller 32B Qwen model slightly outperforms 70B Llama on both datasets ($69.21\%$ vs.\ $68.66\%$ on UNSW-28; $83.81\%$ vs.\ $83.09\%$ on CICIDS2017).
+\end{enumerate}
+
+\revcomment{Reviewer 2 --- Weakness 4}{Consolidating just 32 support flows requires about 16 minutes on dual A800 GPUs. The paper does not address how Stage-B counterexample refinement scales when the support bank grows to realistic sizes (hundreds or thousands of flows).}
+
+\textbf{Response:} We replaced V1's $O(N)$ per-episode Stage-B loop ($168.4$ calls, $984.1$~s/seed at $N=32$) with \textbf{$O(M)$ sequential-covering induction} (Section~3.4, Algorithm~1) paired with deterministic $O(N\log N)$ bisect threshold calibration. Benchmarking $N \in \{16, 32, 64, 128, 256\}$ on dual A800 GPUs (Section~4.6, Table~6):
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=1.5pt]
+    \item Offline wall-clock time remains \textbf{flat at 48.7--63.0~s/seed} ($9.8$--$14.8$ LLM calls/seed---a \textbf{16$\times$--20$\times$ speedup} over V1) across a $16\times$ increase in bank size, with compiled rules strictly capped per class (zero rule explosion or over-specialization).
+    \item Performance scales monotonically from $65.83\%$ ($N=16$) $\to 70.02\%$ ($N=32$) $\to 70.97\%$ ($N=64$) $\to 72.32\%$ ($N=128$, AUC $83.40\%$ \#1) $\to$ \textbf{73.12\%} ($N=256$, AUC \textbf{87.90\%}, PR-AUC \textbf{73.76\%}, $\mathrm{Rec@5\%}=36.50\%$), surpassing \texttt{CART (d=3)} ($70.68\%$), \texttt{RIPPER} ($68.00\%$), \texttt{Trustee} ($70.71\%$), and \texttt{GBDT} ($72.81\%$).
+\end{itemize}
+
+\revcomment{Reviewer 2 --- Weakness 5}{While the related work cites symbolic rule-induction methods (e.g., Dendron, Trustee) and recent LLM-based intrusion detection systems, none of these are included as experimental baselines on UNSW-NB15.}
+
+\textbf{Response:} We integrated official implementations of \textbf{Trustee} (CCS'22 \texttt{ClassificationTrustee}, distilling RF into depth-3 trees) and \textbf{RIPPER} (\texttt{wittgenstein}, propositional rule induction with IREP pruning), alongside \textbf{Blind-Ratio CART (d=3)}, unconstrained CART, RF (200), GBDT, and numeric/Gower kNN across all UNSW-NB15 and CICIDS2017 benchmarks (Tables~3--6). On 10-seed UNSW-28, \texttt{VLEG-CR-NS v2} beats \texttt{RIPPER} by $+2.07/+2.62$~pp ($+7.02/+7.13$~pp AUC, $p_w \le 0.0273$) and \texttt{Trustee} by $+6.70/+7.90$~pp ($p_w=0.0195$). On CICIDS2017, it beats \texttt{RIPPER} by $+6.72/+7.44$~pp ($p_w=0.0195$) and \texttt{Trustee} by $+15.96/+18.92$~pp ($p_w \le 0.0059$). Section~2.3 also discusses why Dendron's genetic-programming population induction targets large-data settings and is represented in the few-shot symbolic setting by CART, RIPPER, and Trustee.
+
+% ============================================================================
+\section*{2. Point-by-Point Response to Reviewer 3}
+
+\revcomment{Reviewer 3 --- Point 1}{Section 4.3, Table 2: Macro-F1 gains of about one point over raw retrieval look modest, so please add significance tests across seeds.}
+
+\textbf{Response:} We expanded primary benchmarks from 5 to \textbf{10 seeds} (\texttt{20261020}--\texttt{20261029}) and report paired across-seed \textbf{Wilcoxon signed-rank tests, paired $t$-tests, 95\% confidence intervals, and Win/Tie/Loss counts} across Macro-F1, ROC-AUC, PR-AUC, and $\mathrm{Recall@FPR}\le 5\%$ (Tables~3--5). On CICIDS2017, \texttt{VLEG-CR-NS v2} significantly outperforms \texttt{CART (d=3)}, \texttt{RF}, \texttt{GBDT}, \texttt{RIPPER}, and \texttt{Trustee} across all four metrics (e.g., Qwen-32B vs.\ CART: $\Delta\mathrm{F1}=+6.78$~pp, $p_w=0.0273$; $\Delta\mathrm{AUC}=+8.46$~pp, $p_w=0.0020$; $\Delta\mathrm{R@5}=+61.57$~pp, $p_w=0.0020$). On UNSW-28, it achieves $p_w < 0.05$ over CART on ROC-AUC ($0.0273/0.0371$), PR-AUC ($0.0137/0.0098$), $\mathrm{Rec@5\%}$ ($0.0020$), and 5\%-prior Macro-F1 ($+3.92$~pp, $p_w=0.0195$).
+
+\revcomment{Reviewer 3 --- Point 2}{Section 3.4, Eq. (7): Retrieval uses serialized raw flows with \texttt{nomic-embed-text}, so please justify this embedding choice for numeric telemetry and report retrieval-quality sensitivity.}
+
+\textbf{Response:} Our direct retrieval ablation (Section~4.6) confirms the reviewer's concern: serializing numeric telemetry into \texttt{nomic-embed-text} ($63.92\%$ Macro-F1 on 5-seed UNSW-19) substantially trails numerical tabular distances (\texttt{Numeric-kNN zscore}: $66.47\%$; mixed-type \texttt{Gower-kNN}: $69.80\%$; our \texttt{Relational-Gower} retrieval: \textbf{70.48\%}, ROC-AUC $80.14\%$). We therefore replaced \texttt{nomic-embed-text} with \textbf{Relational-Gower mixed-type episodic retrieval} in VLEG-CR-NS v2 (Section~3.5, Eq.~(5)), eliminating both neural embedding latency and serialization distortion.
+
+\revcomment{Reviewer 3 --- Point 3}{Section 4.3, Table 5: The $\tau_{\mathrm{sup}}$ value was picked on a 100-query pilot set, so please explain how that small selection set avoids overfitting.}
+
+\textbf{Response:} In \textbf{VLEG-CR-NS v2}, we \textbf{eliminated the pilot-tuned $\tau_{\mathrm{sup}}$ threshold altogether}. Every compiled rule is weighted continuously by its analytical one-sided \textbf{Wilson lower confidence bound} ($L_{0.95}(\mathrm{tp}, \mathrm{tp}+\mathrm{fp})$, Sections~3.3 and 3.6) computed strictly on the training support bank, touching zero pilot or test queries. Legacy V1 pilot selection is retained solely for historical diagnostic comparison in Section~4.2 (Table~2).
+
+\revcomment{Reviewer 3 --- Point 4}{Section 4.3, Table 2: Plain depth-3 CART scores 68.71\% Macro-F1, higher than VLEG-CR-Bank, so please soften the superiority claims in the abstract and conclusions.}
+
+\textbf{Response:} Although VLEG-CR-NS v2 now consistently outperforms depth-3 CART across UNSW-19, UNSW-28, CICIDS2017, 5\%/10\% prior shift, $N=16\dots 256$, and both multi-class suites, we carefully \textbf{moderated all claims} across the Abstract, Introduction, Results, Limitations, and Conclusions. We explicitly state where classical models remain competitive (e.g., \texttt{Blind-Ratio CART} raw F1 on uncalibrated UNSW-28, unconstrained CART and \texttt{Gower-kNN} at $N=256$, and \texttt{RF}/\texttt{GBDT} on multi-class tasks) and frame VLEG-CR-NS v2 around auditable relational triage and calibrated low-FPR alert ranking.
+
+\revcomment{Reviewer 3 --- Point 5}{Section 3.2, Eq. (2): The same LLM family serves as generator and verifier, so please discuss correlated errors and verifier false-positive rates.}
+
+\textbf{Response:} All V2 dual-A800 runs enforce \textbf{independent cross-family verification} (\texttt{Llama-3.3-70B} audited by \texttt{Qwen2.5-32B-Instruct}, and vice versa) preceded by a \textbf{fail-closed deterministic AST compiler oracle} (Section~4.6, Table~6). Across 10-seed UNSW-28 and CICIDS2017 runs, the deterministic compiler rejects $25$--$58$ invalid proposals before LLM verification, including \textbf{9--22 explicit label-inversion attempts} ($100\%$ fail-closed catch rate, zero verifier-correlation exposure). Among compiler-valid ($\mathrm{tp}>0, \mathrm{fp}=0$) candidates, the cross-family verifier accepts $17/36$ (Llama) and $21/28$ (Qwen) on CICIDS2017, and $8/40$ (Llama) and $20/37$ (Qwen) on UNSW-28. Rejection-log inspection reveals \emph{post-pruning rationale drift}: when deterministic IREP pruning drops a clause or shifts a threshold, the independent verifier rejects rules whose pre-pruning prose rationale still references the dropped clause, proving stringent independent auditing rather than correlated rubber-stamping.
+
+\revcomment{Reviewer 3 --- Point 6}{Section 4.3.2, Table 3: Stage-B rules still show 40.6\% cross-seed counterexamples, so please clarify how this affects the auditability and reliability claims.}
+
+\textbf{Response:} We audited V2 compiled rules across all 9 unseen 32-flow UNSW-28 seeds ($144$ unseen contrary-label flows/rule, Table~6). While within-seed CE is $0.0\%$ ($0/8$ Llama, $0/20$ Qwen), each compact 2-clause rule ($1.95$--$2.25$ clauses, mean support $6.0$--$6.3$ flows) shows a \textbf{per-flow unseen false-match rate of 7.40\%--7.55\%}. Because testing any 32-shot rule over 144 unseen negative flows yields a high probability of at least one hit ($1-(1-0.075)^{144}\approx 1$), single few-shot rules must \emph{never} act as infallible deterministic block rules. VLEG-CR-NS v2 addresses this transparently by surfacing exact support ($\mathrm{TP}/\mathrm{FP}$) and analytical \textbf{Wilson LCB} alongside every rule and fusing rules probabilistically (Eq.~(6)) so no single imperfect rule can override calibrated evidence.
+
+\revcomment{Reviewer 3 --- Point 7}{Section 4.1: Everything runs on one quantized Llama-3.3-70B model with temperature 0, so please add at least one more model for generalizability.}
+
+\textbf{Response:} Added \textbf{Qwen2.5-32B-Instruct (\texttt{Q4\_K\_M}, 32.8B)} alongside \textbf{Llama-3.3-70B-Instruct (\texttt{Q4\_K\_M}, 70.6B)} across 10 seeds on both UNSW-28 and CICIDS2017 (Table~3), confirming cross-family and cross-scale generalization.
+
+\revcomment{Reviewer 3 --- Point 8}{Section 4.3, Table 2: The 32-flow balanced bank against a 33.7\% attack-prior test set inflates false positives, so please add prior-shifted or realistic-ratio experiments.}
+
+\textbf{Response:} Added 10-seed \textbf{5\% and 10\% realistic SOC attack-prior} experiments on UNSW-28 with analytical Bayes prior-shift calibration (Section~4.5, Table~5); see R2-W2.
+
+% ============================================================================
+\section*{3. Point-by-Point Response to Reviewer 4}
+
+\revcomment{Reviewer 4 --- Points 1--7}{(1) Clarify methodological novelty; (2) Add external IDS dataset; (3) Expand beyond 5 seeds with significance tests; (4) Investigate $\sim$36\% FPR; (5) Critical comparison with CART; (6) Justify $N=32$ and bank-size sensitivity; (7) Validate $\tau_{\mathrm{sup}}=3$ without pilot bias.}
+
+\textbf{Response:}
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=2pt]
+    \item \textbf{R4-1 (Novelty):} Clarified in Sections~1.2 and 3: beyond combining verification and fallback, our contribution is a \emph{decoupled neuro-symbolic relational induction framework} isolating three LLM episodic failure modes, delegating cross-feature relational grammar synthesis to LLMs while delegating warm-started $O(N\log N)$ max-margin calibration and IREP pruning to a deterministic AST compiler, and fusing Wilson-bounded rules, Relational-Gower retrieval, and a depth-3 Relational-Tree with analytical Bayes prior calibration.
+    \item \textbf{R4-2 (External dataset):} Added chronologically split, deduplicated \textbf{CICIDS2017} (10-seed binary dual-model + 5-seed 8-class); see R2-W3 and Tables~1, 3--4.
+    \item \textbf{R4-3 (Statistical robustness):} Expanded primary UNSW-19, UNSW-28, CICIDS2017, and 5\%/10\% prior-shift evaluations to \textbf{10 seeds} with 95\% CIs and paired Wilcoxon/$t$-tests; see R3-1.
+    \item \textbf{R4-4 ($\sim$36\% FPR):} See R2-W2 and Table~5 (FPR cut from $24.11\%$ CART / $34.00\%$ GBDT to \textbf{8.47\%} at 5\% prior).
+    \item \textbf{R4-5 (Critical CART comparison):} Added comprehensive comparisons against depth-3 CART, unconstrained CART, Blind-Ratio CART, RF, GBDT, RIPPER, Trustee, and kNN across F1, FPR, ROC-AUC, PR-AUC, $\mathrm{Rec@FPR}\le 5\%$, and latency; see R2-W1 and R3-4.
+    \item \textbf{R4-6 ($N=32$ justification \& scaling):} Justified $N=32$ (16 incidents + 16 benign flows) as an emerging-threat SOC cold-start budget, and benchmarked $N \in \{16, 32, 64, 128, 256\}$ (Table~6); see R2-W4.
+    \item \textbf{R4-7 ($\tau_{\mathrm{sup}}$ without pilot bias):} Replaced pilot-tuned $\tau_{\mathrm{sup}}$ with training-only analytical Wilson LCB weighting in V2; see R3-3.
+\end{itemize}
+
+\revcomment{Reviewer 4 --- Points 8--16}{(8) Evaluate $K$ and $K_{\mathrm{CR}}$ on real traffic; (9) Address Stage-B overfitting/cross-seed CE; (10) Independent verifier audit; (11) Justify 19 features vs.\ full UNSW-NB15; (12) Deduplication impact \& class distributions; (13) Text embeddings vs.\ numeric retrieval; (14) Stronger component ablations; (15) Separate statistical vs.\ practical significance; (16) Per-class results \& confusion matrices.}
+
+\textbf{Response:}
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=2pt]
+    \item \textbf{R4-8 (Real-traffic $K_{\mathrm{CR}}$ sweep):} Added a 5-seed UNSW-28 sweep over $K_{\mathrm{CR}} \in \{1, 2, 3, 5\}$ (Section~4.6, Table~6): Macro-F1 rises $69.58\%$ ($K_{\mathrm{CR}}=1$, $20.5$~s) $\to 69.83\%$ ($K_{\mathrm{CR}}=2$, $38.6$~s) $\to$ \textbf{69.85\%} ($K_{\mathrm{CR}}=3$, $60.3$~s, peak AUC $76.68\%$), then dips to $69.43\%$ at $K_{\mathrm{CR}}=5$ ($85.1$~s), confirming $K_{\mathrm{CR}}=3$ as the real-traffic optimum.
+    \item \textbf{R4-9 \& R4-10 (Cross-seed CE \& independent verifier):} Addressed via cross-family verification (\texttt{Llama-70B $\leftrightarrow$ Qwen-32B}), full \texttt{attempt\_logs} audit, and unseen per-flow CE measurement ($7.40\%$--$7.55\%$); see R3-5 and R3-6.
+    \item \textbf{R4-11 (19-feature justification):} Added a 3-tier schema ablation (\texttt{UNSW-19} vs.\ non-leaky intrinsic \texttt{UNSW-28} vs.\ full \texttt{UNSW-42} with sliding-window \texttt{ct\_*}, Tables~1 and 3). Restoring the 9 single-flow TCP/HTTP/loss fields preserves identical deduplication counts ($88{,}699$ vs.\ $88{,}703$ train; $45{,}215$ vs.\ $45{,}230$ test) while lifting $\mathrm{Rec@5\%}$ ($17.92\% \to 20.58\%$). Even 42-feature CART yields $38.13\%$ FPR at $N=32$.
+    \item \textbf{R4-12 (Deduplication audit):} Added Table~1 reporting exact pre-/post-deduplication counts, ambiguous-conflict removals, cross-split purges, and attack priors across all UNSW-NB15 and CICIDS2017 tasks.
+    \item \textbf{R4-13 (Retrieval sensitivity):} Proved tabular \texttt{Relational-Gower} ($70.48\%$) beats \texttt{nomic-embed-text} ($63.92\%$) by $+6.56$~pp; see R3-2.
+    \item \textbf{R4-14 (Component ablations):} Isolated raw/numeric/Gower/Relational-Gower retrieval, V1 variants, \texttt{Rel-Tree}, \texttt{Sparse-Rule-Scorer}, \texttt{Gated+CART}, and \texttt{VLEG-CR-NS v2 (Unified)} across both datasets (Tables~2--3, Section~4.6).
+    \item \textbf{R4-15 (Statistical vs.\ practical significance):} Explicitly separated in Section~4.7, pairing Wilcoxon $p$-values and 95\% CIs with operational SOC effect sizes ($+6.06$--$6.78$~pp F1 and $+61.6$~pp $\mathrm{Rec@5\%}$ on CICIDS2017; $3\times$ FPR cut at 5\% prior; $16\times$--$20\times$ faster consolidation; 100\% online LLM savings; $<0.5$~ms CPU latency).
+    \item \textbf{R4-16 (Per-class metrics \& confusion matrices):} Added per-class Precision/Recall/F1 and mean confusion matrices across binary UNSW-28, binary CICIDS2017, 5\%/10\% prior shift, 6-class UNSW-28, and 8-class CICIDS2017 (Table~4 and Sections~4.4--4.5).
+\end{itemize}
+
+\revcomment{Reviewer 4 --- Point 17}{Validate the claimed auditability with human evaluation or at least a structured assessment of rule readability and usefulness.}
+
+\textbf{Response:} We conducted a \textbf{strictly double-blind human auditability evaluation} over 38 anonymized, shuffled symbolic artifacts (19 UNSW-28 + 19 CICIDS2017 from the first three \texttt{Qwen2.5-32B-Instruct} seeds, stripping all method/model labels into separate \texttt{human\_audit\_answer\_key.json} files) comparing five symbolic methods (Section~4.7, Table~8). Two independent graduate researchers in cybersecurity scored every artifact via isolated offline forms on a 1--5 Likert scale across \emph{Readability}, \emph{Protocol Plausibility}, and \emph{SOC Actionability}, accompanied by technical notes.
+
+Across all 114 pooled item--axis ratings, inter-rater reliability reached substantial agreement with quadratic weighted Cohen's \textbf{$\kappa_w = 0.750$} ($89.5\%$ exact agreement, $100.0\%$ within-1 agreement): Readability \textbf{$\kappa_w = 0.895$} ($94.7\%$ exact), SOC Actionability \textbf{$\kappa_w = 0.825$} ($94.7\%$ exact; $1.000$ on UNSW-28), and Protocol Plausibility $\kappa_w = 0.390$ with $78.9\%$ exact ($100.0\%$ within-1) agreement.
+
+\begin{table}[htbp]
+\centering
+\caption{Double-Blind Two-Rater Human Auditability Results Across 38 Anonymized Artifacts (Matches Table~8 in Revised Manuscript).}
+\label{tab:reb_human}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Blinded Symbolic Method} & \textbf{$n$} & \textbf{Readability} & \textbf{Protocol Plaus.} & \textbf{SOC Action.} & \textbf{Composite (All 38)} & \textbf{UNSW / CICIDS} & \textbf{$p_{\mathrm{MWU}}$ vs.\ V2} \\
+\midrule
+\textbf{VLEG-CR v2 (Compiled Rules)} & 14 & $2.89 \pm 0.29$ & $\mathbf{2.43 \pm 0.39}$ & $\mathbf{2.46 \pm 0.50}$ & $\mathbf{2.60 \pm 0.32}$ & $\mathbf{2.64}$ / $\mathbf{2.55}$ & ref. \\
+Trustee (RF$\to$Tree d=3) & 6 & $\mathbf{3.00 \pm 0.00}$ & $2.08 \pm 0.20$ & $2.08 \pm 0.20$ & $2.39 \pm 0.14$ & $2.33$ / $2.44$ & $0.2241$ \\
+VLEG-CR v2 Relational-Tree & 6 & $2.08 \pm 0.20$ & $2.25 \pm 0.42$ & $2.00 \pm 0.00$ & $2.11 \pm 0.14$ & $2.06$ / $2.17$ & $\mathbf{0.0029}$ \\
+CART (depth=3) & 6 & $2.00 \pm 0.00$ & $2.00 \pm 0.00$ & $2.00 \pm 0.00$ & $2.00 \pm 0.00$ & $2.00$ / $2.00$ & $\mathbf{0.0005}$ \\
+RIPPER (\texttt{wittgenstein}) & 6 & $2.00 \pm 0.00$ & $2.00 \pm 0.00$ & $2.00 \pm 0.00$ & $2.00 \pm 0.00$ & $2.00$ / $2.00$ & $\mathbf{0.0005}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\texttt{VLEG-CR v2} compiled rules ranked \#1 overall ($2.60 \pm 0.32$) and significantly outperformed \texttt{CART (d=3)} and \texttt{RIPPER} ($2.00 \pm 0.00$; composite $p=0.0005$; individually significant on Readability $p=0.0002$, Protocol Plausibility $p=0.0149$, SOC Actionability $p=0.0433$, UNSW-28 $p=0.0179$, and CICIDS2017 $p=0.0202$) as well as \texttt{Relational-Tree} ($p=0.0029$). \texttt{Trustee} scored $3.00$ on raw readability solely because its trees collapsed to 1--2 node stumps that raters deemed too coarse for SOC deployment (mirroring its lowest predictive F1 of $61.3\%$--$67.1\%$). Transparently, neither rater awarded $4$ or $5$ to any standalone 32-shot rule, confirming that relational rules best serve as \emph{Tier-1 triage filters, benign baseline noise reducers, and SIEM sub-conditions}, while blind notes independently corroborated post-pruning prose--predicate mismatch on 3/14 rules and exposed continuous port-range splits, fractional packet bins (\texttt{4.7-5.8}), and dead leaves in CART/RIPPER.
+
+\revcomment{Reviewer 4 --- Points 18--20}{(18) Expand Limitations; (19) Moderate generalization/superiority claims; (20) Improve reproducibility artifacts.}
+
+\textbf{Response:}
+\begin{itemize}[leftmargin=1.6em,topsep=2pt,itemsep=2pt]
+    \item \textbf{R4-18 (Limitations):} Expanded Section~4.8 to transparently analyze five bounds: encrypted payload opacity, rare-class recall under 16-shot multi-class supervision (\texttt{Infiltration}, \texttt{Bot}), post-pruning rationale drift (corroborated by verifier logs and 3/14 blind human notes), offline GPU cost vs.\ zero-cost CART, and human-audit scale / standalone 32-shot rule scope.
+    \item \textbf{R4-19 (Moderated claims):} Applied throughout Abstract, Introduction, Results, and Conclusions; see R3-4.
+    \item \textbf{R4-20 (Reproducibility):} Released the complete open-source archive at \href{https://github.com/creativitysurvey/VLEG}{\nolinkurl{https://github.com/creativitysurvey/VLEG}}, including SHA256-verified dataset scripts, pinned GGUF model digests (\texttt{llama3.3:70b} \texttt{a6eb4748...}, \texttt{qwen2.5:32b-instruct} \texttt{9f13ba12...}), exact prompts, AST compiler, 10-seed support/test fingerprint checkpoints, 23 automated unit tests, completed double-blind human-audit sheets + scoring CLI (\nolinkurl{scripts/merge_and_score_human_audit.py}), and one-command dual-A800 reproduction script (\nolinkurl{scripts/run_all_a800_v2.sh}).
+\end{itemize}
+
+\vspace{0.8em}
+We sincerely thank the Editors and Reviewers again for their invaluable critiques, which significantly strengthened both the technical depth and empirical rigor of this work. We hope the revised manuscript is now suitable for publication in \emph{Computers, Materials \& Continua}.
+
+\vspace{0.6em}
+\noindent Sincerely,\\[0.25em]
+\textbf{Ye Tang, Ruikai Han, Yi Hu$^*$, and Ruzhen Chen$^*$}\\
+School of Information Science and Technology \& School of Education, Xizang University\\
+Corresponding Emails: \texttt{hy610400@163.com}; \texttt{crz@xzu.edu.cn}
+
+\end{document}
