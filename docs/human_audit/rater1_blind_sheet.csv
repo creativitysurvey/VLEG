@@ -1,0 +1,253 @@
+﻿item_no,dataset,audit_id,predicted_class,support_info,rule_text,rater1_readability_1to5,rater1_protocol_plausibility_1to5,rater1_soc_actionable_1to5,notes
+U-01,UNSW-NB15,AUDIT_20261021_001,MALICIOUS,"TP=8, FP=0","if (sbytes + 1) / (dbytes + 1) > 1.1 and (spkts + 1) / (dpkts + 1) >= 1.1 and (sload + 1) / (dload + 1) < 7.304 then label = MALICIOUS. Rationale: The rule leverages the higher byte ratio from source to destination, a slightly higher packet ratio, and a lower load ratio, indicative of potential malicious activity in TCP flows while excluding benign traffic.",,,,
+U-02,UNSW-NB15,AUDIT_20261021_002,ALL,,"|--- tcprtt <= 0.10
+|   |--- class: 0
+|--- tcprtt >  0.10
+|   |--- class: 1
+",,,,
+U-03,UNSW-NB15,AUDIT_20261021_003,ALL,,"Decision Tree:
+|--- ackdat <= 0.00
+|   |--- class: 0
+|--- ackdat >  0.00
+|   |--- sload <= 16798.61
+|   |   |--- class: 1
+|   |--- sload >  16798.61
+|   |   |--- sbytes <= 2533.00
+|   |   |   |--- class: 0
+|   |   |--- sbytes >  2533.00
+|   |   |   |--- class: 1
+",,,,
+U-04,UNSW-NB15,AUDIT_20261021_004,ALL,,"|--- ackdat <= 0.00
+|   |--- class: 0
+|--- ackdat >  0.00
+|   |--- sinpkt <= 39.92
+|   |   |--- class: 0
+|   |--- sinpkt >  39.92
+|   |   |--- sload <= 19560.04
+|   |   |   |--- class: 1
+|   |   |--- sload >  19560.04
+|   |   |   |--- class: 1
+",,,,
+U-05,UNSW-NB15,AUDIT_20261020_005,MALICIOUS,"TP=4, FP=0","if (spkts + 1) / (dpkts + 1) >= 2.2 then label = MALICIOUS. Rationale: The rule identifies flows where the sender sends significantly more bytes and packets relative to the receiver, indicative of potential malicious activity.
+
+This rule aims to capture the essence of the target class by focusing on the ratio of sent bytes and packets compared to received ones, which is a strong indicator of potentially malicious behavior in network traffic.",,,,
+U-06,UNSW-NB15,AUDIT_20261022_006,ALL,,"Relational & Rule Definitions:
+  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.
+  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.
+  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.
+  rel_sjit_per_sinpkt := sjit / (sinpkt + 1)  # Normalized sender jitter relative to sender inter-packet arrival time.
+  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.
+  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.
+
+Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- rel_pkt_ratio <= 1.51
+|   |   |--- class: 1
+|   |--- rel_pkt_ratio >  1.51
+|   |   |--- sjit <= 3239.50
+|   |   |   |--- class: 1
+|   |   |--- sjit >  3239.50
+|   |   |   |--- class: 0
+",,,,
+U-07,UNSW-NB15,AUDIT_20261021_007,MALICIOUS,"TP=5, FP=0","if (spkts + 1) / (dpkts + 1) >= 1.4 and (smean + 1) / (dmean + 1) <= 8.7 then label = MALICIOUS. Rationale: The rule leverages the characteristics of TCP flows where the sender bytes significantly exceed the receiver bytes, the sender packets are notably more than the receiver packets, and the mean packet sizes ratio is within a specific range, indicative of potential malicious activity while excluding benign flows.",,,,
+U-08,UNSW-NB15,AUDIT_20261022_008,ALL,,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- smean <= 309.50
+|   |   |--- tcprtt <= 0.20
+|   |   |   |--- class: 1
+|   |   |--- tcprtt >  0.20
+|   |   |   |--- class: 0
+|   |--- smean >  309.50
+|   |   |--- smean <= 951.00
+|   |   |   |--- class: 0
+|   |   |--- smean >  951.00
+|   |   |   |--- class: 1
+",,,,
+U-09,UNSW-NB15,AUDIT_20261020_009,ALL,,"|--- tcprtt <= 0.05
+|   |--- class: 0
+|--- tcprtt >  0.05
+|   |--- sbytes <= 869.00
+|   |   |--- class: 0
+|   |--- sbytes >  869.00
+|   |   |--- class: 1
+",,,,
+U-10,UNSW-NB15,AUDIT_20261021_010,MALICIOUS,"TP=4, FP=0","if abs(sttl - dttl) > 19 and (sload + 1) / (dload + 1) < 0.53 then label = MALICIOUS. Rationale: The rule leverages the significant difference in TTL values between source and destination, along with a lower source load compared to the destination, indicating potential malicious activity in TCP flows.",,,,
+U-11,UNSW-NB15,AUDIT_20261020_011,MALICIOUS,,[[dttl=252.0]],,,,
+U-12,UNSW-NB15,AUDIT_20261021_012,BENIGN,"TP=8, FP=0","if (sbytes + 1) / (dbytes + 1) <= 0.94 and abs(sttl - dttl) == 2 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign TCP flows where the ratio of sent to received bytes and packets is balanced, and the TTL difference between source and destination is consistent with normal network behavior.",,,,
+U-13,UNSW-NB15,AUDIT_20261022_013,MALICIOUS,,[[dttl=252.0^service==-=0.0] V [dmean=<44.0]],,,,
+U-14,UNSW-NB15,AUDIT_20261022_014,BENIGN,"TP=3, FP=0","if (spkts + 1) / (dpkts + 1) >= 1.6 and (sload + 1) / (dload + 1) < 77 then label = BENIGN. Rationale: TCP flows with significantly higher source bytes and packets compared to destination, along with a controlled source load ratio, indicate benign traffic patterns typical of normal data transfer operations.",,,,
+U-15,UNSW-NB15,AUDIT_20261022_015,BENIGN,"TP=10, FP=0","if (spkts + 1) / (dpkts + 1) <= 1.1 and abs(sttl - dttl) <= 19 then label = BENIGN. Rationale: These conditions ensure that the ratio of sent to received bytes and packets is within a reasonable range, and the TTL difference between source and destination is small, indicative of normal network behavior for benign flows.",,,,
+U-16,UNSW-NB15,AUDIT_20261021_016,MALICIOUS,,[[dttl=252.0]],,,,
+U-17,UNSW-NB15,AUDIT_20261020_017,ALL,,"|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- service==ftp <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- service==ftp >  0.50
+|   |   |   |--- class: 0
+|   |--- synack >  0.09
+|   |   |--- service==http <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- service==http >  0.50
+|   |   |   |--- class: 1
+",,,,
+U-18,UNSW-NB15,AUDIT_20261022_018,ALL,,"|--- sload <= 10802.19
+|   |--- class: 1
+|--- sload >  10802.19
+|   |--- synack <= 0.12
+|   |   |--- class: 0
+|   |--- synack >  0.12
+|   |   |--- class: 1
+",,,,
+U-19,UNSW-NB15,AUDIT_20261020_019,ALL,,"Decision Tree:
+|--- sttl <= 46.50
+|   |--- class: 0
+|--- sttl >  46.50
+|   |--- synack <= 0.09
+|   |   |--- sbytes <= 704.00
+|   |   |   |--- class: 0
+|   |   |--- sbytes >  704.00
+|   |   |   |--- class: 1
+|   |--- synack >  0.09
+|   |   |--- sload <= 7915.46
+|   |   |   |--- class: 0
+|   |   |--- sload >  7915.46
+|   |   |   |--- class: 0
+",,,,
+C-01,CICIDS2017,AUDIT_20261021_001,ALL,,"Relational & Rule Definitions:
+  rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.
+  rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.
+  rel_fwd_bwd_pkt_ratio := (`Total Fwd Packets` + 1) / (`Total Backward Packets` + 1)  # Forward-to-backward packet asymmetry separating floods/scans from interactive flows.
+
+Decision Tree:
+|--- rel_mean_len_ratio <= 0.09
+|   |--- class: 1
+|--- rel_mean_len_ratio >  0.09
+|   |--- Total Length of Bwd Packets <= 18.00
+|   |   |--- Bwd Packet Length Mean <= 3.00
+|   |   |   |--- class: 0
+|   |   |--- Bwd Packet Length Mean >  3.00
+|   |   |   |--- class: 1
+|   |--- Total Length of Bwd Packets >  18.00
+|   |   |--- class: 0
+",,,,
+C-02,CICIDS2017,AUDIT_20261022_002,BENIGN,"TP=5, FP=0","if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) <= 0.41 and (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) >= 0.046 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packet lengths are relatively smaller compared to backward packets, and the flow inter-arrival times exhibit less variability relative to their mean.",,,,
+C-03,CICIDS2017,AUDIT_20261021_003,ALL,,"|--- Total Length of Fwd Packets <= 44.00
+|   |--- Flow Duration <= 5872036.50
+|   |   |--- class: 1
+|   |--- Flow Duration >  5872036.50
+|   |   |--- class: 0
+|--- Total Length of Fwd Packets >  44.00
+|   |--- class: 0
+",,,,
+C-04,CICIDS2017,AUDIT_20261022_004,MALICIOUS,"TP=6, FP=0","if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.046 then label = MALICIOUS. Rationale: Malicious flows often exhibit a lower ratio of forward to backward packet lengths and a smaller total length of forward packets compared to backward packets, indicating unusual traffic patterns that deviate from benign behavior.",,,,
+C-05,CICIDS2017,AUDIT_20261020_005,MALICIOUS,"TP=5, FP=0","if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.059 then label = MALICIOUS. Rationale: Malicious flows often exhibit atypical packet length ratios and high variability in inter-arrival times, distinguishing them from benign traffic.",,,,
+C-06,CICIDS2017,AUDIT_20261022_006,ALL,,"Relational & Rule Definitions:
+  rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.
+  rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.
+  rel_iat_cv := `Flow IAT Std` / (`Flow IAT Mean` + 1)  # Coefficient of variation of inter-arrival times (low CV indicates periodic automated tools).
+  rel_fwd_bwd_pkt_ratio := (`Total Fwd Packets` + 1) / (`Total Backward Packets` + 1)  # Forward-to-backward packet asymmetry separating floods/scans from interactive flows.
+  rel_syn_ack_diff := `SYN Flag Count` - `ACK Flag Count`  # SYN minus ACK flag imbalance indicating SYN floods or unanswered port scans.
+  rule_0_MAL := if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.046 then label = MALICIOUS. Rationale: Malicious flows often exhibit a lower ratio of forward to backward packet lengths and a smaller total length of forward packets compared to backward packets, indicating unusual traffic patterns that deviate from benign behavior.
+  rule_1_BEN := if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and `Flow IAT Std` / (`Flow IAT Mean` + 1) < 1.6 then label = BENIGN. Rationale: Benign flows often have a higher ratio of forward to backward packet lengths and lower variability in inter-arrival times, indicating normal traffic patterns without significant reverse traffic or irregular timing.
+  rule_2_BEN := if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) <= 0.41 and (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) >= 0.046 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packet lengths are relatively smaller compared to backward packets, and the flow inter-arrival times exhibit less variability relative to their mean.
+  rule_3_BEN := if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.89 then label = BENIGN. Rationale: Benign flows typically have a balanced ratio of forward to backward packet lengths and a lower mean forward packet length relative to backward packets, indicating normal traffic patterns.
+
+Decision Tree:
+|--- Fwd Packet Length Mean <= 11.50
+|   |--- rule_1_BEN <= 0.50
+|   |   |--- class: 1
+|   |--- rule_1_BEN >  0.50
+|   |   |--- class: 0
+|--- Fwd Packet Length Mean >  11.50
+|   |--- Flow IAT Std <= 12344509.75
+|   |   |--- class: 0
+|   |--- Flow IAT Std >  12344509.75
+|   |   |--- class: 0
+",,,,
+C-07,CICIDS2017,AUDIT_20261021_007,ALL,,"|--- Total Length of Bwd Packets <= 10502.50
+|   |--- Total Length of Bwd Packets <= 18.00
+|   |   |--- Flow Bytes/s <= 6083333.34
+|   |   |   |--- class: 1
+|   |   |--- Flow Bytes/s >  6083333.34
+|   |   |   |--- class: 0
+|   |--- Total Length of Bwd Packets >  18.00
+|   |   |--- class: 0
+|--- Total Length of Bwd Packets >  10502.50
+|   |--- class: 1
+",,,,
+C-08,CICIDS2017,AUDIT_20261022_008,ALL,,"|--- Fwd Packet Length Mean <= 11.50
+|   |--- Destination Port <= 33592.50
+|   |   |--- class: 1
+|   |--- Destination Port >  33592.50
+|   |   |--- Flow Packets/s <= 21708.68
+|   |   |   |--- class: 0
+|   |   |--- Flow Packets/s >  21708.68
+|   |   |   |--- class: 1
+|--- Fwd Packet Length Mean >  11.50
+|   |--- Flow IAT Std <= 25450000.00
+|   |   |--- class: 0
+|   |--- Flow IAT Std >  25450000.00
+|   |   |--- class: 1
+",,,,
+C-09,CICIDS2017,AUDIT_20261020_009,ALL,,"|--- Destination Port <= 66.50
+|   |--- Total Length of Fwd Packets <= 35.50
+|   |   |--- class: 1
+|   |--- Total Length of Fwd Packets >  35.50
+|   |   |--- class: 0
+|--- Destination Port >  66.50
+|   |--- Flow Bytes/s <= 60.61
+|   |   |--- class: 0
+|   |--- Flow Bytes/s >  60.61
+|   |   |--- class: 1
+",,,,
+C-10,CICIDS2017,AUDIT_20261021_010,MALICIOUS,,[[DestinationPort=80.0^FwdPacketLengthMean=6.8-8.67] V [FlowBytes/s=85445.05-163265.31]],,,,
+C-11,CICIDS2017,AUDIT_20261020_011,MALICIOUS,,[[BwdPacketLengthMean=<6.0^ACKFlagCount=0.0] V [DestinationPort=53.0-80.0^TotalBackwardPackets=6.0] V [FwdPacketLengthMean=6.0-7.67]],,,,
+C-12,CICIDS2017,AUDIT_20261021_012,MALICIOUS,"TP=10, FP=0","if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.075 then label = MALICIOUS. Rationale: The rule identifies flows with a low ratio of forward to backward packets and an even lower ratio of total length of forward to backward packets, indicating potential malicious activity where minimal data is sent in the forward direction compared to the backward direction.",,,,
+C-13,CICIDS2017,AUDIT_20261022_013,MALICIOUS,,[[FwdPacketLengthMean=<2.0] V [TotalLengthofFwdPackets=15.6-26.0] V [TotalBackwardPackets=4.7-5.8]],,,,
+C-14,CICIDS2017,AUDIT_20261022_014,BENIGN,"TP=3, FP=0","if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) > 11 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packets are significantly larger than backward packets, and the total length of forward packets is greater than that of backward packets, indicating normal data transmission patterns.",,,,
+C-15,CICIDS2017,AUDIT_20261022_015,BENIGN,"TP=4, FP=0","if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.89 then label = BENIGN. Rationale: Benign flows typically have a balanced ratio of forward to backward packet lengths and a lower mean forward packet length relative to backward packets, indicating normal traffic patterns.",,,,
+C-16,CICIDS2017,AUDIT_20261022_016,BENIGN,"TP=6, FP=0","if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and `Flow IAT Std` / (`Flow IAT Mean` + 1) < 1.6 then label = BENIGN. Rationale: Benign flows often have a higher ratio of forward to backward packet lengths and lower variability in inter-arrival times, indicating normal traffic patterns without significant reverse traffic or irregular timing.",,,,
+C-17,CICIDS2017,AUDIT_20261020_017,ALL,,"|--- Fwd Packet Length Mean <= 22.56
+|   |--- Flow Bytes/s <= 1.86
+|   |   |--- class: 0
+|   |--- Flow Bytes/s >  1.86
+|   |   |--- Flow Bytes/s <= 129.62
+|   |   |   |--- class: 1
+|   |   |--- Flow Bytes/s >  129.62
+|   |   |   |--- class: 1
+|--- Fwd Packet Length Mean >  22.56
+|   |--- Bwd Packet Length Mean <= 1419.08
+|   |   |--- class: 0
+|   |--- Bwd Packet Length Mean >  1419.08
+|   |   |--- class: 1
+",,,,
+C-18,CICIDS2017,AUDIT_20261022_018,ALL,,"|--- Total Length of Fwd Packets <= 39.00
+|   |--- class: 1
+|--- Total Length of Fwd Packets >  39.00
+|   |--- class: 0
+",,,,
+C-19,CICIDS2017,AUDIT_20261020_019,ALL,,"Relational & Rule Definitions:
+  rel_iat_cv := `Flow IAT Std` / (`Flow IAT Mean` + 1)  # Coefficient of variation of inter-arrival times (low CV indicates periodic automated tools).
+  rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.
+  rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.
+
+Decision Tree:
+|--- Fwd Packet Length Mean <= 22.56
+|   |--- Fwd Packet Length Mean <= 1.00
+|   |   |--- class: 0
+|   |--- Fwd Packet Length Mean >  1.00
+|   |   |--- rel_fwd_bwd_len_ratio <= 0.81
+|   |   |   |--- class: 1
+|   |   |--- rel_fwd_bwd_len_ratio >  0.81
+|   |   |   |--- class: 1
+|--- Fwd Packet Length Mean >  22.56
+|   |--- Bwd Packet Length Mean <= 1419.08
+|   |   |--- class: 0
+|   |--- Bwd Packet Length Mean >  1419.08
+|   |   |--- class: 1
+",,,,

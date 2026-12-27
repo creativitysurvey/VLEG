@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Network IDS Symbolic Artifact Blind Audit (38 Items)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --border: #dce3ee;
+    --text: #1f2937;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 14px 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  select, button {
+    font: inherit;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  select {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+  .btn-secondary:hover { background: #334155; }
+  .progress-pill {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .progress-pill.done {
+    background: #14532d;
+    border-color: #22c55e;
+    color: #dcfce7;
+  }
+  main {
+    max-width: 1080px;
+    margin: 20px auto 64px;
+    padding: 0 16px;
+  }
+  details.guide {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  details.guide summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: #0f172a;
+  }
+  .rubric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .rubric-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .rubric-box h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #1e3a8a;
+  }
+  .glossary {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .glossary code {
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    transition: border-color 0.15s ease;
+  }
+  .card.scored {
+    border-left: 4px solid #16a34a;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+  .badge.ds-unsw { background: #dbeafe; color: #1e40af; }
+  .badge.ds-cic { background: #ede9fe; color: #5b21b6; }
+  .badge.cls { background: #f1f5f9; color: #334155; }
+  .badge.sup { background: #ecfdf5; color: #065f46; }
+  .status-dot {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--warn);
+  }
+  .card.scored .status-dot {
+    color: var(--ok);
+  }
+  pre.artifact {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.8px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+  }
+  .axes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .axis-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .axis-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #1e293b;
+  }
+  .axis-sub {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 11.5px;
+    display: block;
+  }
+  .scale-row {
+    display: flex;
+    gap: 6px;
+  }
+  .score-btn {
+    flex: 1;
+    padding: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.1s ease;
+  }
+  .score-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .score-btn.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .notes-row {
+    margin-top: 10px;
+  }
+  .notes-row input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 12.5px;
+  }
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>网络流量入侵检测符号规则双盲人工评审表 (38 条)</h1>
+      <p>完全盲评（不含任何方法名称）· 自动本地保存 · 请两位评审员独立完成</p>
+    </div>
+    <div class="toolbar">
+      <label for="raterSelect" style="font-size:13px;">评审员身份：</label>
+      <select id="raterSelect">
+        <option value="rater1">Rater 1 (评审员 1)</option>
+        <option value="rater2">Rater 2 (评审员 2)</option>
+      </select>
+      <span id="progressPill" class="progress-pill">已完成 0 / 38</span>
+      <button id="copyBtn" class="btn-secondary" type="button">复制 CSV 结果</button>
+      <button id="exportBtn" class="btn-primary" type="button">导出 CSV 文件</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <details class="guide" open>
+    <summary>评分标准与字段速查（点击可折叠 / 展开）</summary>
+    <div class="rubric-grid">
+      <div class="rubric-box">
+        <h3>1. 可读性 (Readability, 1–5)</h3>
+        <div><b>1 分</b>：冗长、嵌套混乱或难以看懂条件含义。</div>
+        <div><b>3 分</b>：结构尚清晰，但需花时间对照字段或追踪多条分支。</div>
+        <div><b>5 分</b>：一眼即可读懂触发逻辑，简洁明了无冗余。</div>
+      </div>
+      <div class="rubric-box">
+        <h3>2. 协议合理性 (Protocol Plausibility, 1–5)</h3>
+        <div><b>1 分</b>：阈值/条件明显违背网络协议常识，或属于脆弱的巧合切分（如只卡单一冷门数值）。</div>
+        <div><b>3 分</b>：大体合理但缺乏方向对称性/时序解释，或逻辑较片面。</div>
+        <div><b>5 分</b>：清晰体现真实网络行为机理（如收发包/字节非对称、TTL 路径差、握手/包间隔抖动等）。</div>
+      </div>
+      <div class="rubric-box">
+        <h3>3. SOC 可操作性 (SOC Actionability, 1–5)</h3>
+        <div><b>1 分</b>：难以直接写入 SIEM/防火墙规则，误报风险不可控或无法人工审计核验。</div>
+        <div><b>3 分</b>：可作为辅助参考，但需安全分析师大量改写才能上线或排查。</div>
+        <div><b>5 分</b>：可直接用于 Tier-1 SOC 告警核验、工单解释或规则调优（含明确判定依据或覆盖支撑）。</div>
+      </div>
+    </div>
+    <div class="glossary">
+      <b>常用字段速查：</b>
+      <b>UNSW-NB15</b>：<code>sttl/dttl</code> 源/目的 TTL，<code>sbytes/dbytes</code> 源/目的字节数，<code>spkts/dpkts</code> 源/目的包数，<code>sload/dload</code> 源/目的比特率，<code>smean/dmean</code> 平均包长，<code>tcprtt/synack/ackdat</code> TCP 握手时延，<code>sinpkt/sjit</code> 发包间隔/抖动，<code>class: 0=BENIGN, 1=MALICIOUS</code>。<br/>
+      <b>CICIDS2017</b>：<code>Total Fwd/Backward Packets</code> 双向包数，<code>Total Length of Fwd/Bwd Packets</code> 双向总字节，<code>Fwd/Bwd Packet Length Mean</code> 平均包长，<code>Flow IAT Mean/Std</code> 包到达间隔均值/标准差，<code>Flow Bytes/s, Flow Packets/s</code> 速率，<code>SYN/ACK Flag Count</code> 标志位计数，<code>Destination Port</code> 目的端口，<code>class: 0=BENIGN, 1=MALICIOUS</code>。
+    </div>
+  </details>
+
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-filter="all" type="button">全部 (38)</button>
+      <button class="tab-btn" data-filter="UNSW-NB15" type="button">UNSW-NB15 (19)</button>
+      <button class="tab-btn" data-filter="CICIDS2017" type="button">CICIDS2017 (19)</button>
+      <button class="tab-btn" data-filter="unscored" type="button">仅看未打分</button>
+    </div>
+    <div>提示：两条数据均已去标识化随机打乱；请独立打分，勿与另一位评审员讨论。</div>
+  </div>
+
+  <div id="cardsContainer"></div>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const ITEMS = [{"item_no": "U-01", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_001", "predicted_class": "MALICIOUS", "rule_text": "if (sbytes + 1) / (dbytes + 1) > 1.1 and (spkts + 1) / (dpkts + 1) >= 1.1 and (sload + 1) / (dload + 1) < 7.304 then label = MALICIOUS. Rationale: The rule leverages the higher byte ratio from source to destination, a slightly higher packet ratio, and a lower load ratio, indicative of potential malicious activity in TCP flows while excluding benign traffic.", "support_tp": "8", "support_fp": "0"}, {"item_no": "U-02", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_002", "predicted_class": "ALL", "rule_text": "|--- tcprtt <= 0.10\n|   |--- class: 0\n|--- tcprtt >  0.10\n|   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-03", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_003", "predicted_class": "ALL", "rule_text": "Decision Tree:\n|--- ackdat <= 0.00\n|   |--- class: 0\n|--- ackdat >  0.00\n|   |--- sload <= 16798.61\n|   |   |--- class: 1\n|   |--- sload >  16798.61\n|   |   |--- sbytes <= 2533.00\n|   |   |   |--- class: 0\n|   |   |--- sbytes >  2533.00\n|   |   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-04", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_004", "predicted_class": "ALL", "rule_text": "|--- ackdat <= 0.00\n|   |--- class: 0\n|--- ackdat >  0.00\n|   |--- sinpkt <= 39.92\n|   |   |--- class: 0\n|   |--- sinpkt >  39.92\n|   |   |--- sload <= 19560.04\n|   |   |   |--- class: 1\n|   |   |--- sload >  19560.04\n|   |   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-05", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261020_005", "predicted_class": "MALICIOUS", "rule_text": "if (spkts + 1) / (dpkts + 1) >= 2.2 then label = MALICIOUS. Rationale: The rule identifies flows where the sender sends significantly more bytes and packets relative to the receiver, indicative of potential malicious activity.\n\nThis rule aims to capture the essence of the target class by focusing on the ratio of sent bytes and packets compared to received ones, which is a strong indicator of potentially malicious behavior in network traffic.", "support_tp": "4", "support_fp": "0"}, {"item_no": "U-06", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261022_006", "predicted_class": "ALL", "rule_text": "Relational & Rule Definitions:\n  rel_effective_bps := (sbytes + dbytes) / (dur + 0.0001)  # Total bidirectional byte throughput over flow duration.\n  rel_ttl_abs_diff := abs(sttl - dttl)  # Absolute TTL path asymmetry between forward and reverse directions.\n  rel_effective_pps := (spkts + dpkts) / (dur + 0.0001)  # Total bidirectional packet rate separating micro-burst scans/DoS from sustained sessions.\n  rel_sjit_per_sinpkt := sjit / (sinpkt + 1)  # Normalized sender jitter relative to sender inter-packet arrival time.\n  rel_handshake_ratio := (synack + 0.0001) / (ackdat + 0.0001)  # TCP 3-way handshake timing ratio between SYN-ACK and ACK-DATA phases.\n  rel_pkt_ratio := (spkts + 1) / (dpkts + 1)  # Forward-to-reverse packet count asymmetry indicating unanswered probes or asymmetric bursts.\n\nDecision Tree:\n|--- sttl <= 46.50\n|   |--- class: 0\n|--- sttl >  46.50\n|   |--- rel_pkt_ratio <= 1.51\n|   |   |--- class: 1\n|   |--- rel_pkt_ratio >  1.51\n|   |   |--- sjit <= 3239.50\n|   |   |   |--- class: 1\n|   |   |--- sjit >  3239.50\n|   |   |   |--- class: 0\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-07", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_007", "predicted_class": "MALICIOUS", "rule_text": "if (spkts + 1) / (dpkts + 1) >= 1.4 and (smean + 1) / (dmean + 1) <= 8.7 then label = MALICIOUS. Rationale: The rule leverages the characteristics of TCP flows where the sender bytes significantly exceed the receiver bytes, the sender packets are notably more than the receiver packets, and the mean packet sizes ratio is within a specific range, indicative of potential malicious activity while excluding benign flows.", "support_tp": "5", "support_fp": "0"}, {"item_no": "U-08", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261022_008", "predicted_class": "ALL", "rule_text": "|--- sttl <= 46.50\n|   |--- class: 0\n|--- sttl >  46.50\n|   |--- smean <= 309.50\n|   |   |--- tcprtt <= 0.20\n|   |   |   |--- class: 1\n|   |   |--- tcprtt >  0.20\n|   |   |   |--- class: 0\n|   |--- smean >  309.50\n|   |   |--- smean <= 951.00\n|   |   |   |--- class: 0\n|   |   |--- smean >  951.00\n|   |   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-09", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261020_009", "predicted_class": "ALL", "rule_text": "|--- tcprtt <= 0.05\n|   |--- class: 0\n|--- tcprtt >  0.05\n|   |--- sbytes <= 869.00\n|   |   |--- class: 0\n|   |--- sbytes >  869.00\n|   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-10", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_010", "predicted_class": "MALICIOUS", "rule_text": "if abs(sttl - dttl) > 19 and (sload + 1) / (dload + 1) < 0.53 then label = MALICIOUS. Rationale: The rule leverages the significant difference in TTL values between source and destination, along with a lower source load compared to the destination, indicating potential malicious activity in TCP flows.", "support_tp": "4", "support_fp": "0"}, {"item_no": "U-11", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261020_011", "predicted_class": "MALICIOUS", "rule_text": "[[dttl=252.0]]", "support_tp": "", "support_fp": ""}, {"item_no": "U-12", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_012", "predicted_class": "BENIGN", "rule_text": "if (sbytes + 1) / (dbytes + 1) <= 0.94 and abs(sttl - dttl) == 2 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign TCP flows where the ratio of sent to received bytes and packets is balanced, and the TTL difference between source and destination is consistent with normal network behavior.", "support_tp": "8", "support_fp": "0"}, {"item_no": "U-13", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261022_013", "predicted_class": "MALICIOUS", "rule_text": "[[dttl=252.0^service==-=0.0] V [dmean=<44.0]]", "support_tp": "", "support_fp": ""}, {"item_no": "U-14", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261022_014", "predicted_class": "BENIGN", "rule_text": "if (spkts + 1) / (dpkts + 1) >= 1.6 and (sload + 1) / (dload + 1) < 77 then label = BENIGN. Rationale: TCP flows with significantly higher source bytes and packets compared to destination, along with a controlled source load ratio, indicate benign traffic patterns typical of normal data transfer operations.", "support_tp": "3", "support_fp": "0"}, {"item_no": "U-15", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261022_015", "predicted_class": "BENIGN", "rule_text": "if (spkts + 1) / (dpkts + 1) <= 1.1 and abs(sttl - dttl) <= 19 then label = BENIGN. Rationale: These conditions ensure that the ratio of sent to received bytes and packets is within a reasonable range, and the TTL difference between source and destination is small, indicative of normal network behavior for benign flows.", "support_tp": "10", "support_fp": "0"}, {"item_no": "U-16", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261021_016", "predicted_class": "MALICIOUS", "rule_text": "[[dttl=252.0]]", "support_tp": "", "support_fp": ""}, {"item_no": "U-17", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261020_017", "predicted_class": "ALL", "rule_text": "|--- sttl <= 46.50\n|   |--- class: 0\n|--- sttl >  46.50\n|   |--- synack <= 0.09\n|   |   |--- service==ftp <= 0.50\n|   |   |   |--- class: 1\n|   |   |--- service==ftp >  0.50\n|   |   |   |--- class: 0\n|   |--- synack >  0.09\n|   |   |--- service==http <= 0.50\n|   |   |   |--- class: 0\n|   |   |--- service==http >  0.50\n|   |   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-18", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261022_018", "predicted_class": "ALL", "rule_text": "|--- sload <= 10802.19\n|   |--- class: 1\n|--- sload >  10802.19\n|   |--- synack <= 0.12\n|   |   |--- class: 0\n|   |--- synack >  0.12\n|   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "U-19", "dataset": "UNSW-NB15", "audit_id": "AUDIT_20261020_019", "predicted_class": "ALL", "rule_text": "Decision Tree:\n|--- sttl <= 46.50\n|   |--- class: 0\n|--- sttl >  46.50\n|   |--- synack <= 0.09\n|   |   |--- sbytes <= 704.00\n|   |   |   |--- class: 0\n|   |   |--- sbytes >  704.00\n|   |   |   |--- class: 1\n|   |--- synack >  0.09\n|   |   |--- sload <= 7915.46\n|   |   |   |--- class: 0\n|   |   |--- sload >  7915.46\n|   |   |   |--- class: 0\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-01", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261021_001", "predicted_class": "ALL", "rule_text": "Relational & Rule Definitions:\n  rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.\n  rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.\n  rel_fwd_bwd_pkt_ratio := (`Total Fwd Packets` + 1) / (`Total Backward Packets` + 1)  # Forward-to-backward packet asymmetry separating floods/scans from interactive flows.\n\nDecision Tree:\n|--- rel_mean_len_ratio <= 0.09\n|   |--- class: 1\n|--- rel_mean_len_ratio >  0.09\n|   |--- Total Length of Bwd Packets <= 18.00\n|   |   |--- Bwd Packet Length Mean <= 3.00\n|   |   |   |--- class: 0\n|   |   |--- Bwd Packet Length Mean >  3.00\n|   |   |   |--- class: 1\n|   |--- Total Length of Bwd Packets >  18.00\n|   |   |--- class: 0\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-02", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_002", "predicted_class": "BENIGN", "rule_text": "if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) <= 0.41 and (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) >= 0.046 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packet lengths are relatively smaller compared to backward packets, and the flow inter-arrival times exhibit less variability relative to their mean.", "support_tp": "5", "support_fp": "0"}, {"item_no": "C-03", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261021_003", "predicted_class": "ALL", "rule_text": "|--- Total Length of Fwd Packets <= 44.00\n|   |--- Flow Duration <= 5872036.50\n|   |   |--- class: 1\n|   |--- Flow Duration >  5872036.50\n|   |   |--- class: 0\n|--- Total Length of Fwd Packets >  44.00\n|   |--- class: 0\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-04", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_004", "predicted_class": "MALICIOUS", "rule_text": "if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.046 then label = MALICIOUS. Rationale: Malicious flows often exhibit a lower ratio of forward to backward packet lengths and a smaller total length of forward packets compared to backward packets, indicating unusual traffic patterns that deviate from benign behavior.", "support_tp": "6", "support_fp": "0"}, {"item_no": "C-05", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261020_005", "predicted_class": "MALICIOUS", "rule_text": "if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.059 then label = MALICIOUS. Rationale: Malicious flows often exhibit atypical packet length ratios and high variability in inter-arrival times, distinguishing them from benign traffic.", "support_tp": "5", "support_fp": "0"}, {"item_no": "C-06", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_006", "predicted_class": "ALL", "rule_text": "Relational & Rule Definitions:\n  rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.\n  rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.\n  rel_iat_cv := `Flow IAT Std` / (`Flow IAT Mean` + 1)  # Coefficient of variation of inter-arrival times (low CV indicates periodic automated tools).\n  rel_fwd_bwd_pkt_ratio := (`Total Fwd Packets` + 1) / (`Total Backward Packets` + 1)  # Forward-to-backward packet asymmetry separating floods/scans from interactive flows.\n  rel_syn_ack_diff := `SYN Flag Count` - `ACK Flag Count`  # SYN minus ACK flag imbalance indicating SYN floods or unanswered port scans.\n  rule_0_MAL := if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.046 then label = MALICIOUS. Rationale: Malicious flows often exhibit a lower ratio of forward to backward packet lengths and a smaller total length of forward packets compared to backward packets, indicating unusual traffic patterns that deviate from benign behavior.\n  rule_1_BEN := if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and `Flow IAT Std` / (`Flow IAT Mean` + 1) < 1.6 then label = BENIGN. Rationale: Benign flows often have a higher ratio of forward to backward packet lengths and lower variability in inter-arrival times, indicating normal traffic patterns without significant reverse traffic or irregular timing.\n  rule_2_BEN := if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) <= 0.41 and (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) >= 0.046 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packet lengths are relatively smaller compared to backward packets, and the flow inter-arrival times exhibit less variability relative to their mean.\n  rule_3_BEN := if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.89 then label = BENIGN. Rationale: Benign flows typically have a balanced ratio of forward to backward packet lengths and a lower mean forward packet length relative to backward packets, indicating normal traffic patterns.\n\nDecision Tree:\n|--- Fwd Packet Length Mean <= 11.50\n|   |--- rule_1_BEN <= 0.50\n|   |   |--- class: 1\n|   |--- rule_1_BEN >  0.50\n|   |   |--- class: 0\n|--- Fwd Packet Length Mean >  11.50\n|   |--- Flow IAT Std <= 12344509.75\n|   |   |--- class: 0\n|   |--- Flow IAT Std >  12344509.75\n|   |   |--- class: 0\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-07", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261021_007", "predicted_class": "ALL", "rule_text": "|--- Total Length of Bwd Packets <= 10502.50\n|   |--- Total Length of Bwd Packets <= 18.00\n|   |   |--- Flow Bytes/s <= 6083333.34\n|   |   |   |--- class: 1\n|   |   |--- Flow Bytes/s >  6083333.34\n|   |   |   |--- class: 0\n|   |--- Total Length of Bwd Packets >  18.00\n|   |   |--- class: 0\n|--- Total Length of Bwd Packets >  10502.50\n|   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-08", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_008", "predicted_class": "ALL", "rule_text": "|--- Fwd Packet Length Mean <= 11.50\n|   |--- Destination Port <= 33592.50\n|   |   |--- class: 1\n|   |--- Destination Port >  33592.50\n|   |   |--- Flow Packets/s <= 21708.68\n|   |   |   |--- class: 0\n|   |   |--- Flow Packets/s >  21708.68\n|   |   |   |--- class: 1\n|--- Fwd Packet Length Mean >  11.50\n|   |--- Flow IAT Std <= 25450000.00\n|   |   |--- class: 0\n|   |--- Flow IAT Std >  25450000.00\n|   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-09", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261020_009", "predicted_class": "ALL", "rule_text": "|--- Destination Port <= 66.50\n|   |--- Total Length of Fwd Packets <= 35.50\n|   |   |--- class: 1\n|   |--- Total Length of Fwd Packets >  35.50\n|   |   |--- class: 0\n|--- Destination Port >  66.50\n|   |--- Flow Bytes/s <= 60.61\n|   |   |--- class: 0\n|   |--- Flow Bytes/s >  60.61\n|   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-10", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261021_010", "predicted_class": "MALICIOUS", "rule_text": "[[DestinationPort=80.0^FwdPacketLengthMean=6.8-8.67] V [FlowBytes/s=85445.05-163265.31]]", "support_tp": "", "support_fp": ""}, {"item_no": "C-11", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261020_011", "predicted_class": "MALICIOUS", "rule_text": "[[BwdPacketLengthMean=<6.0^ACKFlagCount=0.0] V [DestinationPort=53.0-80.0^TotalBackwardPackets=6.0] V [FwdPacketLengthMean=6.0-7.67]]", "support_tp": "", "support_fp": ""}, {"item_no": "C-12", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261021_012", "predicted_class": "MALICIOUS", "rule_text": "if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) <= 0.075 then label = MALICIOUS. Rationale: The rule identifies flows with a low ratio of forward to backward packets and an even lower ratio of total length of forward to backward packets, indicating potential malicious activity where minimal data is sent in the forward direction compared to the backward direction.", "support_tp": "10", "support_fp": "0"}, {"item_no": "C-13", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_013", "predicted_class": "MALICIOUS", "rule_text": "[[FwdPacketLengthMean=<2.0] V [TotalLengthofFwdPackets=15.6-26.0] V [TotalBackwardPackets=4.7-5.8]]", "support_tp": "", "support_fp": ""}, {"item_no": "C-14", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_014", "predicted_class": "BENIGN", "rule_text": "if (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) > 11 then label = BENIGN. Rationale: The rule leverages the typical characteristics of benign flows where forward packets are significantly larger than backward packets, and the total length of forward packets is greater than that of backward packets, indicating normal data transmission patterns.", "support_tp": "3", "support_fp": "0"}, {"item_no": "C-15", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_015", "predicted_class": "BENIGN", "rule_text": "if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1) < 0.89 then label = BENIGN. Rationale: Benign flows typically have a balanced ratio of forward to backward packet lengths and a lower mean forward packet length relative to backward packets, indicating normal traffic patterns.", "support_tp": "4", "support_fp": "0"}, {"item_no": "C-16", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_016", "predicted_class": "BENIGN", "rule_text": "if (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1) > 0.44 and `Flow IAT Std` / (`Flow IAT Mean` + 1) < 1.6 then label = BENIGN. Rationale: Benign flows often have a higher ratio of forward to backward packet lengths and lower variability in inter-arrival times, indicating normal traffic patterns without significant reverse traffic or irregular timing.", "support_tp": "6", "support_fp": "0"}, {"item_no": "C-17", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261020_017", "predicted_class": "ALL", "rule_text": "|--- Fwd Packet Length Mean <= 22.56\n|   |--- Flow Bytes/s <= 1.86\n|   |   |--- class: 0\n|   |--- Flow Bytes/s >  1.86\n|   |   |--- Flow Bytes/s <= 129.62\n|   |   |   |--- class: 1\n|   |   |--- Flow Bytes/s >  129.62\n|   |   |   |--- class: 1\n|--- Fwd Packet Length Mean >  22.56\n|   |--- Bwd Packet Length Mean <= 1419.08\n|   |   |--- class: 0\n|   |--- Bwd Packet Length Mean >  1419.08\n|   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-18", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261022_018", "predicted_class": "ALL", "rule_text": "|--- Total Length of Fwd Packets <= 39.00\n|   |--- class: 1\n|--- Total Length of Fwd Packets >  39.00\n|   |--- class: 0\n", "support_tp": "", "support_fp": ""}, {"item_no": "C-19", "dataset": "CICIDS2017", "audit_id": "AUDIT_20261020_019", "predicted_class": "ALL", "rule_text": "Relational & Rule Definitions:\n  rel_iat_cv := `Flow IAT Std` / (`Flow IAT Mean` + 1)  # Coefficient of variation of inter-arrival times (low CV indicates periodic automated tools).\n  rel_fwd_bwd_len_ratio := (`Total Length of Fwd Packets` + 1) / (`Total Length of Bwd Packets` + 1)  # Payload byte asymmetry across directions.\n  rel_mean_len_ratio := (`Fwd Packet Length Mean` + 1) / (`Bwd Packet Length Mean` + 1)  # Average forward vs. backward packet size ratio.\n\nDecision Tree:\n|--- Fwd Packet Length Mean <= 22.56\n|   |--- Fwd Packet Length Mean <= 1.00\n|   |   |--- class: 0\n|   |--- Fwd Packet Length Mean >  1.00\n|   |   |--- rel_fwd_bwd_len_ratio <= 0.81\n|   |   |   |--- class: 1\n|   |   |--- rel_fwd_bwd_len_ratio >  0.81\n|   |   |   |--- class: 1\n|--- Fwd Packet Length Mean >  22.56\n|   |--- Bwd Packet Length Mean <= 1419.08\n|   |   |--- class: 0\n|   |--- Bwd Packet Length Mean >  1419.08\n|   |   |--- class: 1\n", "support_tp": "", "support_fp": ""}];
+const AXES = [
+  { key: "readability_1to5", label: "可读性 (Readability)", sub: "结构简洁直观、易人工复核" },
+  { key: "protocol_plausibility_1to5", label: "协议合理性 (Protocol Plausibility)", sub: "符合真实 TCP/UDP 行为机理" },
+  { key: "soc_actionable_1to5", label: "SOC 可操作性 (SOC Actionability)", sub: "可用于告警分诊、审计或策略调优" },
+];
+
+let currentRater = document.getElementById("raterSelect").value;
+let currentFilter = "all";
+
+function storageKey() {
+  return "ids_blind_audit_v1_" + currentRater;
+}
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey()) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveState(state) {
+  localStorage.setItem(storageKey(), JSON.stringify(state));
+}
+
+function isItemComplete(entry) {
+  if (!entry) return false;
+  return AXES.every(a => Number.isInteger(entry[a.key]) && entry[a.key] >= 1 && entry[a.key] <= 5);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function render() {
+  const state = loadState();
+  const container = document.getElementById("cardsContainer");
+  let completed = 0;
+  for (const it of ITEMS) {
+    if (isItemComplete(state[it.item_no])) completed++;
+  }
+  const pill = document.getElementById("progressPill");
+  pill.textContent = `已完成 ${completed} / ${ITEMS.length}`;
+  pill.classList.toggle("done", completed === ITEMS.length);
+
+  const visible = ITEMS.filter(it => {
+    if (currentFilter === "unscored") return !isItemComplete(state[it.item_no]);
+    if (currentFilter === "UNSW-NB15" || currentFilter === "CICIDS2017") return it.dataset === currentFilter;
+    return true;
+  });
+
+  if (visible.length === 0) {
+    container.innerHTML = '<div class="card" style="text-align:center;color:#15803d;font-weight:600;">当前筛选下所有条目均已完成打分！可点击右上角导出或复制 CSV 结果。</div>';
+    return;
+  }
+
+  container.innerHTML = visible.map(it => {
+    const entry = state[it.item_no] || {};
+    const done = isItemComplete(entry);
+    const dsCls = it.dataset === "UNSW-NB15" ? "ds-unsw" : "ds-cic";
+    const supBadge = (it.support_tp || it.support_fp)
+      ? `<span class="badge sup">Support: TP=${escapeHtml(it.support_tp)}, FP=${escapeHtml(it.support_fp)}</span>`
+      : "";
+    const axesHtml = AXES.map(ax => {
+      const val = entry[ax.key] || 0;
+      const btns = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" class="score-btn ${val === n ? 'selected' : ''}" data-item="${it.item_no}" data-axis="${ax.key}" data-val="${n}">${n}</button>`
+      ).join("");
+      return `
+        <div class="axis-box">
+          <div class="axis-label">${ax.label}<span class="axis-sub">${ax.sub}</span></div>
+          <div class="scale-row">${btns}</div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <section class="card ${done ? 'scored' : ''}" data-card="${it.item_no}">
+        <div class="card-head">
+          <div class="badges">
+            <span class="badge">${it.item_no}</span>
+            <span class="badge ${dsCls}">${it.dataset}</span>
+            <span class="badge cls">Target: ${escapeHtml(it.predicted_class)}</span>
+            ${supBadge}
+          </div>
+          <span class="status-dot">${done ? "✓ 已完成" : "○ 待打分"}</span>
+        </div>
+        <pre class="artifact">${escapeHtml(it.rule_text.trim())}</pre>
+        <div class="axes">${axesHtml}</div>
+        <div class="notes-row">
+          <input type="text" placeholder="可选备注（如发现逻辑问题或亮点，可留空）" data-note="${it.item_no}" value="${escapeHtml(entry.notes || '')}" />
+        </div>
+      </section>
+    `;
+  }).join("");
+}
+
+document.getElementById("cardsContainer").addEventListener("click", (e) => {
+  const btn = e.target.closest(".score-btn");
+  if (!btn) return;
+  const itemNo = btn.dataset.item;
+  const axis = btn.dataset.axis;
+  const val = parseInt(btn.dataset.val, 10);
+  const state = loadState();
+  state[itemNo] = state[itemNo] || {};
+  state[itemNo][axis] = val;
+  saveState(state);
+  render();
+});
+
+document.getElementById("cardsContainer").addEventListener("input", (e) => {
+  const inp = e.target.closest("input[data-note]");
+  if (!inp) return;
+  const itemNo = inp.dataset.note;
+  const state = loadState();
+  state[itemNo] = state[itemNo] || {};
+  state[itemNo].notes = inp.value;
+  saveState(state);
+});
+
+document.getElementById("raterSelect").addEventListener("change", (e) => {
+  currentRater = e.target.value;
+  render();
+  showToast(`已切换至 ${currentRater === 'rater1' ? 'Rater 1' : 'Rater 2'}`);
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+function csvEscape(v) {
+  const s = String(v == null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function buildCsv() {
+  const state = loadState();
+  const cols = [
+    "item_no", "dataset", "audit_id",
+    `${currentRater}_readability_1to5`,
+    `${currentRater}_protocol_plausibility_1to5`,
+    `${currentRater}_soc_actionable_1to5`,
+    "notes"
+  ];
+  const lines = [cols.join(",")];
+  let missing = [];
+  for (const it of ITEMS) {
+    const entry = state[it.item_no] || {};
+    if (!isItemComplete(entry)) missing.push(it.item_no);
+    lines.push([
+      it.item_no,
+      it.dataset,
+      it.audit_id,
+      entry.readability_1to5 || "",
+      entry.protocol_plausibility_1to5 || "",
+      entry.soc_actionable_1to5 || "",
+      entry.notes || ""
+    ].map(csvEscape).join(","));
+  }
+  return { csv: lines.join("\n") + "\n", missing };
+}
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const { csv, missing } = buildCsv();
+  if (missing.length > 0) {
+    const ok = confirm(`还有 ${missing.length} 条未完成打分（如 ${missing.slice(0, 5).join(", ")}）。确定先导出吗？`);
+    if (!ok) return;
+  }
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${currentRater}_scores.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`已导出 ${currentRater}_scores.csv`);
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const { csv, missing } = buildCsv();
+  if (missing.length > 0) {
+    const ok = confirm(`还有 ${missing.length} 条未完成打分。确定先复制吗？`);
+    if (!ok) return;
+  }
+  try {
+    await navigator.clipboard.writeText(csv);
+    showToast(`已复制 ${currentRater} CSV 结果到剪贴板！`);
+  } catch {
+    prompt("请手动全选复制以下 CSV 文本：", csv);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
