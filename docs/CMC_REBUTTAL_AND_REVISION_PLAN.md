@@ -2,7 +2,7 @@
 
 - **Previous Submission**: *Computers, Materials & Continua (CMC)*, Submission ID **97279**
 - **Title**: *Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis*
-- **Authors**: Ye Tang, Ruikai Han, Yi Hu\*, Ruzhen Chen\*
+- **Authors**: Ye Tang$^{\#}$, Ruikai Han$^{\#}$, Yi Hu, Ruzhen Chen$^*$
 - **Code & Dual-A800 Artifact Branch**: `feat/vleg-cr-v2-revision` (`https://github.com/creativitysurvey/VLEG/tree/feat/vleg-cr-v2-revision`)
 - **Archived Dual-A800 Results**: `results/vleg_cr_v2_a800/` (16 experiment directories, 179 JSON/CSV audit files, all pinned model digests recorded)
 - **Archived CPU PoC / Retroactive V1-70B Upgrade**: `results/vleg_cr_ns_v2_unified_poc.json`
@@ -80,7 +80,7 @@ Every experimental requirement raised by Reviewers 2, 3, and 4 has been executed
 **Manuscript Title**: Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis  
 **Previous Submission ID**: 97279 (Resubmission as a New Submission per Editorial Instructions)  
 **Journal**: *Computers, Materials & Continua (CMC)*  
-**Authors**: Ye Tang, Ruikai Han, Yi Hu\*, Ruzhen Chen\*
+**Authors**: Ye Tang$^{\#}$, Ruikai Han$^{\#}$, Yi Hu, Ruzhen Chen$^*$
 
 Dear Editors and Reviewers,
 
@@ -220,4 +220,4 @@ Below is our point-by-point response to Reviewers 2, 3, and 4.
 ---
 
 Sincerely,  
-Ye Tang, Ruikai Han, Yi Hu\*, and Ruzhen Chen\*
+Ye Tang, Ruikai Han, Yi Hu, and Ruzhen Chen\*

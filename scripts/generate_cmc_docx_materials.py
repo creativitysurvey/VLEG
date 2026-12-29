@@ -27,6 +27,8 @@ LIGHT_BG = "F3F6FA"
 CALLOUT_BG = "EEF4FB"
 WARN_BG = "FEF7E6"
 BORDER_HEX = "CBD5E1"
+GREEN_BG = "F4FAF6"
+GREEN_HEX = "1E6B47"
 
 
 def set_cell_bg(cell, hex_color: str) -> None:
@@ -258,11 +260,11 @@ def build_cover_letter(dest: Path) -> None:
             ["**Manuscript Title**", "Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis"],
             ["**Previous Submission ID**", "**97279** (Resubmitted as a New Submission following major methodological and experimental revisions per the Editorial Office's instructions)"],
             ["**Target Journal**", "Computers, Materials & Continua (CMC), Tech Science Press"],
-            ["**Authors**", "Ye Tang (#), Ruikai Han (#), Yi Hu (*), and Ruzhen Chen (*)  [# Co-first authors; * Corresponding authors]"],
+            ["**Authors**", "Ye Tang (#), Ruikai Han (#), Yi Hu, and Ruzhen Chen (*)  [# Co-first authors; * Corresponding author]"],
             ["**Affiliations**", "1. School of Information Science and Technology, Xizang University, Lhasa 850000, China\n2. School of Education, Xizang University, Lhasa 850000, China"],
-            ["**Corresponding Emails**", "Yi Hu: hy610400@163.com; Ruzhen Chen: crz@xzu.edu.cn"],
+            ["**Corresponding Email**", "Ruzhen Chen: crz@xzu.edu.cn"],
             ["**Funding**", "Science and Technology Projects of Ngari Prefecture, Xizang Autonomous Region, China (Grant No. QYXTZX-AL2026-01)"],
-            ["**Open-Source Archive**", "https://github.com/creativitysurvey/VLEG (branch: feat/vleg-cr-v2-revision)"],
+            ["**Open-Source Archive**", "https://github.com/creativitysurvey/VLEG (main; prior V1 archived at tag v1-cmc-97279)"],
         ],
         col_widths_cm=[4.3, 12.3],
         font_size=9.5,
@@ -309,7 +311,7 @@ def build_cover_letter(dest: Path) -> None:
     add_body(doc, "Thank you very much for your time and consideration.")
     add_body(
         doc,
-        "Sincerely,\nYe Tang, Ruikai Han, Yi Hu*, and Ruzhen Chen*\nSchool of Information Science and Technology & School of Education, Xizang University\nCorresponding Emails: hy610400@163.com; crz@xzu.edu.cn",
+        "Sincerely,\nYe Tang, Ruikai Han, Yi Hu, and Ruzhen Chen*\nSchool of Information Science and Technology & School of Education, Xizang University\nCorresponding Email: crz@xzu.edu.cn",
     )
     doc.save(dest)
 
@@ -334,9 +336,9 @@ def build_rebuttal_docx(dest: Path) -> None:
             ["**Manuscript Title**", "Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis"],
             ["**Previous Submission ID**", "**97279** (Resubmission as a New Submission per Editorial Office Instructions)"],
             ["**Journal**", "Computers, Materials & Continua (CMC), ISSN: 1546-2226"],
-            ["**Authors**", "Ye Tang (#), Ruikai Han (#), Yi Hu (*), and Ruzhen Chen (*)"],
-            ["**Corresponding Emails**", "hy610400@163.com; crz@xzu.edu.cn"],
-            ["**Reproducibility Archive**", "https://github.com/creativitysurvey/VLEG (branch: feat/vleg-cr-v2-revision)"],
+            ["**Authors**", "Ye Tang (#), Ruikai Han (#), Yi Hu, and Ruzhen Chen (*)"],
+            ["**Corresponding Email**", "Ruzhen Chen: crz@xzu.edu.cn"],
+            ["**Reproducibility Archive**", "https://github.com/creativitysurvey/VLEG (main; prior V1 archived at tag v1-cmc-97279)"],
         ],
         col_widths_cm=[4.2, 12.4],
         font_size=9.2,
@@ -517,7 +519,7 @@ def build_rebuttal_docx(dest: Path) -> None:
 
     add_body(
         doc,
-        "\nSincerely,\nYe Tang, Ruikai Han, Yi Hu*, and Ruzhen Chen*\nSchool of Information Science and Technology & School of Education, Xizang University\nCorresponding Emails: hy610400@163.com; crz@xzu.edu.cn",
+        "\nSincerely,\nYe Tang, Ruikai Han, Yi Hu, and Ruzhen Chen*\nSchool of Information Science and Technology & School of Education, Xizang University\nCorresponding Email: crz@xzu.edu.cn",
     )
     doc.save(dest)
 
@@ -578,9 +580,9 @@ def build_chinese_guide(dest: Path) -> None:
     # Chapter 2
     add_section_heading(doc, "二、正式提交前 5 项必做核对（Pre-Submission Checklist）", level=1, latin="Calibri", ea="Microsoft YaHei")
     checks = [
-        ("1. 快速通览 main.pdf（共 19 页）：", "确认首页标题、作者顺序（Ye Tang#, Ruikai Han#, Yi Hu*, Ruzhen Chen*）、单位、通讯邮箱无误；快速翻看 Figure 1–3 和 Table 1–8 确认图表清晰无遮挡、无任何蓝色提示或 TODO 字样。"),
+        ("1. 快速通览 main.pdf（共 19 页）：", "确认首页标题、作者顺序（Ye Tang#, Ruikai Han#, Yi Hu, Ruzhen Chen*）、单位、通讯邮箱（crz@xzu.edu.cn）无误；快速翻看 Figure 1–3 和 Table 1–8 确认图表清晰无遮挡、无任何蓝色提示或 TODO 字样。"),
         ("2. 务必主动声明原稿号 97279：", "CMC 拒稿邮件明确指示\"submit the revised manuscript as a new submission\"并附带\"a comprehensive rebuttal letter\"。本套装中的 cover_letter.docx 与 rebuttal_letter.pdf 开头均已醒目标明 Previous Submission ID: 97279，请勿删除，否则可能被编辑部系统查重误判为重复投稿。"),
-        ("3. 核查 GitHub 仓库公开状态与默认分支：", "正文第 17 页 Data Availability 与回复信均指向 https://github.com/creativitysurvey/VLEG。请确保该仓库保持 Public（公开可访问）；建议在正式提交前或提交后，在 GitHub 网页端将 feat/vleg-cr-v2-revision 分支合并（Merge）到 main 分支，这样审稿人点进仓库首页就能直接看到最新 V2 代码与双 A800 结果（若暂不合并，也请确保 feat/vleg-cr-v2-revision 分支公开可见）。"),
+        ("3. 核查 GitHub 仓库公开状态与默认分支：", "正文第 17 页 Data Availability 与回复信均指向 https://github.com/creativitysurvey/VLEG（已合并至 main 分支，旧版 V1 归档在 tag v1-cmc-97279）。请确保该仓库保持 Public（公开可访问）。"),
         ("4. 确认全体作者知情与邮箱准确：", "投稿系统会向所有共同作者发送确认邮件，请提前通知 Ye Tang、Ruikai Han、Yi Hu（hy610400@163.com）、Ruzhen Chen（crz@xzu.edu.cn）留意查收并及时确认作者身份。"),
         ("5. 确认无一稿多投：", "本稿目前处于 CMC 拒稿后重投状态，确认未同时投往其他任何期刊或会议。"),
     ]
@@ -638,8 +640,8 @@ def build_chinese_guide(dest: Path) -> None:
         [
             ["1", "Ye", "Tang", "School of Information Science and Technology, Xizang University, Lhasa 850000, China", "共同第一作者（Co-first author），填个人常用学术邮箱"],
             ["2", "Ruikai", "Han", "School of Information Science and Technology, Xizang University, Lhasa 850000, China", "共同第一作者（Co-first author），填个人常用学术邮箱"],
-            ["3", "Yi", "Hu", "School of Information Science and Technology, Xizang University, Lhasa 850000, China", "**通讯作者（Corresponding Author）**：hy610400@163.com"],
-            ["4", "Ruzhen", "Chen", "School of Education, Xizang University, Lhasa 850000, China", "**通讯作者（Corresponding Author）**：crz@xzu.edu.cn"],
+            ["3", "Yi", "Hu", "School of Information Science and Technology, Xizang University, Lhasa 850000, China", "共同作者（顺位第三作者，非通讯）：hy610400@163.com"],
+            ["4", "Ruzhen", "Chen", "School of Education, Xizang University, Lhasa 850000, China", "**唯一通讯作者（Corresponding Author）**：crz@xzu.edu.cn"],
         ],
         col_widths_cm=[1.1, 2.0, 2.0, 6.5, 5.0],
         font_size=8.8,
@@ -669,7 +671,7 @@ def build_chinese_guide(dest: Path) -> None:
         "Following the Editorial Office's instructions regarding our prior submission (Submission ID: 97279), we are resubmitting our substantially revised manuscript entitled \"Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis\" as a new submission, accompanied by a comprehensive Point-by-Point Rebuttal Letter (rebuttal_letter.pdf) addressing all 33 comments from Reviewers 2, 3, and 4.\n\n"
         "In this revision (VLEG-CR-NS v2), we performed a fundamental methodological redesign and a complete dual-A800 GPU re-evaluation across 16 configurations: (1) decoupled LLM relational grammar synthesis from deterministic O(N log N) warm-started max-margin calibration and IREP pruning, now consistently outperforming shallow CART, RIPPER, Trustee, and GBDT across 10-seed UNSW-19, UNSW-28, and external CICIDS2017; (2) introduced analytical Bayes prior-shift calibration, cutting FPR at realistic 5% SOC attack priors to 8.47% (nearly 3x below CART's 24.11%) with #1 Macro-F1 (54.95%, p=0.020) and #1 PR-AUC (17.73%, p=0.010); (3) expanded evaluation to chronologically split CICIDS2017, 6-class UNSW-NB15, 8-class CICIDS2017, and two LLM families (Llama-3.3-70B-Instruct and Qwen2.5-32B-Instruct) with cross-family verification; (4) scaled offline consolidation via O(M) sequential covering (44–63 s/seed, 16x–20x faster than V1 and flat from N=16 to N=256) with zero online LLM calls; and (5) completed a strictly double-blind two-rater human audit across 38 anonymized artifacts (kappa_w=0.750; VLEG-CR v2 2.60 vs. CART/RIPPER 2.00, p=0.0005).\n\n"
         "We confirm that this work is original, unpublished, and not under consideration elsewhere. All authors have approved the revised manuscript and declare no conflicts of interest.\n\n"
-        "Sincerely,\nYe Tang, Ruikai Han, Yi Hu*, and Ruzhen Chen*",
+        "Sincerely,\nYe Tang, Ruikai Han, Yi Hu, and Ruzhen Chen*",
         bg_hex=LIGHT_BG,
         border_hex=ACCENT_HEX,
         latin="Times New Roman",
@@ -751,13 +753,127 @@ def build_chinese_guide(dest: Path) -> None:
     doc.save(dest)
 
 
+# =============================================================================
+# 4. Point-by-Point Response to Initial Quality Check (Submission ID: 100133)
+# =============================================================================
+def build_editor_iqc_response_docx(dest: Path) -> None:
+    doc = Document()
+    configure_doc(doc, east_asia_font="SimSun", latin_font="Times New Roman")
+    add_header_footer(doc, "Point-by-Point Response to Initial Quality Check — CMC ID: 100133")
+    add_title_banner(
+        doc,
+        "Point-by-Point Response to Initial Quality Check Comments",
+        "Computers, Materials & Continua (CMC) — Submission ID: 100133 (Resubmission of ID: 97279)",
+    )
+
+    add_styled_table(
+        doc,
+        ["Field", "Details"],
+        [
+            ["**Manuscript Title**", "Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis"],
+            ["**Current Submission ID**", "**100133** (Initial Quality Check Revision)"],
+            ["**Previous Submission ID**", "**97279** (Resubmitted as a New Submission per Editorial Office Instructions)"],
+            ["**Target Journal**", "Computers, Materials & Continua (CMC), Tech Science Press"],
+            ["**Authors**", "Ye Tang (#), Ruikai Han (#), Yi Hu, and Ruzhen Chen (*)"],
+            ["**Affiliations**", "1. School of Information Science and Technology, Xizang University, Lhasa 850000, China\n2. School of Education, Xizang University, Lhasa 850000, China"],
+            ["**Sole Corresponding Author**", "**Ruzhen Chen** (crz@xzu.edu.cn) — 1 corresponding author only"],
+            ["**Reproducibility Archive**", "https://github.com/creativitysurvey/VLEG (main; prior ID 97279 archived at tag v1-cmc-97279)"],
+        ],
+        col_widths_cm=[4.5, 12.1],
+        font_size=9.2,
+    )
+
+    add_body(doc, "Dear Editorial Office and Editor 1 of Computers, Materials & Continua,")
+    add_body(
+        doc,
+        "Thank you very much for your prompt initial quality check of our manuscript (Submission ID: 100133). We have carefully addressed both items raised in your message and have uploaded the clean revised manuscript, the tracked-changes version comparing this resubmission directly against our prior submission (ID: 97279), and this point-by-point response.",
+    )
+
+    add_section_heading(doc, "Editor 1 — Comment 1 (Tracked-Changes Manuscript vs. Prior Submission)", level=1)
+    add_callout_box(
+        doc,
+        "Editor 1 Comment 1:",
+        "\"1. Please provide the revised version of your manuscript with tracked changes compared with the version submitted prior to resubmission.\"",
+        bg_hex=LIGHT_BG,
+        border_hex=ACCENT_HEX,
+    )
+    add_callout_box(
+        doc,
+        "Author Response:",
+        "We have generated and uploaded the complete tracked-changes manuscript (main_tracked_changes.pdf) using latexdiff, directly comparing the revised manuscript (Submission ID: 100133) against the exact version submitted prior to resubmission (Submission ID: 97279, permanently archived at git tag v1-cmc-97279 in https://github.com/creativitysurvey/VLEG).\n\n"
+        "• Markup Convention: Deletions relative to ID 97279 are marked in red strikethrough, and additions/revisions in ID 100133 are marked in blue underline. Updated equations, Algorithm 1, Figures 1–3, and Tables 1–8 are marked cleanly in place.\n"
+        "• Major Revisions Tracked: (i) Title page updated to designate Ruzhen Chen (crz@xzu.edu.cn) as sole corresponding author; (ii) Abstract and Section 1 reframed with moderated SOC claims; (iii) Sections 3.3–3.6 & Algorithm 1 introducing decoupled VLEG-CR-NS v2 (O(M) sequential covering, O(N log N) warm-started max-margin calibration + IREP pruning, cross-family verification, Relational-Gower retrieval, and Bayes prior-shift calibration); (iv) Sections 4.1–4.8 & Tables 1–8 adding 10-seed UNSW-NB15 (19/28/42 features, binary & 6-class), chronologically split CICIDS2017 (binary & 8-class), dual LLM families (Llama-3.3-70B & Qwen2.5-32B), official RIPPER and Trustee baselines, 5%/10% SOC prior calibration, N=16->256 scaling, and the strictly double-blind two-rater human audit (Table 8).\n"
+        "• Peer-Review Rebuttal: The full 8-page Point-by-Point Rebuttal Letter (rebuttal_letter.pdf / rebuttal_letter.docx) addressing all 33 reviewer comments from prior Submission ID 97279 remains enclosed as well.",
+        bg_hex=GREEN_BG,
+        border_hex=GREEN_HEX,
+    )
+
+    add_section_heading(doc, "Editor 1 — Comment 2 (Confirmation of Corresponding Author Count)", level=1)
+    add_callout_box(
+        doc,
+        "Editor 1 Comment 2:",
+        "\"2. The system lists one corresponding author, whereas the manuscript lists two corresponding authors. Please confirm the number of corresponding authors.\"",
+        bg_hex=LIGHT_BG,
+        border_hex=ACCENT_HEX,
+    )
+    add_callout_box(
+        doc,
+        "Author Response:",
+        "We formally confirm that this manuscript has ONE (1) corresponding author: Ruzhen Chen (School of Education, Xizang University, Lhasa, 850000, China; Email: crz@xzu.edu.cn), matching the submission system. Yi Hu is a regular co-author (third author) and is not a corresponding author. Ye Tang and Ruikai Han remain co-first authors (#).\n\n"
+        "Actions Taken: We have removed the asterisk (*) from Yi Hu and updated the title page of the clean manuscript (main.tex / main.pdf, Page 1) to read \"*Corresponding Author: Ruzhen Chen. Email: crz@xzu.edu.cn\". This correction is also explicitly tracked on Page 1 of main_tracked_changes.pdf and synchronized across the LaTeX source archive (VLEG_CMC_v2_LaTeX_Source.zip), Cover Letter (cover_letter.docx), and Point-by-Point Rebuttal Letter (rebuttal_letter.pdf / rebuttal_letter.docx) so that all files match the submission system 100%.",
+        bg_hex=GREEN_BG,
+        border_hex=GREEN_HEX,
+    )
+
+    add_styled_table(
+        doc,
+        ["Order", "Author Name", "Affiliation", "Confirmed Role"],
+        [
+            ["1", "Ye Tang (#)", "School of Information Science and Technology, Xizang University", "Co-first author"],
+            ["2", "Ruikai Han (#)", "School of Information Science and Technology, Xizang University", "Co-first author"],
+            ["3", "Yi Hu", "School of Information Science and Technology, Xizang University", "Co-author (regular)"],
+            ["4", "**Ruzhen Chen (*)**", "School of Education, Xizang University", "**Sole Corresponding Author** (crz@xzu.edu.cn)"],
+        ],
+        col_widths_cm=[1.3, 3.2, 7.2, 4.9],
+        font_size=8.8,
+    )
+
+    add_section_heading(doc, "Summary of Resubmitted Files (Submission ID: 100133)", level=1)
+    add_styled_table(
+        doc,
+        ["File Name", "Description"],
+        [
+            ["**main.pdf**", "Clean revised manuscript (19 pages; sole corresponding author: Ruzhen Chen)"],
+            ["**VLEG_CMC_v2_LaTeX_Source.zip**", "Clean editable LaTeX source (main.tex + references.bib)"],
+            ["**main_tracked_changes.pdf**", "Tracked-changes manuscript comparing ID 100133 vs. prior Submission ID 97279 (red strikethrough / blue underline)"],
+            ["**editor_iqc_response_100133.pdf / .docx**", "This point-by-point response to Editor 1's Initial Quality Check comments"],
+            ["**rebuttal_letter.pdf / .docx**", "Full 8-page point-by-point rebuttal addressing all 33 comments from Reviewers 2–4 of prior Submission ID 97279"],
+        ],
+        col_widths_cm=[5.6, 11.0],
+        font_size=8.8,
+    )
+
+    add_body(doc, "We thank you again for your careful review and look forward to formal peer review.")
+    add_body(
+        doc,
+        "Sincerely,\nYe Tang, Ruikai Han, Yi Hu, and Ruzhen Chen*\nSchool of Information Science and Technology & School of Education, Xizang University, Lhasa, 850000, China\nCorresponding Author Email: crz@xzu.edu.cn",
+    )
+    doc.save(dest)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     build_cover_letter(OUT_DIR / "cover_letter.docx")
     build_rebuttal_docx(OUT_DIR / "rebuttal_letter.docx")
     build_chinese_guide(OUT_DIR / "CMC_重投操作指南.docx")
+    build_editor_iqc_response_docx(OUT_DIR / "editor_iqc_response_100133.docx")
     print("Generated Word documents under", OUT_DIR)
-    for fn in ("cover_letter.docx", "rebuttal_letter.docx", "CMC_重投操作指南.docx"):
+    for fn in (
+        "cover_letter.docx",
+        "rebuttal_letter.docx",
+        "CMC_重投操作指南.docx",
+        "editor_iqc_response_100133.docx",
+    ):
         p = OUT_DIR / fn
         print(f"  - {fn}: {p.stat().st_size:,} bytes")
 

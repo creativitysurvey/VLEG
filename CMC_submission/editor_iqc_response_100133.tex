@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!60!black,breaklinks=true]{hyperref}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{commentbg}{HTML}{F4F6FA}
+\definecolor{respbg}{HTML}{F4FAF6}
+\definecolor{respborder}{HTML}{1E6B47}
+
+\tcbuselibrary{breakable,skins}
+\newtcolorbox{editorbox}[1]{
+  breakable,
+  enhanced,
+  colback=commentbg,
+  colframe=navy,
+  boxrule=0.6pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=4pt,bottom=4pt,left=6pt,right=6pt,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=navy,
+  title={#1}
+}
+\newtcolorbox{responsebox}[1]{
+  breakable,
+  enhanced,
+  colback=respbg,
+  colframe=respborder,
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=4pt,bottom=4pt,left=6pt,right=6pt,
+  fonttitle=\bfseries\small\color{respborder},
+  colbacktitle=respbg,
+  attach title to upper={\par\vspace{1.5pt}},
+  title={#1}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Point-by-Point Response to Initial Quality Check --- CMC Submission ID: 100133}}
+\fancyhead[R]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\emergencystretch=1.5em
+
+\hypersetup{
+  pdftitle={Point-by-Point Response to Initial Quality Check (CMC ID: 100133)},
+  pdfauthor={Ye Tang, Ruikai Han, Yi Hu, Ruzhen Chen}
+}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{14.5}{18}\selectfont\bfseries\color{navy} Point-by-Point Response to Initial Quality Check Comments}\\[0.35em]
+{\normalsize\color{slate} \emph{Computers, Materials \& Continua (CMC)} --- Submission ID: \textbf{100133} (Resubmission of ID: 97279)}
+\end{center}
+\vspace{0.2em}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}p{4.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Manuscript Title} & Verified Localized Episodic Grounding with Counterexample Rule Refinement for Auditable LLM-Assisted Network Traffic Analysis \\
+\textbf{Current Submission ID} & \textbf{100133} (Initial Quality Check Revision) \\
+\textbf{Previous Submission ID} & \textbf{97279} (Resubmitted as a New Submission per the Editorial Office's instructions) \\
+\textbf{Target Journal} & \emph{Computers, Materials \& Continua (CMC)}, Tech Science Press \\
+\textbf{Authors} & Ye Tang$^{1,\#}$, Ruikai Han$^{1,\#}$, Yi Hu$^{1}$, and Ruzhen Chen$^{2,*}$ \\
+\textbf{Affiliations} & $^{1}$School of Information Science and Technology, Xizang University, Lhasa, 850000, China; $^{2}$School of Education, Xizang University, Lhasa, 850000, China \\
+\textbf{Corresponding Author} & \textbf{Ruzhen Chen} (\texttt{crz@xzu.edu.cn}) --- \textbf{Sole Corresponding Author} \\
+\textbf{Reproducibility Archive} & \href{https://github.com/creativitysurvey/VLEG}{\nolinkurl{https://github.com/creativitysurvey/VLEG}} (\texttt{main}; prior ID~97279 archived at tag \texttt{v1-cmc-97279}) \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\vspace{0.5em}
+Dear Editorial Office and Editor~1 of \emph{Computers, Materials \& Continua},
+
+Thank you very much for your prompt initial quality check of our manuscript (\textbf{Submission ID: 100133}). We have carefully addressed both points raised in your message and have uploaded the clean revised manuscript, the tracked-changes version comparing this resubmission directly against our prior submission (\textbf{ID: 97279}), and this point-by-point response. Detailed responses to each comment are provided below.
+
+\vspace{0.3em}
+\begin{editorbox}{Editor 1 --- Comment 1 (Tracked-Changes Manuscript vs.\ Prior Submission)}
+``1. Please provide the revised version of your manuscript with tracked changes compared with the version submitted prior to resubmission.''
+\end{editorbox}
+
+\begin{responsebox}{Author Response to Comment 1}
+Thank you for this request. We have generated and uploaded the complete tracked-changes manuscript (\textbf{\texttt{main\_tracked\_changes.pdf}}) using \texttt{latexdiff}, comparing the revised manuscript (\textbf{ID: 100133}) directly against the exact version submitted prior to resubmission (\textbf{ID: 97279}, permanently archived in our public GitHub repository at tag \texttt{v1-cmc-97279}).
+
+\begin{itemize}[leftmargin=1.5em,topsep=3pt,itemsep=2pt]
+  \item \textbf{Markup Convention:} All text removed relative to Submission ID~97279 is displayed in \textcolor{red}{red strikethrough}, and all newly added or modified text in Submission ID~100133 is displayed in \textcolor{blue}{blue underline}. Revised tables, equations, Algorithm~1, and Figures~1--3 are explicitly marked in place so that editors and reviewers can inspect every modification directly.
+  \item \textbf{Major Revisions Highlighted in the Diff:}
+    (i)~\textbf{Title Page:} Updated the corresponding-author designation to list \textbf{Ruzhen Chen} (\texttt{crz@xzu.edu.cn}) as the sole corresponding author (Comment~2);
+    (ii)~\textbf{Abstract \& Section~1:} Moderated operational SOC claims and reframed the contribution around decoupled relational induction and calibrated Tier-1 triage;
+    (iii)~\textbf{Section~3 (Sections~3.3--3.6 \& Algorithm~1):} Introduced the VLEG-CR-NS v2 architecture---$O(M)$ sequential-covering relational synthesis, $O(N\log N)$ warm-started max-margin AST calibration + IREP pruning, cross-family LLM verification, Relational-Gower episodic retrieval, and Jeffreys-smoothed Bayes prior-shift calibration;
+    (iv)~\textbf{Section~4 (Sections~4.1--4.8 \& Tables~1--8):} Added 10-seed dual-A800 evaluations across UNSW-NB15 (19/28/42 features, binary and 6-class) and chronologically split external CICIDS2017 (14-feature binary and 8-class), dual LLM families (Llama-3.3-70B-Instruct and Qwen2.5-32B-Instruct), official RIPPER and Trustee baselines, realistic $5\%$ and $10\%$ SOC prior-shift calibration, $N=16\to 256$ scaling and $K_{\mathrm{CR}}$ sensitivity ablations, and a strictly double-blind two-rater human audit of 38 anonymized rules (Table~8).
+  \item \textbf{Comprehensive Peer-Review Rebuttal:} In addition to \texttt{main\_tracked\_changes.pdf}, we continue to enclose our 8-page Point-by-Point Rebuttal Letter (\texttt{rebuttal\_letter.pdf} / \texttt{rebuttal\_letter.docx}) detailing all 33 point-by-point responses to Reviewers~2, 3, and 4 from prior Submission ID~97279.
+\end{itemize}
+\end{responsebox}
+
+\vspace{0.3em}
+\begin{editorbox}{Editor 1 --- Comment 2 (Confirmation of Corresponding Author Count)}
+``2. The system lists one corresponding author, whereas the manuscript lists two corresponding authors. Please confirm the number of corresponding authors.''
+\end{editorbox}
+
+\begin{responsebox}{Author Response to Comment 2}
+Thank you for catching this discrepancy. We formally confirm that this manuscript has \textbf{one (1) corresponding author}: \textbf{Ruzhen Chen} (\texttt{crz@xzu.edu.cn}), matching the submission system. \textbf{Yi Hu} is a regular co-author (third author) and is \emph{not} a corresponding author. \textbf{Ye Tang} and \textbf{Ruikai Han} remain co-first authors ($^{\#}$).
+
+\vspace{0.3em}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{0.98\linewidth}{@{}cl>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\textbf{Order} & \textbf{Author Name} & \textbf{Affiliation} & \textbf{Confirmed Role} \\
+\midrule
+1 & Ye Tang$^{1,\#}$ & School of Information Science and Technology, Xizang University & Co-first author \\
+2 & Ruikai Han$^{1,\#}$ & School of Information Science and Technology, Xizang University & Co-first author \\
+3 & Yi Hu$^{1}$ & School of Information Science and Technology, Xizang University & Co-author (regular) \\
+4 & \textbf{Ruzhen Chen}$^{2,*}$ & School of Education, Xizang University & \textbf{Sole Corresponding Author} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{0.2em}
+
+\textbf{Actions Taken:}
+\begin{itemize}[leftmargin=1.5em,topsep=2pt,itemsep=2pt]
+  \item Updated the clean revised manuscript (\texttt{main.tex} and \texttt{main.pdf}, Page~1) to remove the asterisk ($^*$) from Yi Hu and list \texttt{$^*$Corresponding Author: Ruzhen Chen. Email: crz@xzu.edu.cn}.
+  \item Regenerated the tracked-changes manuscript (\texttt{main\_tracked\_changes.pdf}, Page~1), which explicitly highlights this title-page correction.
+  \item Synchronized the sole corresponding author designation across the LaTeX source archive (\texttt{VLEG\_CMC\_v2\_LaTeX\_Source.zip}), Cover Letter (\texttt{cover\_letter.docx}), and Point-by-Point Rebuttal Letter (\texttt{rebuttal\_letter.pdf} / \texttt{rebuttal\_letter.docx}) so that all submitted documents are 100\% consistent with the submission system metadata.
+\end{itemize}
+\end{responsebox}
+
+\vspace{0.4em}
+\textbf{Summary of Resubmitted Files (Submission ID: 100133):}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{5.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{File Name} & \textbf{Description} \\
+\midrule
+\texttt{main.pdf} & Clean revised manuscript (19 pages; updated sole corresponding author: Ruzhen Chen) \\
+\texttt{VLEG\_CMC\_v2\_LaTeX\_Source.zip} & Clean editable LaTeX source (\texttt{main.tex} + \texttt{references.bib}) \\
+\texttt{main\_tracked\_changes.pdf} & Tracked-changes manuscript comparing ID~100133 vs.\ prior Submission ID~97279 (red strikethrough / blue underline) \\
+\texttt{editor\_iqc\_response\_100133.pdf} (\texttt{.docx}) & This point-by-point response to Editor~1's Initial Quality Check comments \\
+\texttt{rebuttal\_letter.pdf} (\texttt{.docx}) & Comprehensive point-by-point rebuttal addressing all 33 reviewer comments from prior Submission ID~97279 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{0.4em}
+We sincerely appreciate your careful review and assistance. Please let us know if any further clarification or documentation is required before formal peer review.
+
+\vspace{0.5em}
+\noindent Sincerely,\\[0.25em]
+\textbf{Ye Tang, Ruikai Han, Yi Hu, and Ruzhen Chen$^*$}\\
+School of Information Science and Technology \& School of Education, Xizang University, Lhasa, 850000, China\\
+Corresponding Author Email: \texttt{crz@xzu.edu.cn}
+
+\end{document}
